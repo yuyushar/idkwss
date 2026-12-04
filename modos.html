@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CASCADE//SWAP: Aethel Protocol</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --panel: #101726;
+      --panel-2: #182238;
+      --border: #2a3b5c;
+      --accent: #38bdf8;
+      --purple: #a855f7;
+      --gold: #f59e0b;
+      --green: #22c55e;
+      --red: #ef4444;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body {
+      background: var(--bg); color: var(--text); min-height: 100vh;
+      display: flex; flex-direction: column; overflow-x: hidden;
+    }
+    /* TOP HEADER */
+    header {
+      background: linear-gradient(90deg, #0b1120, #17153b);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+      z-index: 20;
+    }
+    .brand h1 { font-size: 1.1rem; color: var(--accent); letter-spacing: 0.8px; }
+    .brand p { font-size: 0.72rem; color: var(--muted); }
+    .top-controls { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    input {
+      background: var(--panel); border: 1px solid var(--border); color: var(--text);
+      padding: 5px 8px; border-radius: 6px; font-size: 0.8rem;
+    }
+    /* NAV */
+    nav {
+      display: flex; gap: 6px; padding: 8px 16px; background: #0b101d;
+      border-bottom: 1px solid var(--border); overflow-x: auto;
+    }
+    .nav-btn {
+      background: var(--panel); color: var(--muted); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 7px; font-size: 0.8rem; font-weight: 700;
+      cursor: pointer; white-space: nowrap; transition: 0.15s;
+    }
+    .nav-btn.active { background: var(--accent); color: #040811; border-color: var(--accent); }
+    .btn {
+      background: var(--accent); color: #040811; border: none; padding: 7px 12px;
+      border-radius: 7px; font-weight: 700; font-size: 0.8rem; cursor: pointer; transition: 0.15s;
+    }
+    .btn:hover { filter: brightness(1.1); }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-gold { background: var(--gold); color: #040811; }
+    .btn-green { background: var(--green); color: #040811; }
+    .btn-purple { background: var(--purple); color: #fff; }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-outline { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); }
+
+    /* VIEWS */
+    .view { display: none; flex: 1; padding: 14px 16px; max-width: 1320px; width: 100%; margin: 0 auto; }
+    .view.active { display: block; }
+    .card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px; margin-bottom: 14px;
+    }
+    .card h2 { font-size: 1rem; color: var(--accent); margin-bottom: 8px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; }
+
+    /* COMMANDER CARDS (STAT FOCUS ONLY) */
+    .cmd-box {
+      background: var(--panel-2); border: 2px solid var(--border); border-radius: 10px;
+      padding: 14px; cursor: pointer; transition: 0.2s;
+    }
+    .cmd-box.selected { border-color: var(--accent); box-shadow: 0 0 14px rgba(56, 189, 248, 0.28); }
+    .stat-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .stat-pill {
+      background: #090e1a; border: 1px solid var(--border); padding: 3px 8px;
+      border-radius: 6px; font-size: 0.76rem; font-weight: 700;
+    }
+
+    /* ARENA HUD & CANVAS */
+    .hud-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+      padding: 8px 12px; margin-bottom: 10px;
+    }
+    .hint-banner {
+      background: linear-gradient(90deg, rgba(56,189,248,0.12), rgba(168,85,247,0.12));
+      border: 1px solid var(--accent); border-radius: 9px; padding: 8px 12px;
+      margin-bottom: 10px; font-size: 0.82rem; display: flex; flex-wrap: wrap;
+      justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .hint-banner.sorted {
+      background: rgba(34, 197, 94, 0.16); border-color: var(--green);
+    }
+    .canvas-wrap {
+      position: relative; width: 100%; background: #050811;
+      border: 2px solid var(--border); border-radius: 12px; overflow: hidden;
+    }
+    canvas { display: block; width: 100%; height: auto; touch-action: none; }
+
+    /* MOBILE D-PAD & ACTION OVERLAY */
+    .mobile-controls {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 8px; gap: 10px; flex-wrap: wrap;
+    }
+    .dpad { display: flex; gap: 6px; align-items: center; }
+    .dpad button {
+      width: 42px; height: 42px; border-radius: 8px; background: var(--panel-2);
+      border: 1px solid var(--border); color: var(--text); font-weight: 800; font-size: 1rem;
+      cursor: pointer; user-select: none;
+    }
+    .dpad button:active { background: var(--accent); color: #040811; }
+
+    /* SEQUENCE & SWAP STRIP UNDER CANVAS */
+    .seq-strip {
+      display: flex; align-items: stretch; gap: 5px; overflow-x: auto;
+      padding: 10px 4px; margin-top: 8px;
+    }
+    .seq-slot {
+      flex: 1; min-width: 145px; background: var(--panel); border: 2px solid var(--border);
+      border-radius: 9px; padding: 8px; position: relative;
+    }
+    .seq-slot.cmd-slot { border-color: var(--accent); }
+    .seq-slot.legend-slot { border-color: var(--gold); box-shadow: 0 0 12px rgba(245,158,11,0.25); }
+    .order-tag {
+      display: inline-block; background: var(--accent); color: #040811; font-weight: 900;
+      font-size: 0.72rem; padding: 1px 6px; border-radius: 4px;
+    }
+    .cs-tag {
+      float: right; background: #1e1b4b; border: 1px solid var(--purple); color: #e9d5ff;
+      font-size: 0.72rem; font-weight: 800; padding: 1px 6px; border-radius: 5px;
+    }
+    .swap-zone {
+      display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 3px;
+    }
+    .cmp-indicator {
+      font-size: 0.68rem; font-weight: 800; padding: 1px 5px; border-radius: 4px;
+    }
+    .cmp-bad { background: rgba(239,68,68,0.25); color: #fca5a5; border: 1px solid var(--red); }
+    .cmp-ok { background: rgba(34,197,94,0.2); color: #86efac; }
+    .swap-btn {
+      background: var(--panel-2); border: 1px solid var(--accent); color: var(--accent);
+      border-radius: 7px; padding: 6px 7px; font-weight: 800; font-size: 0.75rem; cursor: pointer;
+    }
+    .swap-btn:hover { background: var(--accent); color: #040811; }
+
+    /* DRAWER / MODAL */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.78); display: none;
+      align-items: center; justify-content: center; padding: 14px; z-index: 50;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-box {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+      max-width: 760px; width: 100%; max-height: 86vh; overflow-y: auto; padding: 16px;
+    }
+    .shop-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 10px; }
+    .shop-item {
+      background: var(--panel-2); border: 1px solid var(--border); border-radius: 9px; padding: 10px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .shop-item.tracked { border: 2px solid var(--gold); }
+    .recipe-card {
+      background: var(--panel-2); border: 1px solid var(--border); border-radius: 9px;
+      padding: 11px; margin-bottom: 9px;
+    }
+    .recipe-card.legendary {
+      border: 2px solid var(--gold);
+      background: linear-gradient(135deg, #1e1b2e, #2b2112);
+    }
+    .ing-chip {
+      display: inline-block; background: #090e1a; border: 1px solid var(--border);
+      padding: 2px 7px; border-radius: 5px; font-size: 0.74rem; margin-right: 4px; margin-top: 4px;
+    }
+    .ing-chip.owned { border-color: var(--green); color: #86efac; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <h1>CASCADE//SWAP : Aethel Protocol</h1>
+    <p>Media Interaktif Algoritma Sequential & Bubble Sort — SMK RPL/PPLG</p>
+  </div>
+  <div class="top-controls">
+    <input type="text" id="studentName" value="Siswa RPL" placeholder="Nama Siswa" style="width:120px;" />
+    <input type="text" id="studentClass" value="X PPLG 1" placeholder="Kelas" style="width:95px;" />
+    <button class="btn btn-outline" onclick="toggleFullScreen()">⛶ Full Screen</button>
+  </div>
+</header>
+
+<nav>
+  <button class="nav-btn active" id="nav-setup" onclick="switchView('setup')">1. Materi & Pilih Commander</button>
+  <button class="nav-btn" id="nav-arena" onclick="switchView('arena')">2. Arena Eksplorasi & Gelut</button>
+  <button class="nav-btn" id="nav-pvp" onclick="switchView('pvp')">3. PvP Room</button>
+  <button class="nav-btn" id="nav-eval" onclick="switchView('eval')">4. Refleksi & Nilai</button>
+</nav>
+
+<!-- VIEW 1: MATERI & PILIH COMMANDER -->
+<div id="view-setup" class="view active">
+  <div class="grid-2">
+    <div class="card">
+      <h2>📘 Apa yang Dipelajari di Game Ini?</h2>
+      <p style="font-size:0.85rem; color:var(--muted); line-height:1.55; margin-bottom:8px;">
+        <strong>1. Algoritma Sequential (Runtunan):</strong><br/>
+        Tim kamu berisi <strong>5 Karakter (#1 sampai #5)</strong> di sisi kiri. Saat pertarungan dimulai, aksi dijalankan <strong>berurutan dari #1 ➔ #2 ➔ #3 ➔ #4 ➔ #5</strong>. Taruh unit <em>Buffer</em> di nomor kecil (depan) agar unit <em>Striker</em> di nomor berikutnya mendapat bonus serangan!
+      </p>
+      <p style="font-size:0.85rem; color:var(--muted); line-height:1.55;">
+        <strong>2. Algoritma Bubble Sort (Pengurutan):</strong><br/>
+        Setiap karakter memiliki angka <strong>Clock Speed (<code>CS</code>)</strong>. Tugasmu adalah mengurutkan angka <code>CS</code> dari <strong>Terkecil ➔ Terbesar (Ascending)</strong> dengan cara menukar 2 slot yang bersebelahan (<code>⇄ SWAP</code>). Jika terurut sempurna, tim mendapat <strong>🔥 BUBBLE OVERDRIVE (+35% ATK & +40 Shield)</strong>!
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>🎮 Cara Bermain di Arena</h2>
+      <ul style="font-size:0.85rem; color:var(--muted); line-height:1.65; padding-left:18px;">
+        <li>Gerakkan <strong>Commander</strong> menggunakan <strong>WASD / Panah</strong>, <strong>klik lantai arena</strong>, atau <strong>D-Pad HP</strong>.</li>
+        <li>Kunjungi <strong>Memory Shop</strong> untuk membeli unit mentah, lalu gabungkan di <strong>Buku Resep</strong> (termasuk 1 resep <strong>★ LEGENDARY</strong> yang bebas dibuat siapa saja).</li>
+        <li>Atur urutan <code>#1 ➔ #5</code> dan urutkan angka <code>CS</code> dengan tombol <code>⇄ SWAP</code>.</li>
+        <li>Masuk ke <strong>Portal Gelut</strong> atau klik <strong>⚔️ MULAI GELUT</strong> untuk melihat pertarungan beranimasi!</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🧑‍💻 Pilih Commander (Fokus Stat Awal)</h2>
+    <p style="font-size:0.82rem; color:var(--muted); margin-bottom:10px;">
+      Commander ikut bertarung di baris depan dan menentukan fokus atribut dasar timmu:
+    </p>
+    <div class="grid-3" id="cmdGrid"></div>
+    <div style="margin-top:14px; text-align:right;">
+      <button class="btn btn-green" onclick="switchView('arena')">Masuk ke Arena Permainan ➔</button>
+    </div>
+  </div>
+</div>
+
+<!-- VIEW 2: ARENA EKSPLORASI & GELUT -->
+<div id="view-arena" class="view">
+  <div class="hud-bar">
+    <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+      <span id="stageLabel" style="font-weight:800; color:var(--accent);">STAGE 1/3: Corrupt Sector</span>
+      <span style="font-size:0.82rem;">💰 Coins: <strong id="coinText" style="color:var(--gold);">14</strong></span>
+      <span style="font-size:0.82rem;">🔄 Bubble Swap: <strong id="swapText" style="color:var(--accent);">0/0</strong></span>
+    </div>
+    <div style="display:flex; gap:6px; flex-wrap:wrap;">
+      <button class="btn btn-outline" onclick="openModal('shopModal')">🛒 Memory Shop</button>
+      <button class="btn btn-purple" onclick="openModal('recipeModal')">📘 Buku Resep & Legend</button>
+      <button class="btn btn-green" id="startBattleBtn" onclick="startAnimatedBattle()">⚔️ MULAI GELUT</button>
+    </div>
+  </div>
+
+  <!-- CLEAR SORTING & SEQUENTIAL HINT BANNER -->
+  <div class="hint-banner" id="hintBanner">
+    <div id="hintText">
+      💡 <strong>Misi Bubble Sort:</strong> Urutkan angka <code>CS</code> dari <strong>Kecil ➔ Besar</strong> memakai tombol <code>⇄ SWAP</code> di bawah!
+    </div>
+    <div id="overdriveBadge" style="font-weight:800; color:var(--gold);">❄️ Overdrive: Belum Terurut</div>
+  </div>
+
+  <!-- INTERACTIVE CANVAS (HUB MOVEMENT + ANIMATED BATTLE ARENA) -->
+  <div class="canvas-wrap">
+    <canvas id="gameCanvas" width="1100" height="430"></canvas>
+  </div>
+
+  <!-- MOBILE / KEYBOARD CONTROLS & SPEED -->
+  <div class="mobile-controls">
+    <div class="dpad" id="hubControls">
+      <button onmousedown="setMove(-1,0)" onmouseup="setMove(0,0)" ontouchstart="setMove(-1,0)" ontouchend="setMove(0,0)">◀</button>
+      <button onmousedown="setMove(0,-1)" onmouseup="setMove(0,0)" ontouchstart="setMove(0,-1)" ontouchend="setMove(0,0)">▲</button>
+      <button onmousedown="setMove(0,1)" onmouseup="setMove(0,0)" ontouchstart="setMove(0,1)" ontouchend="setMove(0,0)">▼</button>
+      <button onmousedown="setMove(1,0)" onmouseup="setMove(0,0)" ontouchstart="setMove(1,0)" ontouchend="setMove(0,0)">▶</button>
+      <button style="width:auto; padding:0 12px; font-size:0.8rem;" onclick="interactNearestZone()">⚡ Interaksi Zona</button>
+    </div>
+    <div style="display:flex; gap:6px; align-items:center;">
+      <span style="font-size:0.78rem; color:var(--muted);" id="modeStatusText">Mode: Eksplorasi Lab (Gerakkan Commander atau klik zona)</span>
+      <button class="btn btn-outline" id="speedBtn" onclick="toggleBattleSpeed()">⏩ Speed: 1x</button>
+    </div>
+  </div>
+
+  <!-- 5-SLOT SEQUENTIAL & BUBBLE SORT BAR -->
+  <div class="seq-strip" id="seqStrip"></div>
+</div>
+
+<!-- VIEW 3: PVP ROOM -->
+<div id="view-pvp" class="view">
+  <div class="card">
+    <h2>🌐 Sparring PvP Antar Siswa (Bagikan Formasi)</h2>
+    <p style="font-size:0.84rem; color:var(--muted); margin-bottom:12px;">
+      Salin kode formasimu dan kirimkan ke teman sekelas untuk diadu di Arena Gelut!
+    </p>
+    <div class="grid-2">
+      <div>
+        <h3 style="font-size:0.9rem; margin-bottom:6px;">Kode Formasi Tim Kamu:</h3>
+        <textarea id="myDeckOut" rows="3" style="width:100%; background:#090e1a; color:#86efac; border:1px solid var(--border); border-radius:8px; padding:8px; font-family:monospace; font-size:0.78rem;" readonly></textarea>
+        <button class="btn" style="margin-top:6px;" onclick="exportPvPDeck()">📋 Generate & Salin Kode</button>
+      </div>
+      <div>
+        <h3 style="font-size:0.9rem; margin-bottom:6px;">Tempel Kode Formasi Lawan:</h3>
+        <textarea id="enemyDeckIn" rows="3" placeholder="Tempel JSON formasi teman..." style="width:100%; background:#090e1a; color:#f1f5f9; border:1px solid var(--border); border-radius:8px; padding:8px; font-family:monospace; font-size:0.78rem;"></textarea>
+        <button class="btn btn-purple" style="margin-top:6px;" onclick="importPvPDeck()">⚔️ Muat Lawan ke Arena Gelut</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- VIEW 4: REFLEKSI & EVALUASI -->
+<div id="view-eval" class="view">
+  <div class="card">
+    <h2>📝 Kuis Refleksi Algoritma Sequential & Bubble Sort</h2>
+    <div id="quizBox"></div>
+    <button class="btn btn-green" style="margin-top:10px;" onclick="gradeEvaluation()">✅ Hitung Nilai Akhir</button>
+  </div>
+  <div class="card" id="evalResultCard" style="display:none;">
+    <h2>📊 Data Evaluasi Siswa (Siap Kirim ke Google Sheets)</h2>
+    <pre id="evalJson" style="background:#080c17; padding:12px; border-radius:8px; color:#86efac; font-size:0.8rem; overflow-x:auto;"></pre>
+    <button class="btn" style="margin-top:8px;" onclick="copyEvaluation()">📋 Salin JSON Evaluasi</button>
+  </div>
+</div>
+
+<!-- MODAL: MEMORY SHOP -->
+<div class="modal-bg" id="shopModal">
+  <div class="modal-box">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h2 style="color:var(--accent);">🛒 Memory Shop (Beli Unit Mentah)</h2>
+      <div style="display:flex; gap:6px;">
+        <button class="btn btn-outline" onclick="rerollShop(false)">🎲 Reroll (1💰)</button>
+        <button class="btn btn-red" onclick="closeModal('shopModal')">✕</button>
+      </div>
+    </div>
+    <p style="font-size:0.8rem; color:var(--muted); margin-top:4px;">
+      Unit mentah langsung masuk ke slot kosong di timmu (maksimal 5 karakter total termasuk Commander).
+    </p>
+    <div class="shop-grid" id="shopGrid"></div>
+  </div>
+</div>
+
+<!-- MODAL: BUKU RESEP (PAKETAN & BAHAN MENTAH + 1 LEGEND) -->
+<div class="modal-bg" id="recipeModal">
+  <div class="modal-box">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+      <h2 style="color:var(--gold);">📘 Buku Resep Sintesis (Paketan & Bahan Mentah)</h2>
+      <button class="btn btn-red" onclick="closeModal('recipeModal')">✕</button>
+    </div>
+    <p style="font-size:0.8rem; color:var(--muted); margin-bottom:10px;">
+      Kamu bisa melacak bahan mentah di Shop atau langsung merakit jika bahan mentahnya sudah ada di timmu. Resep <strong>★ LEGENDARY</strong> terbuka bebas untuk semua Commander!
+    </p>
+    <div id="recipeListBox"></div>
+  </div>
+</div>
+
+<script>
+  // ==========================================
+  // 1. DATA COMMANDER (PURE STAT FOCUS ONLY)
+  // ==========================================
+  const COMMANDERS = [
+    {
+      id: 'kaelen', name: 'Kaelen', focus: 'Fokus ATK (Striker)', color: '#38bdf8',
+      hp: 135, atk: 34, shield: 10, cs: 45,
+      skillDesc: 'Menyerang musuh terdepan dengan tebasan plasma ber-damage tinggi.'
+    },
+    {
+      id: 'lyra', name: 'Lyra', focus: 'Fokus DEF / Shield (Guardian)', color: '#22c55e',
+      hp: 175, atk: 20, shield: 35, cs: 28,
+      skillDesc: 'Menyerang musuh sekaligus menambah +20 Shield ke seluruh tim.'
+    },
+    {
+      id: 'vex', name: 'Vex', focus: 'Fokus SPEED / CS Rendah (Tactician)', color: '#a855f7',
+      hp: 125, atk: 27, shield: 15, cs: 14,
+      skillDesc: 'Menyerang 2x berturut-turut (65% ATK per hit) dengan Clock Speed awal sangat rendah.'
+    }
+  ];
+
+  // ==========================================
+  // 2. DATA UNIT MENTAH & BUKU RESEP (+1 LEGEND)
+  // ==========================================
+  const RAW_UNITS = [
+    { id: 'PATCH', name: 'PATCH.exe', role: 'Buffer', cost: 2, hp: 90, atk: 14, color: '#34d399', desc: 'Beri +22 ATK ke karakter urutan berikutnya (#i + 1).' },
+    { id: 'STRIKE', name: 'STRIKE.bat', role: 'Striker', cost: 3, hp: 100, atk: 34, color: '#f87171', desc: 'Serang musuh. Jika sudah kena buff, damage 1.5x Critical!' },
+    { id: 'SHIELD', name: 'SHIELD.sys', role: 'Tank', cost: 2, hp: 145, atk: 12, color: '#60a5fa', desc: 'Beri +25 Shield ke diri sendiri & urutan sebelumnya (#i - 1).' },
+    { id: 'HOOK', name: 'HOOK.dll', role: 'Trigger', cost: 3, hp: 95, atk: 22, color: '#c084fc', desc: 'Serang musuh & picu serangan susulan dari (#i + 1).' },
+    { id: 'PULSE', name: 'PULSE.py', role: 'Finisher', cost: 4, hp: 110, atk: 20, color: '#fbbf24', desc: 'Damage +16 untuk setiap karakter aktif di urutan sebelumnya.' }
+  ];
+
+  const RECIPES = [
+    {
+      id: 'PLASMA_EDGE', name: 'PLASMA_EDGE.v2', tier: 'RARE', role: 'Burst Striker',
+      ingredients: ['PATCH', 'STRIKE'],
+      hp: 165, atk: 54, color: '#fb7185',
+      desc: 'Paketan Buffer+Striker: Memberi +15 ATK ke tim lalu menebas musuh sebesar 54 DMG (Critical).'
+    },
+    {
+      id: 'AEGIS_RELAY', name: 'AEGIS_RELAY.v2', tier: 'RARE', role: 'Fortress Trigger',
+      ingredients: ['SHIELD', 'HOOK'],
+      hp: 210, atk: 32, color: '#38bdf8',
+      desc: 'Paketan Tank+Trigger: Memberi +35 Shield ke seluruh tim & memicu serangan #i+1.'
+    },
+    {
+      id: 'FLUX_OVERCLOCK', name: 'FLUX_OVERCLOCK.v2', tier: 'RARE', role: 'Chain Finisher',
+      ingredients: ['PATCH', 'PULSE'],
+      hp: 175, atk: 42, color: '#a78bfa',
+      desc: 'Paketan Buffer+Finisher: Damage +25 per karakter di depannya & memulihkan +20 HP tim.'
+    },
+    {
+      id: 'OMEGA_CHRONO', name: '★ OMEGA_CHRONO.exe', tier: 'LEGENDARY', role: 'OP Mythic Core (Bebas Semua Commander)',
+      ingredients: ['STRIKE', 'SHIELD', 'PULSE'],
+      hp: 280, atk: 68, color: '#f59e0b',
+      desc: '[LEGENDARY OP] Menyerang SELURUH musuh (AoE 68 DMG) + memberi +35 Shield tim. Jika Bubble Overdrive aktif, damage 2x lipat!'
+    }
+  ];
+
+  const STAGES = [
+    {
+      name: 'STAGE 1/3: Corrupt Sector',
+      enemies: [
+        { id: 'e1', name: 'Malware_01', hp: 120, maxHp: 120, atk: 22, shield: 0, color: '#ef4444', x: 0, y: 0, animOffset: 0, hitFlash: 0, lunge: 0 },
+        { id: 'e2', name: 'Trojan_Bit', hp: 105, maxHp: 105, atk: 28, shield: 0, color: '#f97316', x: 0, y: 0, animOffset: 1.5, hitFlash: 0, lunge: 0 }
+      ]
+    },
+    {
+      name: 'STAGE 2/3: Infinite Loop',
+      enemies: [
+        { id: 'e1', name: 'Loop_Guard', hp: 175, maxHp: 175, atk: 26, shield: 25, color: '#ec4899', x: 0, y: 0, animOffset: 0.4, hitFlash: 0, lunge: 0 },
+        { id: 'e2', name: 'Syntax_Error', hp: 135, maxHp: 135, atk: 38, shield: 0, color: '#ef4444', x: 0, y: 0, animOffset: 1.9, hitFlash: 0, lunge: 0 },
+        { id: 'e3', name: 'Null_Pointer', hp: 125, maxHp: 125, atk: 32, shield: 0, color: '#a855f7', x: 0, y: 0, animOffset: 3.1, hitFlash: 0, lunge: 0 }
+      ]
+    },
+    {
+      name: 'STAGE 3/3: Deadlock Overlord (BOSS)',
+      enemies: [
+        { id: 'e1', name: 'Kernel_Panic', hp: 250, maxHp: 250, atk: 36, shield: 45, color: '#dc2626', x: 0, y: 0, animOffset: 0, hitFlash: 0, lunge: 0 },
+        { id: 'e2', name: 'Memory_Leak', hp: 165, maxHp: 165, atk: 44, shield: 10, color: '#e11d48', x: 0, y: 0, animOffset: 1.2, hitFlash: 0, lunge: 0 },
+        { id: 'e3', name: 'SegFault_Prime', hp: 175, maxHp: 175, atk: 42, shield: 15, color: '#9333ea', x: 0, y: 0, animOffset: 2.5, hitFlash: 0, lunge: 0 }
+      ]
+    }
+  ];
+
+  // ==========================================
+  // 3. GAME STATE
+  // ==========================================
+  let state = {
+    cmd: COMMANDERS[0],
+    coins: 14,
+    stageIdx: 0,
+    lineup: [], // Max 5 slots: index 0..4 (Execution #1..#5)
+    shop: [],
+    trackedRecipeId: 'OMEGA_CHRONO',
+    totalSwaps: 0,
+    optimalSwaps: 0,
+    battlesWon: 0,
+    mode: 'HUB', // 'HUB' or 'BATTLE'
+    battleSpeed: 1,
+    activeStepIdx: -1,
+    battleBanner: '',
+    enemies: [],
+    vfx: [],       // beams, slashes, explosions
+    floatTexts: [],// floating numbers
+    shakeTime: 0
+  };
+
+  // Player movement state in HUB
+  const playerHub = {
+    x: 550, y: 245, vx: 0, vy: 0, speed: 4.2, facing: 1, walkPhase: 0, targetX: null, targetY: null
+  };
+
+  const HUB_ZONES = [
+    { id: 'shop', label: '🛒 MEMORY SHOP', x: 170, y: 150, w: 170, h: 90, color: '#38bdf8' },
+    { id: 'recipe', label: '📘 BUKU RESEP & LEGEND', x: 550, y: 115, w: 210, h: 85, color: '#f59e0b' },
+    { id: 'battle', label: '⚔️ PORTAL GELUT', x: 930, y: 150, w: 170, h: 90, color: '#22c55e' }
+  ];
+
+  const keys = {};
+  window.addEventListener('keydown', e => {
+    keys[e.key.toLowerCase()] = true;
+    if (e.code === 'Space' && state.mode === 'HUB') interactNearestZone();
+  });
+  window.addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
+
+  // ==========================================
+  // 4. INITIALIZATION & NAVIGATION
+  // ==========================================
+  function init() {
+    renderCommanderChoices();
+    initLineupWithCommander();
+    loadStage(0);
+    rerollShop(true);
+    renderSeqStrip();
+    renderQuiz();
+    setupCanvasInput();
+    requestAnimationFrame(gameLoop);
+  }
+
+  function switchView(viewName) {
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('view-' + viewName).classList.add('active');
+    document.getElementById('nav-' + viewName).classList.add('active');
+  }
+
+  function toggleFullScreen() {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch(() => {});
+    } else {
+      document.exitFullscreen().catch(() => {});
+    }
+  }
+
+  function openModal(id) {
+    if (id === 'shopModal') renderShop();
+    if (id === 'recipeModal') renderRecipes();
+    document.getElementById(id).classList.add('open');
+  }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+  // ==========================================
+  // 5. COMMANDER SELECTION
+  // ==========================================
+  function renderCommanderChoices() {
+    const box = document.getElementById('cmdGrid');
+    box.innerHTML = COMMANDERS.map(c => `
+      <div class="cmd-box ${state.cmd.id === c.id ? 'selected' : ''}" onclick="chooseCommander('${c.id}')">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong style="font-size:1rem; color:${c.color};">${c.name}</strong>
+          <span style="font-size:0.75rem; background:#090e1a; padding:2px 8px; border-radius:6px;">${c.focus}</span>
+        </div>
+        <p style="font-size:0.8rem; color:var(--muted); margin-top:6px;">${c.skillDesc}</p>
+        <div class="stat-row">
+          <span class="stat-pill">❤️ HP: ${c.hp}</span>
+          <span class="stat-pill">⚔️ ATK: ${c.atk}</span>
+          <span class="stat-pill">🛡️ Shield: ${c.shield}</span>
+          <span class="stat-pill" style="color:#e9d5ff;">⚡ CS: ${c.cs}</span>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function chooseCommander(id) {
+    state.cmd = COMMANDERS.find(c => c.id === id);
+    initLineupWithCommander();
+    renderCommanderChoices();
+    renderSeqStrip();
+  }
+
+  function initLineupWithCommander() {
+    const cmdUnit = {
+      uid: 'cmd-main',
+      rawId: 'COMMANDER',
+      name: state.cmd.name,
+      role: 'Commander',
+      isCommander: true,
+      tier: 'CMD',
+      hp: state.cmd.hp,
+      maxHp: state.cmd.hp,
+      atk: state.cmd.atk,
+      shield: state.cmd.shield,
+      cs: state.cmd.cs,
+      color: state.cmd.color,
+      desc: state.cmd.skillDesc,
+      buffed: false,
+      lunge: 0,
+      hitFlash: 0
+    };
+    const others = state.lineup.filter(u => u && !u.isCommander);
+    state.lineup = [cmdUnit, ...others].slice(0, 5);
+    while (state.lineup.length < 5) state.lineup.push(null);
+  }
+
+  // ==========================================
+  // 6. SHOP & RECIPE SYSTEM (RAW + PACKAGED + LEGEND)
+  // ==========================================
+  function rerollShop(free = false) {
+    if (!free) {
+      if (state.coins < 1) return alert('Coins tidak cukup!');
+      state.coins--;
+    }
+    state.shop = [];
+    for (let i = 0; i < 4; i++) {
+      const pick = RAW_UNITS[Math.floor(Math.random() * RAW_UNITS.length)];
+      state.shop.push({ ...pick });
+    }
+    updateHud();
+    renderShop();
+  }
+
+  function renderShop() {
+    const trackedRec = RECIPES.find(r => r.id === state.trackedRecipeId);
+    const needed = trackedRec ? trackedRec.ingredients : [];
+    const grid = document.getElementById('shopGrid');
+    grid.innerHTML = state.shop.map((item, idx) => {
+      if (!item) return `<div class="shop-item" style="opacity:0.35; align-items:center; justify-content:center;">TERBELI</div>`;
+      const isTracked = needed.includes(item.id);
+      return `
+        <div class="shop-item ${isTracked ? 'tracked' : ''}">
+          <div>
+            <div style="display:flex; justify-content:space-between;">
+              <strong style="color:${item.color};">${item.name}</strong>
+              <span style="color:var(--gold); font-weight:800;">💰 ${item.cost}</span>
+            </div>
+            ${isTracked ? `<div style="font-size:0.7rem; color:var(--gold); font-weight:800; margin-top:2px;">🎯 Bahan: ${trackedRec.name}</div>` : ''}
+            <div style="font-size:0.74rem; color:var(--muted); margin-top:4px;">HP: ${item.hp} | ATK: ${item.atk} | ${item.role}</div>
+            <p style="font-size:0.75rem; margin-top:5px; line-height:1.35;">${item.desc}</p>
+          </div>
+          <button class="btn" style="margin-top:8px; width:100%;" onclick="buyRawUnit(${idx})">Beli Bahan</button>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function buyRawUnit(idx) {
+    const item = state.shop[idx];
+    if (!item) return;
+    if (state.coins < item.cost) return alert('Byte-Coins tidak cukup!');
+    const emptyIdx = state.lineup.findIndex(s => s === null);
+    if (emptyIdx === -1) return alert('Slot penuh (5/5)! Rakit resep atau jual unit dulu.');
+
+    state.coins -= item.cost;
+    const randomCS = Math.floor(Math.random() * 80) + 12;
+    state.lineup[emptyIdx] = {
+      uid: Date.now() + Math.random(),
+      rawId: item.id,
+      name: item.name,
+      role: item.role,
+      isCommander: false,
+      tier: 'RAW',
+      hp: item.hp,
+      maxHp: item.hp,
+      atk: item.atk,
+      shield: 0,
+      cs: randomCS,
+      color: item.color,
+      desc: item.desc,
+      buffed: false,
+      lunge: 0,
+      hitFlash: 0
+    };
+    state.shop[idx] = null;
+    updateHud();
+    renderShop();
+    renderSeqStrip();
+  }
+
+  function sellUnit(slotIdx) {
+    if (state.mode === 'BATTLE') return;
+    const u = state.lineup[slotIdx];
+    if (!u || u.isCommander) return;
+    state.coins += 1;
+    state.lineup[slotIdx] = null;
+    updateHud();
+    renderSeqStrip();
+  }
+
+  function renderRecipes() {
+    const ownedIds = state.lineup.filter(u => u && !u.isCommander).map(u => u.rawId);
+    const box = document.getElementById('recipeListBox');
+
+    box.innerHTML = RECIPES.map(rec => {
+      // Check ingredient availability
+      const tempOwned = [...ownedIds];
+      const ingStatus = rec.ingredients.map(reqId => {
+        const foundIdx = tempOwned.indexOf(reqId);
+        if (foundIdx !== -1) {
+          tempOwned.splice(foundIdx, 1);
+          return { id: reqId, has: true };
+        }
+        return { id: reqId, has: false };
+      });
+      const canCraft = ingStatus.every(x => x.has);
+      const isTracked = state.trackedRecipeId === rec.id;
+
+      return `
+        <div class="recipe-card ${rec.tier === 'LEGENDARY' ? 'legendary' : ''}">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+            <div>
+              <strong style="font-size:0.95rem; color:${rec.color};">${rec.name}</strong>
+              <span style="font-size:0.72rem; background:#090e1a; padding:2px 7px; border-radius:5px; margin-left:5px;">${rec.tier}</span>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button class="btn ${isTracked ? 'btn-gold' : 'btn-outline'}" onclick="trackRecipe('${rec.id}')">
+                ${isTracked ? '🎯 Dilacak' : 'Lacak Bahan'}
+              </button>
+              <button class="btn btn-green" ${canCraft ? '' : 'disabled'} onclick="craftRecipe('${rec.id}')">
+                ⚡ Rakit Sekarang
+              </button>
+            </div>
+          </div>
+          <p style="font-size:0.78rem; color:var(--text); margin-top:5px;">${rec.desc}</p>
+          <div style="margin-top:6px; font-size:0.76rem; color:var(--muted);">
+            <strong>Rincian Bahan Mentah:</strong>
+            ${ingStatus.map(st => {
+              const rawObj = RAW_UNITS.find(r => r.id === st.id);
+              return `<span class="ing-chip ${st.has ? 'owned' : ''}">${st.has ? '✔' : '○'} ${rawObj.name}</span>`;
+            }).join(' + ')}
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function trackRecipe(recId) {
+    state.trackedRecipeId = recId;
+    renderRecipes();
+    renderShop();
+  }
+
+  function craftRecipe(recId) {
+    const rec = RECIPES.find(r => r.id === recId);
+    if (!rec) return;
+    const consumedIndices = [];
+    for (const reqId of rec.ingredients) {
+      const idx = state.lineup.findIndex((u, i) => u && !u.isCommander && u.rawId === reqId && !consumedIndices.includes(i));
+      if (idx === -1) return alert('Bahan mentah di tim belum lengkap!');
+      consumedIndices.push(idx);
+    }
+
+    const minCS = Math.min(...consumedIndices.map(i => state.lineup[i].cs));
+    const targetSlot = consumedIndices[0];
+    consumedIndices.forEach(i => { state.lineup[i] = null; });
+
+    state.lineup[targetSlot] = {
+      uid: Date.now(),
+      rawId: rec.id,
+      name: rec.name,
+      role: rec.role,
+      isCommander: false,
+      tier: rec.tier,
+      hp: rec.hp,
+      maxHp: rec.hp,
+      atk: rec.atk,
+      shield: 0,
+      cs: minCS,
+      color: rec.color,
+      desc: rec.desc,
+      buffed: false,
+      lunge: 0,
+      hitFlash: 0
+    };
+
+    closeModal('recipeModal');
+    renderSeqStrip();
+    spawnFloatingText(550, 220, `SINTESIS: ${rec.name}!`, '#f59e0b');
+  }
+
+  // ==========================================
+  // 7. SEQUENTIAL ORDER & BUBBLE SORT SWAP
+  // ==========================================
+  function swapSlots(leftIdx) {
+    if (state.mode === 'BATTLE') return;
+    const rightIdx = leftIdx + 1;
+    const a = state.lineup[leftIdx];
+    const b = state.lineup[rightIdx];
+    if (!a && !b) return;
+
+    state.totalSwaps++;
+    if (a && b && a.cs > b.cs) {
+      state.optimalSwaps++;
+    }
+    state.lineup[leftIdx] = b;
+    state.lineup[rightIdx] = a;
+    updateHud();
+    renderSeqStrip();
+  }
+
+  function checkBubbleSorted() {
+    const active = state.lineup.filter(u => u !== null);
+    if (active.length < 2) return false;
+    for (let i = 0; i < active.length - 1; i++) {
+      if (active[i].cs > active[i + 1].cs) return false;
+    }
+    return true;
+  }
+
+  function renderSeqStrip() {
+    const strip = document.getElementById('seqStrip');
+    let html = '';
+    for (let i = 0; i < 5; i++) {
+      const u = state.lineup[i];
+      if (u) {
+        const cls = u.isCommander ? 'cmd-slot' : (u.tier === 'LEGENDARY' ? 'legend-slot' : '');
+        html += `
+          <div class="seq-slot ${cls}">
+            <div>
+              <span class="order-tag">#${i + 1}</span>
+              <span class="cs-tag">CS: ${u.cs}</span>
+            </div>
+            <div style="font-weight:800; font-size:0.84rem; color:${u.color}; margin-top:5px;">${u.name}</div>
+            <div style="font-size:0.72rem; color:var(--muted);">HP:${u.hp} | ATK:${u.atk}</div>
+            <p style="font-size:0.7rem; color:#cbd5e1; margin-top:4px; line-height:1.3; min-height:28px;">${u.desc}</p>
+            ${!u.isCommander ? `<button class="btn btn-outline" style="padding:2px 6px; font-size:0.68rem; margin-top:5px;" onclick="sellUnit(${i})">Jual (+1💰)</button>` : `<span style="font-size:0.68rem; color:var(--accent); display:inline-block; margin-top:6px;">★ Commander</span>`}
+          </div>
+        `;
+      } else {
+        html += `
+          <div class="seq-slot" style="border-style:dashed; opacity:0.55;">
+            <span class="order-tag">#${i + 1}</span>
+            <div style="height:75px; display:flex; align-items:center; justify-content:center; font-size:0.74rem; color:var(--muted);">
+              Slot Kosong
+            </div>
+          </div>
+        `;
+      }
+
+      if (i < 4) {
+        const leftU = state.lineup[i];
+        const rightU = state.lineup[i + 1];
+        let cmpHtml = `<span class="cmp-indicator">➔</span>`;
+        if (leftU && rightU) {
+          if (leftU.cs > rightU.cs) {
+            cmpHtml = `<span class="cmp-indicator cmp-bad">${leftU.cs} &gt; ${rightU.cs}</span>`;
+          } else {
+            cmpHtml = `<span class="cmp-indicator cmp-ok">${leftU.cs} ≤ ${rightU.cs}</span>`;
+          }
+        }
+        html += `
+          <div class="swap-zone">
+            ${cmpHtml}
+            <button class="swap-btn" onclick="swapSlots(${i})" title="Tukar posisi bersebelahan (Bubble Sort)">⇄<br/>SWAP</button>
+          </div>
+        `;
+      }
+    }
+    strip.innerHTML = html;
+
+    // Update Hint Banner
+    const sorted = checkBubbleSorted();
+    const banner = document.getElementById('hintBanner');
+    const hintText = document.getElementById('hintText');
+    const odBadge = document.getElementById('overdriveBadge');
+
+    if (sorted) {
+      banner.classList.add('sorted');
+      hintText.innerHTML = `✅ <strong>Bubble Sort Selesai!</strong> Semua angka <code>CS</code> terurut Kecil ➔ Besar. Urutan serang aktif: <code>#1 ➔ #2 ➔ #3 ➔ #4 ➔ #5</code>.`;
+      odBadge.style.color = '#22c55e';
+      odBadge.innerText = '🔥 BUBBLE OVERDRIVE AKTIF (+35% ATK & +40 Shield)';
+    } else {
+      banner.classList.remove('sorted');
+      hintText.innerHTML = `💡 <strong>Misi Bubble Sort:</strong> Cari tanda merah <code>CS Kiri &gt; CS Kanan</code> di bawah lalu klik <code>⇄ SWAP</code> hingga semua <code>CS</code> urut <strong>Kecil ➔ Besar</strong>!`;
+      odBadge.style.color = '#f59e0b';
+      odBadge.innerText = '❄️ Overdrive: Belum Terurut';
+    }
+    updateHud();
+  }
+
+  function updateHud() {
+    document.getElementById('coinText').innerText = state.coins;
+    document.getElementById('swapText').innerText = `${state.optimalSwaps}/${state.totalSwaps}`;
+  }
+
+  // ==========================================
+  // 8. CANVAS INPUT & PLAYER MOVEMENT IN HUB
+  // ==========================================
+  function setupCanvasInput() {
+    const canvas = document.getElementById('gameCanvas');
+    canvas.addEventListener('pointerdown', e => {
+      if (state.mode !== 'HUB') return;
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = canvas.width / rect.width;
+      const scaleY = canvas.height / rect.height;
+      const clickX = (e.clientX - rect.left) * scaleX;
+      const clickY = (e.clientY - rect.top) * scaleY;
+
+      playerHub.targetX = clickX;
+      playerHub.targetY = clickY;
+
+      // Check direct zone tap
+      for (const z of HUB_ZONES) {
+        if (Math.abs(clickX - z.x) < z.w / 2 && Math.abs(clickY - z.y) < z.h / 2) {
+          setTimeout(() => triggerZoneAction(z.id), 220);
+        }
+      }
+    });
+  }
+
+  function setMove(dx, dy) {
+    playerHub.vx = dx;
+    playerHub.vy = dy;
+    if (dx !== 0 || dy !== 0) {
+      playerHub.targetX = null;
+      playerHub.targetY = null;
+    }
+  }
+
+  function interactNearestZone() {
+    if (state.mode !== 'HUB') return;
+    for (const z of HUB_ZONES) {
+      const dist = Math.hypot(playerHub.x - z.x, playerHub.y - z.y);
+      if (dist < 135) {
+        triggerZoneAction(z.id);
+        return;
+      }
+    }
+  }
+
+  function triggerZoneAction(zoneId) {
+    if (zoneId === 'shop') openModal('shopModal');
+    if (zoneId === 'recipe') openModal('recipeModal');
+    if (zoneId === 'battle') startAnimatedBattle();
+  }
+
+  // ==========================================
+  // 9. ANIMATED BATTLE SYSTEM ("TAMPILAN GELUT")
+  // ==========================================
+  function loadStage(idx) {
+    state.stageIdx = idx;
+    const stg = STAGES[idx];
+    document.getElementById('stageLabel').innerText = stg.name;
+    state.enemies = JSON.parse(JSON.stringify(stg.enemies));
+  }
+
+  function toggleBattleSpeed() {
+    state.battleSpeed = state.battleSpeed === 1 ? 2 : 1;
+    document.getElementById('speedBtn').innerText = `⏩ Speed: ${state.battleSpeed}x`;
+  }
+
+  const sleep = ms => new Promise(r => setTimeout(r, ms / state.battleSpeed));
+
+  async function startAnimatedBattle() {
+    if (state.mode === 'BATTLE') return;
+    state.mode = 'BATTLE';
+    document.getElementById('startBattleBtn').disabled = true;
+    document.getElementById('hubControls').style.opacity = '0.35';
+    document.getElementById('modeStatusText').innerText = 'Mode: TAMPILAN GELUT (Eksekusi Berurutan #1 ➔ #5)';
+
+    const sorted = checkBubbleSorted();
+    state.lineup.forEach(u => {
+      if (u) {
+        u.hp = u.maxHp;
+        u.shield = sorted ? 40 : (u.isCommander ? state.cmd.shield : 0);
+        u.buffed = false;
+        u.lunge = 0;
+        u.hitFlash = 0;
+      }
+    });
+
+    if (sorted) {
+      state.battleBanner = '🔥 BUBBLE OVERDRIVE AKTIF! (+35% ATK & +40 SHIELD)';
+      spawnFloatingText(280, 120, 'BUBBLE OVERDRIVE!', '#22c55e');
+      await sleep(900);
+    }
+
+    let round = 1;
+    while (round <= 7) {
+      // PLAYER SEQUENTIAL TURN (#1 -> #5)
+      for (let i = 0; i < 5; i++) {
+        const u = state.lineup[i];
+        if (!u || u.hp <= 0) continue;
+        if (state.enemies.every(e => e.hp <= 0)) break;
+
+        state.activeStepIdx = i;
+        state.battleBanner = `GILIRAN #${i + 1}: ${u.name} MENGEKSEKUSI AKSI!`;
+        u.lunge = 38; // Dash forward animation
+        await sleep(340);
+
+        const odMult = sorted ? 1.35 : 1.0;
+        const pos = getAllyCanvasPos(i);
+
+        if (u.rawId === 'PATCH') {
+          const next = state.lineup[i + 1];
+          if (next && next.hp > 0) {
+            next.atk += 22;
+            next.buffed = true;
+            const nPos = getAllyCanvasPos(i + 1);
+            spawnBeam(pos.x, pos.y, nPos.x, nPos.y, '#34d399');
+            spawnFloatingText(nPos.x, nPos.y - 35, '+22 ATK BUFF!', '#34d399');
+          } else {
+            spawnFloatingText(pos.x, pos.y - 35, 'NO TARGET (#i+1)', '#94a3b8');
+          }
+        } else if (u.rawId === 'SHIELD') {
+          u.shield += 25;
+          spawnFloatingText(pos.x, pos.y - 35, '+25 SHIELD', '#60a5fa');
+          if (i > 0 && state.lineup[i - 1] && state.lineup[i - 1].hp > 0) {
+            state.lineup[i - 1].shield += 25;
+            const pPos = getAllyCanvasPos(i - 1);
+            spawnFloatingText(pPos.x, pPos.y - 35, '+25 SHIELD', '#60a5fa');
+          }
+        } else if (u.rawId === 'AEGIS_RELAY') {
+          state.lineup.forEach((ally, idx) => {
+            if (ally && ally.hp > 0) {
+              ally.shield += 35;
+              const aPos = getAllyCanvasPos(idx);
+              spawnFloatingText(aPos.x, aPos.y - 30, '+35 SHIELD', '#38bdf8');
+            }
+          });
+        } else if (u.rawId === 'OMEGA_CHRONO') {
+          // LEGENDARY AOE ATTACK
+          const dmg = Math.round(u.atk * (sorted ? 2.0 : 1.0));
+          state.shakeTime = 14;
+          state.lineup.forEach(a => { if (a && a.hp > 0) a.shield += 35; });
+          state.enemies.forEach((en, eIdx) => {
+            if (en.hp > 0) {
+              const ePos = getEnemyCanvasPos(eIdx);
+              spawnBeam(pos.x, pos.y, ePos.x, ePos.y, '#f59e0b');
+              applyDamageEnemy(en, eIdx, dmg);
+            }
+          });
+        } else {
+          // Single-target & combo attacks
+          let baseDmg = u.atk;
+          if (u.rawId === 'STRIKE' && u.buffed) baseDmg = Math.round(baseDmg * 1.5);
+          if (u.rawId === 'PULSE') {
+            const leftCount = state.lineup.slice(0, i).filter(a => a && a.hp > 0).length;
+            baseDmg += leftCount * 16;
+          }
+          if (u.rawId === 'FLUX_OVERCLOCK') {
+            const leftCount = state.lineup.slice(0, i).filter(a => a && a.hp > 0).length;
+            baseDmg += leftCount * 25;
+          }
+          const finalDmg = Math.round(baseDmg * odMult);
+
+          if (u.isCommander && state.cmd.id === 'lyra') {
+            state.lineup.forEach(a => { if (a && a.hp > 0) a.shield += 20; });
+            spawnFloatingText(pos.x, pos.y - 35, '+20 TEAM SHIELD', '#22c55e');
+          }
+
+          if (u.isCommander && state.cmd.id === 'vex') {
+            // Double strike
+            const hitDmg = Math.round(finalDmg * 0.65);
+            hitFrontEnemy(pos, hitDmg, u.color);
+            await sleep(220);
+            hitFrontEnemy(pos, hitDmg, u.color);
+          } else {
+            hitFrontEnemy(pos, finalDmg, u.color);
+          }
+
+          // HOOK follow-up trigger
+          if (u.rawId === 'HOOK' && state.lineup[i + 1] && state.lineup[i + 1].hp > 0) {
+            await sleep(240);
+            const nextAlly = state.lineup[i + 1];
+            nextAlly.lunge = 28;
+            const nPos = getAllyCanvasPos(i + 1);
+            hitFrontEnemy(nPos, Math.round(nextAlly.atk * 0.65), '#c084fc');
+            nextAlly.lunge = 0;
+          }
+        }
+
+        await sleep(360);
+        u.lunge = 0;
+      }
+
+      state.activeStepIdx = -1;
+      if (state.enemies.every(e => e.hp <= 0)) break;
+
+      // ENEMY ANIMATED TURN
+      state.battleBanner = '👾 GILIRAN MUSUH MENYERANG!';
+      await sleep(350);
+      for (let eIdx = 0; eIdx < state.enemies.length; eIdx++) {
+        const en = state.enemies[eIdx];
+        if (en.hp <= 0) continue;
+        const targetIdx = state.lineup.findIndex(u => u && u.hp > 0);
+        if (targetIdx === -1) break;
+
+        en.lunge = -42; // Enemy dashes left!
+        await sleep(260);
+        const ePos = getEnemyCanvasPos(eIdx);
+        const aPos = getAllyCanvasPos(targetIdx);
+        spawnBeam(ePos.x, ePos.y, aPos.x, aPos.y, '#ef4444');
+        applyDamageAlly(state.lineup[targetIdx], targetIdx, en.atk);
+        state.shakeTime = 8;
+        await sleep(280);
+        en.lunge = 0;
+      }
+
+      if (state.lineup.every(u => !u || u.hp <= 0)) break;
+      round++;
+    }
+
+    // Battle Result
+    const victory = state.enemies.every(e => e.hp <= 0);
+    if (victory) {
+      state.battlesWon++;
+      state.coins += 9;
+      state.battleBanner = '🏆 VICTORY! (+9 Byte-Coins)';
+      spawnFloatingText(550, 200, 'VICTORY! +9 COINS', '#22c55e');
+      await sleep(1300);
+      if (state.stageIdx < STAGES.length - 1) {
+        loadStage(state.stageIdx + 1);
+        rerollShop(true);
+      } else {
+        alert('🎉 Selamat! Kamu menamatkan semua Stage! Lanjut ke Tab 4 (Refleksi & Nilai).');
+      }
+    } else {
+      state.coins += 4;
+      state.battleBanner = '💥 KALAH! Atur ulang urutan #1➔#5 atau aktifkan Bubble Overdrive (+4 Coins)';
+      spawnFloatingText(550, 200, 'DEFEAT! COBA LAGI', '#ef4444');
+      await sleep(1300);
+      loadStage(state.stageIdx);
+    }
+
+    // Restore base stats
+    state.lineup.forEach(u => {
+      if (u) {
+        if (u.isCommander) {
+          u.atk = state.cmd.atk;
+          u.hp = state.cmd.hp;
+          u.shield = state.cmd.shield;
+        } else {
+          const rawTpl = RAW_UNITS.find(r => r.id === u.rawId);
+          const recTpl = RECIPES.find(r => r.id === u.rawId);
+          u.atk = rawTpl ? rawTpl.atk : recTpl.atk;
+          u.hp = u.maxHp;
+          u.shield = 0;
+        }
+        u.buffed = false;
+      }
+    });
+
+    state.mode = 'HUB';
+    state.battleBanner = '';
+    document.getElementById('startBattleBtn').disabled = false;
+    document.getElementById('hubControls').style.opacity = '1';
+    document.getElementById('modeStatusText').innerText = 'Mode: Eksplorasi Lab (Gerakkan Commander atau klik zona)';
+    renderSeqStrip();
+  }
+
+  function hitFrontEnemy(fromPos, dmg, color) {
+    const eIdx = state.enemies.findIndex(e => e.hp > 0);
+    if (eIdx === -1) return;
+    const ePos = getEnemyCanvasPos(eIdx);
+    spawnBeam(fromPos.x, fromPos.y, ePos.x, ePos.y, color);
+    applyDamageEnemy(state.enemies[eIdx], eIdx, dmg);
+    state.shakeTime = 6;
+  }
+
+  function applyDamageEnemy(en, eIdx, dmg) {
+    let rem = dmg;
+    if (en.shield > 0) {
+      const abs = Math.min(en.shield, rem);
+      en.shield -= abs;
+      rem -= abs;
+    }
+    en.hp = Math.max(0, en.hp - rem);
+    en.hitFlash = 10;
+    const pos = getEnemyCanvasPos(eIdx);
+    spawnFloatingText(pos.x, pos.y - 35, `-${dmg}`, '#fca5a5');
+  }
+
+  function applyDamageAlly(ally, aIdx, dmg) {
+    let rem = dmg;
+    if (ally.shield > 0) {
+      const abs = Math.min(ally.shield, rem);
+      ally.shield -= abs;
+      rem -= abs;
+    }
+    ally.hp = Math.max(0, ally.hp - rem);
+    ally.hitFlash = 10;
+    const pos = getAllyCanvasPos(aIdx);
+    spawnFloatingText(pos.x, pos.y - 35, `-${dmg}`, '#ef4444');
+  }
+
+  // ==========================================
+  // 10. CANVAS RENDERING & ANIMATION LOOP
+  // ==========================================
+  const canvas = document.getElementById('gameCanvas');
+  const ctx = canvas.getContext('2d');
+  let tick = 0;
+
+  function getAllyCanvasPos(idx) {
+    // Staggered left formation (#1 in front/top-right, #5 at back)
+    const coords = [
+      { x: 340, y: 145 },
+      { x: 250, y: 205 },
+      { x: 340, y: 265 },
+      { x: 240, y: 325 },
+      { x: 150, y: 255 }
+    ];
+    return coords[idx] || { x: 200, y: 200 };
+  }
+
+  function getEnemyCanvasPos(idx) {
+    const coords = [
+      { x: 770, y: 165 },
+      { x: 880, y: 245 },
+      { x: 770, y: 315 }
+    ];
+    return coords[idx] || { x: 800, y: 220 };
+  }
+
+  function spawnBeam(x1, y1, x2, y2, color) {
+    state.vfx.push({ x1, y1, x2, y2, color, life: 14 });
+  }
+
+  function spawnFloatingText(x, y, text, color) {
+    state.floatTexts.push({ x, y, text, color, life: 36 });
+  }
+
+  function updateHubMovement() {
+    let dx = playerHub.vx;
+    let dy = playerHub.vy;
+    if (keys['a'] || keys['arrowleft']) dx = -1;
+    if (keys['d'] || keys['arrowright']) dx = 1;
+    if (keys['w'] || keys['arrowup']) dy = -1;
+    if (keys['s'] || keys['arrowdown']) dy = 1;
+
+    if (dx !== 0 || dy !== 0) {
+      playerHub.x += dx * playerHub.speed;
+      playerHub.y += dy * playerHub.speed;
+      if (dx !== 0) playerHub.facing = dx > 0 ? 1 : -1;
+      playerHub.walkPhase += 0.25;
+    } else if (playerHub.targetX !== null) {
+      const dist = Math.hypot(playerHub.targetX - playerHub.x, playerHub.targetY - playerHub.y);
+      if (dist > 6) {
+        const ang = Math.atan2(playerHub.targetY - playerHub.y, playerHub.targetX - playerHub.x);
+        playerHub.x += Math.cos(ang) * playerHub.speed;
+        playerHub.y += Math.sin(ang) * playerHub.speed;
+        playerHub.facing = Math.cos(ang) >= 0 ? 1 : -1;
+        playerHub.walkPhase += 0.25;
+      } else {
+        playerHub.targetX = null;
+      }
+    }
+
+    playerHub.x = Math.max(50, Math.min(canvas.width - 50, playerHub.x));
+    playerHub.y = Math.max(70, Math.min(canvas.height - 50, playerHub.y));
+  }
+
+  function drawGridBackground() {
+    ctx.fillStyle = '#060a14';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.08)';
+    ctx.lineWidth = 1;
+    for (let x = 0; x < canvas.width; x += 50) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
+    }
+    for (let y = 0; y < canvas.height; y += 50) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
+    }
+  }
+
+  function drawCharacterSprite(x, y, color, label, subLabel, isCmd, isEnemy, bob, hpPct, shieldVal, isActing, hitFlash) {
+    ctx.save();
+    ctx.translate(x, y + bob);
+
+    // Spotlight ring if currently acting in Sequential order
+    if (isActing) {
+      ctx.strokeStyle = '#f59e0b';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.ellipse(0, 26, 36, 14, 0, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    // Shadow
+    ctx.fillStyle = 'rgba(0,0,0,0.45)';
+    ctx.beginPath();
+    ctx.ellipse(0, 26, 24, 9, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Body silhouette
+    ctx.fillStyle = hitFlash > 0 ? '#ffffff' : color;
+    if (isEnemy) {
+      // Spiky Virus Core
+      ctx.beginPath();
+      ctx.moveTo(0, -28);
+      ctx.lineTo(24, 0);
+      ctx.lineTo(0, 24);
+      ctx.lineTo(-24, 0);
+      ctx.closePath();
+      ctx.fill();
+      // Glowing eye
+      ctx.fillStyle = '#050811';
+      ctx.fillRect(-10, -6, 20, 6);
+      ctx.fillStyle = '#fef08a';
+      ctx.fillRect(-6, -5, 5, 4);
+      ctx.fillRect(2, -5, 5, 4);
+    } else {
+      // Humanoid Cyber Avatar / Unit
+      ctx.beginPath();
+      ctx.roundRect(-15, -14, 30, 34, 8);
+      ctx.fill();
+      // Head/Visor
+      ctx.fillStyle = hitFlash > 0 ? '#ffffff' : '#e2e8f0';
+      ctx.beginPath();
+      ctx.arc(0, -24, 12, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(-7, -27, 15, 5);
+      // Commander Cape / Crest
+      if (isCmd) {
+        ctx.strokeStyle = '#f59e0b';
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(-17, -16, 34, 38);
+      }
+    }
+
+    // HP & Shield Bar
+    if (hpPct !== null) {
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(-28, -46, 56, 7);
+      ctx.fillStyle = isEnemy ? '#ef4444' : '#22c55e';
+      ctx.fillRect(-28, -46, 56 * Math.max(0, hpPct), 7);
+      if (shieldVal > 0) {
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(-29, -47, 58, 9);
+      }
+    }
+
+    // Name Tag
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = 'bold 11px Segoe UI, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(label, 0, 42);
+    if (subLabel) {
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '10px Segoe UI, sans-serif';
+      ctx.fillText(subLabel, 0, 54);
+    }
+
+    ctx.restore();
+  }
+
+  function gameLoop() {
+    tick += 0.06;
+    ctx.save();
+    if (state.shakeTime > 0) {
+      state.shakeTime--;
+      ctx.translate((Math.random() - 0.5) * 8, (Math.random() - 0.5) * 8);
+    }
+
+    drawGridBackground();
+
+    if (state.mode === 'HUB') {
+      updateHubMovement();
+
+      // Draw Interactive Zones
+      for (const z of HUB_ZONES) {
+        const near = Math.hypot(playerHub.x - z.x, playerHub.y - z.y) < 135;
+        ctx.fillStyle = near ? 'rgba(56, 189, 248, 0.18)' : 'rgba(16, 23, 38, 0.85)';
+        ctx.strokeStyle = near ? '#f59e0b' : z.color;
+        ctx.lineWidth = near ? 3 : 1.5;
+        ctx.beginPath();
+        ctx.roundRect(z.x - z.w / 2, z.y - z.h / 2, z.w, z.h, 12);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = 'bold 13px Segoe UI, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(z.label, z.x, z.y - 4);
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '11px Segoe UI, sans-serif';
+        ctx.fillText(near ? '[Klik / Tekan SPASI]' : 'Dekati zona ini', z.x, z.y + 16);
+      }
+
+      // Draw Squad Preview on Floor
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = 'bold 12px Segoe UI, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('FORMASI TIM SAAT INI (#1 ➔ #5):', 40, 325);
+      for (let i = 0; i < 5; i++) {
+        const sx = 95 + i * 115;
+        const sy = 365;
+        const u = state.lineup[i];
+        ctx.strokeStyle = u ? u.color : '#2a3b5c';
+        ctx.strokeRect(sx - 42, sy - 26, 84, 52);
+        ctx.fillStyle = '#f1f5f9';
+        ctx.font = 'bold 11px Segoe UI, sans-serif';
+        ctx.textAlign = 'center';
+        if (u) {
+          ctx.fillText(`#${i + 1} ${u.name}`, sx, sy - 4);
+          ctx.fillStyle = '#e9d5ff';
+          ctx.fillText(`CS: ${u.cs}`, sx, sy + 13);
+        } else {
+          ctx.fillStyle = '#64748b';
+          ctx.fillText(`#${i + 1} Kosong`, sx, sy + 4);
+        }
+      }
+
+      // Draw Moving Player Commander
+      const walkBob = Math.sin(playerHub.walkPhase) * 4;
+      drawCharacterSprite(
+        playerHub.x, playerHub.y, state.cmd.color,
+        `${state.cmd.name} (Kamu)`, 'WASD / Klik Lantai',
+        true, false, walkBob, null, 0, false, 0
+      );
+
+    } else {
+      // BATTLE SCREEN ("TAMPILAN GELUT")
+      // Center Divider
+      ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+      ctx.setLineDash([8, 8]);
+      ctx.beginPath(); ctx.moveTo(550, 55); ctx.lineTo(550, 410); ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Top Sequence Timeline Banner
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
+      ctx.fillRect(0, 0, canvas.width, 44);
+      ctx.fillStyle = '#f59e0b';
+      ctx.font = 'bold 14px Segoe UI, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(state.battleBanner || 'PERTARUNGAN BERLANGSUNG', 550, 27);
+
+      // Draw Left Side: Player Squad (#1 -> #5)
+      for (let i = 0; i < 5; i++) {
+        const u = state.lineup[i];
+        if (!u || u.hp <= 0) continue;
+        if (u.hitFlash > 0) u.hitFlash--;
+        const pos = getAllyCanvasPos(i);
+        const bob = Math.sin(tick + i) * 3.5;
+        drawCharacterSprite(
+          pos.x + u.lunge, pos.y, u.color,
+          `#${i + 1} ${u.name}`, `CS:${u.cs} | ATK:${u.atk}`,
+          u.isCommander, false, bob, u.hp / u.maxHp, u.shield,
+          state.activeStepIdx === i, u.hitFlash
+        );
+      }
+
+      // Draw Right Side: Animated Enemies
+      for (let i = 0; i < state.enemies.length; i++) {
+        const en = state.enemies[i];
+        if (en.hp <= 0) continue;
+        if (en.hitFlash > 0) en.hitFlash--;
+        const pos = getEnemyCanvasPos(i);
+        const bob = Math.sin(tick * 1.2 + en.animOffset) * 5;
+        drawCharacterSprite(
+          pos.x + en.lunge, pos.y, en.color,
+          en.name, `HP:${en.hp} | ATK:${en.atk}`,
+          false, true, bob, en.hp / en.maxHp, en.shield,
+          false, en.hitFlash
+        );
+      }
+    }
+
+    // Draw Beams / Slashes VFX
+    state.vfx = state.vfx.filter(v => v.life > 0);
+    for (const v of state.vfx) {
+      ctx.strokeStyle = v.color;
+      ctx.lineWidth = v.life * 0.45;
+      ctx.beginPath();
+      ctx.moveTo(v.x1, v.y1);
+      ctx.lineTo(v.x2, v.y2);
+      ctx.stroke();
+      v.life--;
+    }
+
+    // Draw Floating Damage/Buff Numbers
+    state.floatTexts = state.floatTexts.filter(f => f.life > 0);
+    for (const f of state.floatTexts) {
+      ctx.fillStyle = f.color;
+      ctx.font = 'bold 14px Segoe UI, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(f.text, f.x, f.y);
+      f.y -= 0.9;
+      f.life--;
+    }
+
+    ctx.restore();
+    requestAnimationFrame(gameLoop);
+  }
+
+  // ==========================================
+  // 11. PVP DECK & EVALUATION QUIZ
+  // ==========================================
+  function exportPvPDeck() {
+    const active = state.lineup.filter(u => u && u.hp > 0).slice(0, 3).map((u, idx) => ({
+      id: 'pvp-' + idx,
+      name: u.name,
+      hp: u.maxHp,
+      maxHp: u.maxHp,
+      atk: u.atk,
+      shield: checkBubbleSorted() ? 30 : 0,
+      color: u.color,
+      animOffset: idx,
+      hitFlash: 0,
+      lunge: 0
+    }));
+    const payload = { owner: document.getElementById('studentName').value || 'Siswa', enemies: active };
+    const str = JSON.stringify(payload);
+    document.getElementById('myDeckOut').value = str;
+    navigator.clipboard?.writeText(str);
+    alert('Kode formasi berhasil dibuat & disalin!');
+  }
+
+  function importPvPDeck() {
+    try {
+      const data = JSON.parse(document.getElementById('enemyDeckIn').value);
+      if (!data.enemies || !data.enemies.length) throw new Error();
+      state.enemies = data.enemies;
+      document.getElementById('stageLabel').innerText = `PvP VS ${data.owner}`;
+      switchView('arena');
+      alert(`Lawan (${data.owner}) dimuat ke Portal Gelut!`);
+    } catch {
+      alert('Kode formasi tidak valid!');
+    }
+  }
+
+  const QUIZ_ITEMS = [
+    {
+      q: '1. [Sequential] Urutan serang berjalan dari #1 ➔ #5. Agar unit STRIKE.bat mendapat bonus +22 ATK dari PATCH.exe sebelum menyerang, bagaimana posisi yang benar?',
+      opts: [
+        'PATCH.exe di #2 dan STRIKE.bat di #3',
+        'STRIKE.bat di #1 dan PATCH.exe di #4',
+        'Keduanya ditaruh di #5'
+      ],
+      ans: 0
+    },
+    {
+      q: '2. [Bubble Sort] Diberikan Clock Speed: [50, 20, 35]. Berapa kali SWAP bersebelahan minimal agar urut dari Kecil ➔ Besar?',
+      opts: [
+        '1 kali swap',
+        '2 kali swap (50⇄20, lalu 50⇄35)',
+        '4 kali swap'
+      ],
+      ans: 1
+    },
+    {
+      q: '3. [Analisis Algoritma] Mengapa unit PULSE.py (+16 ATK per unit di urutan sebelumnya) paling kuat jika ditaruh di slot #5?',
+      opts: [
+        'Karena mengeksekusi paling awal',
+        'Karena menghitung seluruh 4 karakter aktif di urutan #1 sampai #4 sebelum dirinya',
+        'Karena kebal serangan musuh'
+      ],
+      ans: 1
+    }
+  ];
+
+  function renderQuiz() {
+    document.getElementById('quizBox').innerHTML = QUIZ_ITEMS.map((item, qIdx) => `
+      <div style="background:var(--panel-2); padding:11px; border-radius:8px; margin-bottom:9px;">
+        <strong style="font-size:0.86rem;">${item.q}</strong>
+        <div style="margin-top:6px; display:flex; flex-direction:column; gap:5px;">
+          ${item.opts.map((opt, oIdx) => `
+            <label style="font-size:0.82rem; cursor:pointer;">
+              <input type="radio" name="q_${qIdx}" value="${oIdx}" /> ${opt}
+            </label>
+          `).join('')}
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function gradeEvaluation() {
+    let correct = 0;
+    QUIZ_ITEMS.forEach((item, idx) => {
+      const chosen = document.querySelector(`input[name="q_${idx}"]:checked`);
+      if (chosen && parseInt(chosen.value) === item.ans) correct++;
+    });
+    const quizScore = Math.round((correct / QUIZ_ITEMS.length) * 100);
+    const swapEff = state.totalSwaps > 0 ? Math.round((state.optimalSwaps / state.totalSwaps) * 100) : 0;
+    const finalGrade = Math.round(quizScore * 0.5 + swapEff * 0.3 + Math.min(100, state.battlesWon * 35) * 0.2);
+
+    const out = {
+      waktu: new Date().toISOString(),
+      nama: document.getElementById('studentName').value,
+      kelas: document.getElementById('studentClass').value,
+      commander: state.cmd.name,
+      stage_menang: state.battlesWon,
+      efisiensi_bubble_sort: `${swapEff}% (${state.optimalSwaps}/${state.totalSwaps})`,
+      nilai_kuis: quizScore,
+      nilai_akhir: finalGrade
+    };
+    document.getElementById('evalResultCard').style.display = 'block';
+    document.getElementById('evalJson').innerText = JSON.stringify(out, null, 2);
+  }
+
+  function copyEvaluation() {
+    navigator.clipboard?.writeText(document.getElementById('evalJson').innerText);
+    alert('Data evaluasi JSON disalin!');
+  }
+
+  init();
+</script>
+</body>
+</html>
