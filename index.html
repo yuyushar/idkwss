@@ -1265,2149 +1265,2230 @@
     </div>
 
     <script>
-      // =========================================================
-      // 1. DATA COMMANDERS, UNITS, RECIPES & STAGES
-      // =========================================================
-      const COMMANDERS = [
-        {
-          id: "kaelen",
-          name: "Kaelen",
-          focus: "Fokus ATK (Striker)",
-          color: "#38bdf8",
-          hp: 145,
-          atk: 36,
-          shield: 10,
-          cs: 45,
-          desc: "Menyerang musuh terdepan dengan tebasan plasma ber-damage tinggi.",
-        },
-        {
-          id: "lyra",
-          name: "Lyra",
-          focus: "Fokus DEF / Shield (Guardian)",
-          color: "#22c55e",
-          hp: 185,
-          atk: 20,
-          shield: 35,
-          cs: 28,
-          desc: "Menyerang musuh sekaligus menambah +20 Shield ke seluruh tim.",
-        },
-        {
-          id: "vex",
-          name: "Vex",
-          focus: "Fokus SPEED / CS Rendah (Tactician)",
-          color: "#a855f7",
-          hp: 135,
-          atk: 28,
-          shield: 15,
-          cs: 14,
-          desc: "Menyerang 2x berturut-turut (65% ATK per hit) dengan CS awal sangat rendah.",
-        },
-      ];
-
-      const RAW_UNITS = [
-        {
-          id: "PATCH",
-          name: "PATCH.exe",
-          role: "Buffer",
-          cost: 2,
-          hp: 95,
-          atk: 14,
-          color: "#34d399",
-          desc: "Beri +22 ATK ke karakter urutan berikutnya (#i + 1).",
-        },
-        {
-          id: "STRIKE",
-          name: "STRIKE.bat",
-          role: "Striker",
-          cost: 3,
-          hp: 105,
-          atk: 35,
-          color: "#f87171",
-          desc: "Serang musuh. Jika sudah kena buff, damage 1.5x Critical!",
-        },
-        {
-          id: "SHIELD",
-          name: "SHIELD.sys",
-          role: "Tank",
-          cost: 2,
-          hp: 150,
-          atk: 12,
-          color: "#60a5fa",
-          desc: "Beri +25 Shield ke diri sendiri & urutan sebelumnya (#i - 1).",
-        },
-        {
-          id: "HOOK",
-          name: "HOOK.dll",
-          role: "Trigger",
-          cost: 3,
-          hp: 100,
-          atk: 22,
-          color: "#c084fc",
-          desc: "Serang musuh & picu serangan susulan dari (#i + 1).",
-        },
-        {
-          id: "PULSE",
-          name: "PULSE.py",
-          role: "Finisher",
-          cost: 4,
-          hp: 115,
-          atk: 20,
-          color: "#fbbf24",
-          desc: "Damage +16 untuk setiap karakter aktif di urutan sebelumnya.",
-        },
-      ];
-
-      const RECIPES = [
-        {
-          id: "PLASMA_EDGE",
-          name: "PLASMA_EDGE.v2",
-          tier: "RARE",
-          role: "Burst Striker",
-          ingredients: ["PATCH", "STRIKE"],
-          hp: 170,
-          atk: 55,
-          color: "#fb7185",
-          desc: "Paketan Buffer+Striker: Tebasan Critical 55 DMG + memberi +15 ATK ke tim.",
-        },
-        {
-          id: "AEGIS_RELAY",
-          name: "AEGIS_RELAY.v2",
-          tier: "RARE",
-          role: "Fortress Trigger",
-          ingredients: ["SHIELD", "HOOK"],
-          hp: 215,
-          atk: 32,
-          color: "#38bdf8",
-          desc: "Paketan Tank+Trigger: Memberi +35 Shield ke seluruh tim & memicu serangan #i+1.",
-        },
-        {
-          id: "FLUX_OVERCLOCK",
-          name: "FLUX_OVERCLOCK.v2",
-          tier: "RARE",
-          role: "Chain Finisher",
-          ingredients: ["PATCH", "PULSE"],
-          hp: 180,
-          atk: 42,
-          color: "#a78bfa",
-          desc: "Paketan Buffer+Finisher: Damage +25 per karakter di depannya.",
-        },
-        {
-          id: "OMEGA_CHRONO",
-          name: "★ OMEGA_CHRONO.exe",
-          tier: "LEGENDARY",
-          role: "Mythic Core (Bebas Semua Commander)",
-          ingredients: ["STRIKE", "SHIELD", "PULSE"],
-          hp: 290,
-          atk: 70,
-          color: "#f59e0b",
-          desc: "[LEGENDARY OP] Serang SELURUH musuh (AoE 70 DMG) +35 Shield tim. Jika Bubble Overdrive aktif, damage 2x lipat!",
-        },
-      ];
-
-      const SOLO_STAGES = [
-        {
-          name: "STAGE 1/3: Corrupt Sector",
-          enemies: [
+          // =========================================================
+          // 1. DATA COMMANDERS, UNITS, RECIPES & STAGES
+          // =========================================================
+          const COMMANDERS = [
             {
-              id: "e1",
-              name: "Malware_01",
-              hp: 120,
-              maxHp: 120,
-              atk: 22,
-              shield: 0,
-              color: "#ef4444",
-              animOffset: 0,
-              hitFlash: 0,
-              lunge: 0,
+              id: "kaelen",
+              name: "Kaelen",
+              focus: "Fokus ATK (Striker)",
+              color: "#38bdf8",
+              hp: 145,
+              atk: 36,
+              shield: 10,
+              cs: 45,
+              desc: "Menyerang musuh terdepan dengan tebasan plasma ber-damage tinggi.",
             },
             {
-              id: "e2",
-              name: "Trojan_Bit",
-              hp: 105,
-              maxHp: 105,
-              atk: 28,
-              shield: 0,
-              color: "#f97316",
-              animOffset: 1.5,
-              hitFlash: 0,
-              lunge: 0,
-            },
-          ],
-        },
-        {
-          name: "STAGE 2/3: Infinite Loop",
-          enemies: [
-            {
-              id: "e1",
-              name: "Loop_Guard",
-              hp: 175,
-              maxHp: 175,
-              atk: 26,
-              shield: 25,
-              color: "#ec4899",
-              animOffset: 0.4,
-              hitFlash: 0,
-              lunge: 0,
+              id: "lyra",
+              name: "Lyra",
+              focus: "Fokus DEF / Shield (Guardian)",
+              color: "#22c55e",
+              hp: 185,
+              atk: 20,
+              shield: 35,
+              cs: 28,
+              desc: "Menyerang musuh sekaligus menambah +20 Shield ke seluruh tim.",
             },
             {
-              id: "e2",
-              name: "Syntax_Error",
+              id: "vex",
+              name: "Vex",
+              focus: "Fokus SPEED / CS Rendah (Tactician)",
+              color: "#a855f7",
               hp: 135,
-              maxHp: 135,
-              atk: 38,
-              shield: 0,
-              color: "#ef4444",
-              animOffset: 1.9,
-              hitFlash: 0,
-              lunge: 0,
-            },
-            {
-              id: "e3",
-              name: "Null_Pointer",
-              hp: 125,
-              maxHp: 125,
-              atk: 32,
-              shield: 0,
-              color: "#a855f7",
-              animOffset: 3.1,
-              hitFlash: 0,
-              lunge: 0,
-            },
-          ],
-        },
-        {
-          name: "STAGE 3/3: Deadlock Overlord (BOSS)",
-          enemies: [
-            {
-              id: "e1",
-              name: "Kernel_Panic",
-              hp: 250,
-              maxHp: 250,
-              atk: 36,
-              shield: 45,
-              color: "#dc2626",
-              animOffset: 0,
-              hitFlash: 0,
-              lunge: 0,
-            },
-            {
-              id: "e2",
-              name: "Memory_Leak",
-              hp: 165,
-              maxHp: 165,
-              atk: 44,
-              shield: 10,
-              color: "#e11d48",
-              animOffset: 1.2,
-              hitFlash: 0,
-              lunge: 0,
-            },
-            {
-              id: "e3",
-              name: "SegFault_Prime",
-              hp: 175,
-              maxHp: 175,
-              atk: 42,
+              atk: 28,
               shield: 15,
-              color: "#9333ea",
-              animOffset: 2.5,
-              hitFlash: 0,
-              lunge: 0,
+              cs: 14,
+              desc: "Menyerang 2x berturut-turut (65% ATK per hit) dengan CS awal sangat rendah.",
             },
-          ],
-        },
-      ];
-
-      // Buffed Stages for 2-Player Co-op Mode!
-      const COOP_STAGES = [
-        {
-          name: "CO-OP STAGE 1/3: Dual-Core Virus",
-          enemies: [
-            {
-              id: "ce1",
-              name: "Worm_Titan",
-              hp: 230,
-              maxHp: 230,
-              atk: 30,
-              shield: 20,
-              color: "#ef4444",
-              animOffset: 0,
-              hitFlash: 0,
-              lunge: 0,
-            },
-            {
-              id: "ce2",
-              name: "Ransom_Node",
-              hp: 190,
-              maxHp: 190,
-              atk: 36,
-              shield: 0,
-              color: "#f97316",
-              animOffset: 1.4,
-              hitFlash: 0,
-              lunge: 0,
-            },
-          ],
-        },
-        {
-          name: "CO-OP STAGE 2/3: Recursive Hydra",
-          enemies: [
-            {
-              id: "ce1",
-              name: "Hydra_Alpha",
-              hp: 290,
-              maxHp: 290,
-              atk: 34,
-              shield: 40,
-              color: "#ec4899",
-              animOffset: 0.3,
-              hitFlash: 0,
-              lunge: 0,
-            },
-            {
-              id: "ce2",
-              name: "Hydra_Beta",
-              hp: 240,
-              maxHp: 240,
-              atk: 44,
-              shield: 15,
-              color: "#ef4444",
-              animOffset: 1.8,
-              hitFlash: 0,
-              lunge: 0,
-            },
-            {
-              id: "ce3",
-              name: "Hydra_Gamma",
-              hp: 220,
-              maxHp: 220,
-              atk: 38,
-              shield: 10,
-              color: "#a855f7",
-              animOffset: 2.9,
-              hitFlash: 0,
-              lunge: 0,
-            },
-          ],
-        },
-        {
-          name: "CO-OP FINAL BOSS: Omega Rootkit",
-          enemies: [
-            {
-              id: "ce1",
-              name: "OMEGA_ROOTKIT",
-              hp: 420,
-              maxHp: 420,
-              atk: 45,
-              shield: 70,
-              color: "#dc2626",
-              animOffset: 0,
-              hitFlash: 0,
-              lunge: 0,
-            },
-            {
-              id: "ce2",
-              name: "Kernel_Crasher",
-              hp: 260,
-              maxHp: 260,
-              atk: 52,
-              shield: 20,
-              color: "#e11d48",
-              animOffset: 1.3,
-              hitFlash: 0,
-              lunge: 0,
-            },
-            {
-              id: "ce3",
-              name: "ZeroDay_Daemon",
-              hp: 260,
-              maxHp: 260,
-              atk: 48,
-              shield: 25,
-              color: "#9333ea",
-              animOffset: 2.4,
-              hitFlash: 0,
-              lunge: 0,
-            },
-          ],
-        },
-      ];
-
-      // =========================================================
-      // 2. GAME & PEERJS CO-OP STATE
-      // =========================================================
-      let state = {
-        studentName: "",
-        studentClass: "",
-        gameMode: "SOLO", // 'SOLO' or 'COOP'
-        coopRole: "NONE", // 'HOST' (P1) or 'GUEST' (P2)
-        roomCode: "",
-        sheetsUrl:
-          localStorage.getItem("cs_sheets_url") ||
-          "https://script.google.com/macros/s/AKfycbyMByPxJfUV_VMJL4rKuFwAGFBcpmRyBKmsePD3tzcMNLZJyKOA2umLaB-OxIYUPaXUDA/exec",
-        cmd: COMMANDERS[0],
-        coins: 14,
-        stageIdx: 0,
-        lineup: [null, null, null, null, null],
-        shop: [],
-        trackedRecipeId: "OMEGA_CHRONO",
-        totalSwaps: 0,
-        optimalSwaps: 0,
-        battlesWon: 0,
-        arenaPhase: "PREP", // 'PREP' or 'BATTLE'
-        battleSpeed: 1,
-        activeStepIdx: -1,
-        battleBanner: "",
-        enemies: [],
-        vfx: [],
-        floatTexts: [],
-        shakeTime: 0,
-        myReady: false,
-        partner: {
-          connected: false,
-          name: "Teman Co-op",
-          cmd: COMMANDERS[1],
-          x: 610,
-          y: 245,
-          targetX: 610,
-          targetY: 245,
-          walkPhase: 0,
-          ready: false,
-        },
-      };
-
-      // Local player movement on the shared map
-      const myAvatar = {
-        x: 480,
-        y: 245,
-        targetX: 480,
-        targetY: 245,
-        walkPhase: 0,
-        pendingZone: null,
-      };
-
-      // Shared Map Interactive Stations (Accessible by both P1 and P2!)
-      const MAP_ZONES = [
-        {
-          id: "shop",
-          label: "🛒 MEMORY SHOP",
-          sub: "Klik untuk beli unit tim",
-          x: 230,
-          y: 120,
-          w: 200,
-          h: 76,
-          color: "#38bdf8",
-        },
-        {
-          id: "recipe",
-          label: "📘 BUKU RESEP & ★ LEGEND",
-          sub: "Klik untuk sintesis tim",
-          x: 550,
-          y: 110,
-          w: 235,
-          h: 76,
-          color: "#f59e0b",
-        },
-        {
-          id: "battle",
-          label: "⚔️ PORTAL GELUT CO-OP",
-          sub: "Klik untuk siap bertarung",
-          x: 870,
-          y: 120,
-          w: 210,
-          h: 76,
-          color: "#22c55e",
-        },
-      ];
-
-      // PeerJS Variables
-      let peer = null;
-      let conn = null;
-      let posSyncInterval = null;
-
-      // =========================================================
-      // 3. PEERJS P2P + LOCAL TAB CONNECTION LOGIC (HOST & JOIN)
-      // =========================================================
-      const PEER_CONFIG = {
-        debug: 1,
-        config: {
-          iceServers: [
-            { urls: "stun:stun.l.google.com:19302" },
-            { urls: "stun:stun1.l.google.com:19302" },
-            { urls: "stun:stun2.l.google.com:19302" },
-          ],
-        },
-      };
-
-      // Jalur instan jika dites di 2 tab browser pada 1 perangkat yang sama
-      const localTabChannel =
-        typeof BroadcastChannel !== "undefined"
-          ? new BroadcastChannel("cswap_coop_room_v2")
-          : null;
-      let joinTimeoutTimer = null;
-
-      if (localTabChannel) {
-        localTabChannel.onmessage = (ev) => {
-          const msg = ev.data;
-          if (!msg || msg.room !== state.roomCode) return;
-          if (msg.senderId === myPeerSessionId) return;
-          handleIncomingCoopMessage(msg.payload);
-        };
-      }
-
-      const myPeerSessionId = "usr-" + Math.random().toString(36).slice(2, 9);
-
-      function selectGameMode(mode) {
-        state.gameMode = mode;
-        document
-          .getElementById("modeCardSolo")
-          .classList.toggle("active", mode === "SOLO");
-        document
-          .getElementById("modeCardCoop")
-          .classList.toggle("active", mode === "COOP");
-        document.getElementById("coopLobbyBox").style.display =
-          mode === "COOP" ? "block" : "none";
-      }
-
-      function hostCoopRoom() {
-        const nameVal =
-          document.getElementById("inputStudentName").value.trim() ||
-          "Player 1";
-        state.studentName = nameVal;
-
-        if (peer) {
-          try {
-            peer.destroy();
-          } catch {}
-        }
-        const random4 = Math.floor(1000 + Math.random() * 9000).toString();
-        state.roomCode = random4;
-        state.coopRole = "HOST";
-
-        const statusEl = document.getElementById("coopConnStatus");
-        const codeEl = document.getElementById("hostCodeDisplay");
-        codeEl.innerText = `KODE ROOM: ${random4}`;
-        statusEl.style.color = "#f59e0b";
-        statusEl.innerText = `⏳ Menyiapkan room ${random4}...`;
-
-        if (typeof Peer === "undefined") {
-          statusEl.innerText = `⚠️ Mode Tab Lokal aktif (Kode: ${random4}). Buka tab lain & masukkan kode ini.`;
-          return;
-        }
-
-        peer = new Peer("cswap-room-" + random4, PEER_CONFIG);
-
-        peer.on("open", () => {
-          statusEl.style.color = "#f59e0b";
-          statusEl.innerText = `📡 Room ${random4} AKTIF! Menunggu Pemain 2 menekan "Gabung"...`;
-        });
-
-        peer.on("connection", (incomingConn) => {
-          conn = incomingConn;
-          setupPeerDataHandlers();
-        });
-
-        peer.on("error", (err) => {
-          statusEl.style.color = "#ef4444";
-          if (err.type === "unavailable-id") {
-            statusEl.innerText =
-              '⚠️ Kode bentrok, klik "Buat Kode Room" sekali lagi.';
-          } else {
-            statusEl.innerText = `❌ Gagal terhubung ke broker P2P (${err.type}). Cek koneksi internet.`;
-          }
-        });
-      }
-
-      function joinCoopRoom() {
-        const code = document.getElementById("joinCodeInput").value.trim();
-        if (!code) return alert("Masukkan kode 4 digit dari temanmu!");
-        const nameVal =
-          document.getElementById("inputStudentName").value.trim() ||
-          "Player 2";
-        state.studentName = nameVal;
-
-        if (peer) {
-          try {
-            peer.destroy();
-          } catch {}
-        }
-        if (joinTimeoutTimer) clearTimeout(joinTimeoutTimer);
-
-        state.roomCode = code;
-        state.coopRole = "GUEST";
-
-        const statusEl = document.getElementById("coopConnStatus");
-        statusEl.style.color = "#f59e0b";
-        statusEl.innerText = `⏳ Mencari Room ${code}...`;
-
-        // Coba sapa lewat tab lokal dulu (jika 1 laptop 2 tab)
-        sendPeer({ type: "HELLO", name: state.studentName, cmd: state.cmd });
-
-        if (typeof Peer === "undefined") return;
-
-        peer = new Peer(PEER_CONFIG);
-
-        peer.on("open", () => {
-          statusEl.innerText = `⏳ Menyambungkan ke perangkat Host (${code})...`;
-          conn = peer.connect("cswap-room-" + code, {
-            reliable: true,
-            serialization: "json",
-          });
-          setupPeerDataHandlers();
-
-          // Timeout 12 detik jika terblokir firewall Wi-Fi
-          joinTimeoutTimer = setTimeout(() => {
-            if (!state.partner.connected) {
-              statusEl.style.color = "#ef4444";
-              statusEl.innerText = `❌ Timeout (12 dtk): Tidak bisa menembus jaringan Host ${code}. Pastikan kode benar atau gunakan Hotspot HP yang sama.`;
-            }
-          }, 12000);
-        });
-
-        peer.on("error", (err) => {
-          if (joinTimeoutTimer) clearTimeout(joinTimeoutTimer);
-          statusEl.style.color = "#ef4444";
-          if (err.type === "peer-unavailable") {
-            statusEl.innerText = `❌ Room ${code} tidak ditemukan! Pastikan Pemain 1 sudah klik "Buat Kode Room" dan halamannya tidak di-refresh.`;
-          } else {
-            statusEl.innerText = `❌ Error P2P: ${err.type}`;
-          }
-        });
-      }
-
-      function setupPeerDataHandlers() {
-        if (!conn) return;
-
-        conn.on("open", () => {
-          if (joinTimeoutTimer) clearTimeout(joinTimeoutTimer);
-          state.partner.connected = true;
-          sendPeer({
-            type: "HELLO",
-            name: state.studentName,
-            cmd: state.cmd,
-          });
-        });
-
-        conn.on("data", (msg) => {
-          handleIncomingCoopMessage(msg);
-        });
-
-        conn.on("close", () => {
-          state.partner.connected = false;
-          const statusEl = document.getElementById("coopConnStatus");
-          if (statusEl) {
-            statusEl.style.color = "#ef4444";
-            statusEl.innerText = "⚠️ Koneksi dengan teman terputus.";
-          }
-        });
-      }
-
-      function handleIncomingCoopMessage(msg) {
-        if (!msg || !msg.type) return;
-
-        if (msg.type === "HELLO") {
-          const wasConnected = state.partner.connected;
-          state.partner.connected = true;
-          state.partner.name = msg.name || "Teman";
-          if (msg.cmd) state.partner.cmd = msg.cmd;
-
-          const statusEl = document.getElementById("coopConnStatus");
-          if (statusEl) {
-            statusEl.style.color = "#22c55e";
-            statusEl.innerText = `🟢 TERHUBUNG DENGAN: ${state.partner.name} (Room ${state.roomCode})!`;
-          }
-
-          // Balas sapaan balik agar kedua sisi sama-sama konfirmasi terhubung
-          if (!wasConnected || !msg.isReply) {
-            sendPeer({
-              type: "HELLO",
-              name: state.studentName,
-              cmd: state.cmd,
-              isReply: true,
-            });
-          }
-
-          if (
-            document.getElementById("screen-arena").classList.contains("active")
-          ) {
-            placePartnerCommanderInLineup();
-            renderSeqStrip();
-          }
-        }
-
-        if (msg.type === "MOVE") {
-          state.partner.targetX = msg.x;
-          state.partner.targetY = msg.y;
-        }
-
-        if (msg.type === "SYNC_BOARD") {
-          state.lineup = msg.lineup;
-          state.totalSwaps = msg.totalSwaps;
-          state.optimalSwaps = msg.optimalSwaps;
-          renderSeqStrip();
-        }
-
-        if (msg.type === "READY_STATE") {
-          state.partner.ready = msg.ready;
-          if (
-            state.myReady &&
-            state.partner.ready &&
-            state.arenaPhase === "PREP"
-          ) {
-            startBattleSequence();
-          }
-        }
-
-        if (msg.type === "START_BATTLE") {
-          if (state.arenaPhase === "PREP") {
-            startBattleSequence();
-          }
-        }
-      }
-
-      function sendPeer(payload) {
-        if (conn && conn.open) {
-          conn.send(payload);
-        }
-        if (localTabChannel && state.roomCode) {
-          localTabChannel.postMessage({
-            room: state.roomCode,
-            senderId: myPeerSessionId,
-            payload,
-          });
-        }
-      }
-
-      // =========================================================
-      // 4. SCREEN NAVIGATION & MATERI
-      // =========================================================
-      function showScreen(screenId) {
-        document
-          .querySelectorAll(".screen")
-          .forEach((s) => s.classList.remove("active"));
-        document.getElementById("screen-" + screenId).classList.add("active");
-      }
-
-      function toggleFullScreen() {
-        if (!document.fullscreenElement) {
-          document.documentElement.requestFullscreen().catch(() => {});
-        } else {
-          document.exitFullscreen().catch(() => {});
-        }
-      }
-
-      function openModal(id) {
-        if (id === "shopModal") renderShop();
-        if (id === "recipeModal") renderRecipes();
-        document.getElementById(id).classList.add("open");
-      }
-      function closeModal(id) {
-        document.getElementById(id).classList.remove("open");
-      }
-
-      function saveSheetsUrl() {
-        state.sheetsUrl = document
-          .getElementById("sheetsUrlInput")
-          .value.trim();
-        localStorage.setItem("cs_sheets_url", state.sheetsUrl);
-        closeModal("sheetsModal");
-        alert("URL Google Sheets disimpan!");
-      }
-
-      function startFromMenu() {
-        const nameVal = document
-          .getElementById("inputStudentName")
-          .value.trim();
-        const classVal = document
-          .getElementById("inputStudentClass")
-          .value.trim();
-        if (!nameVal) {
-          alert("Silakan isi Nama Lengkap Siswa terlebih dahulu!");
-          document.getElementById("inputStudentName").focus();
-          return;
-        }
-        if (state.gameMode === "COOP" && !state.partner.connected) {
-          alert(
-            "Mode Co-op membutuhkan 2 pemain terhubung! Buat kode room atau gabung kode temanmu dulu.",
-          );
-          return;
-        }
-        state.studentName = nameVal;
-        state.studentClass = classVal || "SMK RPL";
-        initBubDemo();
-        showScreen("materi");
-      }
-
-      function switchMateriTab(tab) {
-        document
-          .getElementById("pill-seq")
-          .classList.toggle("active", tab === "seq");
-        document
-          .getElementById("pill-bub")
-          .classList.toggle("active", tab === "bub");
-        document.getElementById("materi-seq").style.display =
-          tab === "seq" ? "block" : "none";
-        document.getElementById("materi-bub").style.display =
-          tab === "bub" ? "block" : "none";
-      }
-
-      function runSeqDemo(correctOrder) {
-        const out = document.getElementById("seqDemoOutput");
-        if (correctOrder) {
-          out.innerHTML = `
-        <span style="color:#86efac; font-weight:800;">✔ EKSEKUSI BERURUTAN (#1 PATCH ➔ #2 STRIKE):</span><br/>
-        1. Baris #1: <code>PATCH.exe</code> berjalan duluan ➔ <code>STRIKE.bat</code> mendapat <strong>+22 ATK</strong>.<br/>
-        2. Baris #2: <code>STRIKE.bat</code> menyerang dengan (35 + 22) × 1.5 = <strong style="color:#f59e0b;">85 DAMAGE CRITICAL!</strong>
-      `;
-        } else {
-          out.innerHTML = `
-        <span style="color:#fca5a5; font-weight:800;">✘ URUTAN TERBALIK (#1 STRIKE ➔ #2 PATCH):</span><br/>
-        1. Baris #1: <code>STRIKE.bat</code> langsung menyerang tanpa buff = <strong>35 DAMAGE</strong>.<br/>
-        2. Baris #2: <code>PATCH.exe</code> baru memberi buff setelah serangan selesai (terlambat!).
-      `;
-        }
-      }
-
-      let bubDemoArr = [65, 20, 40];
-      function initBubDemo() {
-        bubDemoArr = [65, 20, 40];
-        renderBubDemo();
-      }
-      function renderBubDemo() {
-        const box = document.getElementById("bubDemoBoard");
-        let html = "";
-        for (let i = 0; i < bubDemoArr.length; i++) {
-          html += `<div class="sim-node">CS: ${bubDemoArr[i]}</div>`;
-          if (i < bubDemoArr.length - 1) {
-            html += `<button class="btn btn-outline btn-sm" onclick="swapBubDemo(${i})">⇄</button>`;
-          }
-        }
-        box.innerHTML = html;
-        const sorted =
-          bubDemoArr[0] <= bubDemoArr[1] && bubDemoArr[1] <= bubDemoArr[2];
-        const st = document.getElementById("bubDemoStatus");
-        st.style.color = sorted ? "#22c55e" : "#f59e0b";
-        st.innerText = sorted
-          ? "✅ Berhasil! Data sudah terurut Ascending (20 ≤ 40 ≤ 65)."
-          : "Belum urut! Klik ⇄ pada pasangan angka yang kirinya lebih besar dari kanannya.";
-      }
-      function swapBubDemo(idx) {
-        const tmp = bubDemoArr[idx];
-        bubDemoArr[idx] = bubDemoArr[idx + 1];
-        bubDemoArr[idx + 1] = tmp;
-        renderBubDemo();
-      }
-
-      // =========================================================
-      // 5. COMMANDER SELECTION & ENTER SHARED CO-OP ARENA
-      // =========================================================
-      function goToCommanderSelect() {
-        renderCommanders();
-        showScreen("commander");
-      }
-
-      function renderCommanders() {
-        document.getElementById("cmdGrid").innerHTML = COMMANDERS.map(
-          (c) => `
-      <div class="mode-card ${state.cmd.id === c.id ? "active" : ""}" onclick="pickCommander('${c.id}')">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <strong style="font-size:1.05rem; color:${c.color};">${c.name}</strong>
-          <span style="font-size:0.74rem; background:#090e1a; padding:3px 8px; border-radius:6px;">${c.focus}</span>
-        </div>
-        <p style="font-size:0.8rem; color:var(--muted); margin-top:8px; line-height:1.45;">${c.desc}</p>
-        <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:10px; font-size:0.76rem; font-weight:700;">
-          <span style="background:#090e1a; padding:3px 7px; border-radius:5px;">❤️ HP: ${c.hp}</span>
-          <span style="background:#090e1a; padding:3px 7px; border-radius:5px;">⚔️ ATK: ${c.atk}</span>
-          <span style="background:#090e1a; padding:3px 7px; border-radius:5px;">🛡️ Shield: ${c.shield}</span>
-          <span style="background:#090e1a; padding:3px 7px; border-radius:5px; color:#e9d5ff;">⚡ CS: ${c.cs}</span>
-        </div>
-      </div>
-    `,
-        ).join("");
-      }
-
-      function pickCommander(id) {
-        state.cmd = COMMANDERS.find((c) => c.id === id);
-        renderCommanders();
-      }
-
-      function makeCommanderUnit(cmdObj, ownerName, ownerRoleTag) {
-        return {
-          uid: "cmd-" + ownerRoleTag,
-          rawId: "COMMANDER",
-          name: `${cmdObj.name} (${ownerName})`,
-          role: ownerRoleTag,
-          isCommander: true,
-          ownerTag: ownerRoleTag,
-          tier: "CMD",
-          hp: cmdObj.hp,
-          maxHp: cmdObj.hp,
-          atk: cmdObj.atk,
-          shield: cmdObj.shield,
-          cs: cmdObj.cs,
-          color: cmdObj.color,
-          desc: cmdObj.desc,
-          buffed: false,
-          lunge: 0,
-          hitFlash: 0,
-        };
-      }
-
-      function placePartnerCommanderInLineup() {
-        if (state.gameMode !== "COOP") return;
-        const myTag = state.coopRole === "HOST" ? "P1" : "P2";
-        const partnerTag = state.coopRole === "HOST" ? "P2" : "P1";
-
-        // Ensure my commander is in lineup
-        if (!state.lineup.some((u) => u && u.ownerTag === myTag)) {
-          const slot = state.coopRole === "HOST" ? 0 : 1;
-          state.lineup[slot] = makeCommanderUnit(
-            state.cmd,
-            state.studentName,
-            myTag,
-          );
-        }
-        // Ensure partner's commander is in lineup
-        const existingIdx = state.lineup.findIndex(
-          (u) => u && u.ownerTag === partnerTag,
-        );
-        const partnerUnit = makeCommanderUnit(
-          state.partner.cmd,
-          state.partner.name,
-          partnerTag,
-        );
-        if (existingIdx !== -1) {
-          state.lineup[existingIdx] = partnerUnit;
-        } else {
-          const empty = state.lineup.findIndex((s) => s === null);
-          if (empty !== -1) state.lineup[empty] = partnerUnit;
-        }
-      }
-
-      function enterArena() {
-        state.coins = state.gameMode === "COOP" ? 12 : 14;
-        state.stageIdx = 0;
-        state.totalSwaps = 0;
-        state.optimalSwaps = 0;
-        state.battlesWon = 0;
-        state.myReady = false;
-        state.partner.ready = false;
-
-        if (state.gameMode === "SOLO") {
-          state.lineup = [
-            makeCommanderUnit(state.cmd, state.studentName, "P1"),
-            null,
-            null,
-            null,
-            null,
           ];
-          loadStage(0);
-          document.getElementById("battleActionBtn").innerText =
-            "⚔️ MULAI GELUT";
-        } else {
-          const myTag = state.coopRole === "HOST" ? "P1" : "P2";
-          const mySlot = state.coopRole === "HOST" ? 0 : 1;
-          state.lineup = [null, null, null, null, null];
-          state.lineup[mySlot] = makeCommanderUnit(
-            state.cmd,
-            state.studentName,
-            myTag,
-          );
-          placePartnerCommanderInLineup();
-          loadStage(0);
 
-          // Position avatars side-by-side in the shared map
-          if (state.coopRole === "HOST") {
-            myAvatar.x = 460;
-            myAvatar.y = 250;
-            myAvatar.targetX = 460;
-            myAvatar.targetY = 250;
-            state.partner.x = 640;
-            state.partner.y = 250;
-            state.partner.targetX = 640;
-            state.partner.targetY = 250;
-          } else {
-            myAvatar.x = 640;
-            myAvatar.y = 250;
-            myAvatar.targetX = 640;
-            myAvatar.targetY = 250;
-            state.partner.x = 460;
-            state.partner.y = 250;
-            state.partner.targetX = 460;
-            state.partner.targetY = 250;
+          const RAW_UNITS = [
+            {
+              id: "PATCH",
+              name: "PATCH.exe",
+              role: "Buffer",
+              cost: 2,
+              hp: 95,
+              atk: 14,
+              color: "#34d399",
+              desc: "Beri +22 ATK ke karakter urutan berikutnya (#i + 1).",
+            },
+            {
+              id: "STRIKE",
+              name: "STRIKE.bat",
+              role: "Striker",
+              cost: 3,
+              hp: 105,
+              atk: 35,
+              color: "#f87171",
+              desc: "Serang musuh. Jika sudah kena buff, damage 1.5x Critical!",
+            },
+            {
+              id: "SHIELD",
+              name: "SHIELD.sys",
+              role: "Tank",
+              cost: 2,
+              hp: 150,
+              atk: 12,
+              color: "#60a5fa",
+              desc: "Beri +25 Shield ke diri sendiri & urutan sebelumnya (#i - 1).",
+            },
+            {
+              id: "HOOK",
+              name: "HOOK.dll",
+              role: "Trigger",
+              cost: 3,
+              hp: 100,
+              atk: 22,
+              color: "#c084fc",
+              desc: "Serang musuh & picu serangan susulan dari (#i + 1).",
+            },
+            {
+              id: "PULSE",
+              name: "PULSE.py",
+              role: "Finisher",
+              cost: 4,
+              hp: 115,
+              atk: 20,
+              color: "#fbbf24",
+              desc: "Damage +16 untuk setiap karakter aktif di urutan sebelumnya.",
+            },
+          ];
+
+          const RECIPES = [
+            {
+              id: "PLASMA_EDGE",
+              name: "PLASMA_EDGE.v2",
+              tier: "RARE",
+              role: "Burst Striker",
+              ingredients: ["PATCH", "STRIKE"],
+              hp: 170,
+              atk: 55,
+              color: "#fb7185",
+              desc: "Paketan Buffer+Striker: Tebasan Critical 55 DMG + memberi +15 ATK ke tim.",
+            },
+            {
+              id: "AEGIS_RELAY",
+              name: "AEGIS_RELAY.v2",
+              tier: "RARE",
+              role: "Fortress Trigger",
+              ingredients: ["SHIELD", "HOOK"],
+              hp: 215,
+              atk: 32,
+              color: "#38bdf8",
+              desc: "Paketan Tank+Trigger: Memberi +35 Shield ke seluruh tim & memicu serangan #i+1.",
+            },
+            {
+              id: "FLUX_OVERCLOCK",
+              name: "FLUX_OVERCLOCK.v2",
+              tier: "RARE",
+              role: "Chain Finisher",
+              ingredients: ["PATCH", "PULSE"],
+              hp: 180,
+              atk: 42,
+              color: "#a78bfa",
+              desc: "Paketan Buffer+Finisher: Damage +25 per karakter di depannya.",
+            },
+            {
+              id: "OMEGA_CHRONO",
+              name: "★ OMEGA_CHRONO.exe",
+              tier: "LEGENDARY",
+              role: "Mythic Core (Bebas Semua Commander)",
+              ingredients: ["STRIKE", "SHIELD", "PULSE"],
+              hp: 290,
+              atk: 70,
+              color: "#f59e0b",
+              desc: "[LEGENDARY OP] Serang SELURUH musuh (AoE 70 DMG) +35 Shield tim. Jika Bubble Overdrive aktif, damage 2x lipat!",
+            },
+          ];
+
+          const SOLO_STAGES = [
+            {
+              name: "STAGE 1/3: Corrupt Sector",
+              enemies: [
+                {
+                  id: "e1",
+                  name: "Malware_01",
+                  hp: 120,
+                  maxHp: 120,
+                  atk: 22,
+                  shield: 0,
+                  color: "#ef4444",
+                  animOffset: 0,
+                  hitFlash: 0,
+                  lunge: 0,
+                },
+                {
+                  id: "e2",
+                  name: "Trojan_Bit",
+                  hp: 105,
+                  maxHp: 105,
+                  atk: 28,
+                  shield: 0,
+                  color: "#f97316",
+                  animOffset: 1.5,
+                  hitFlash: 0,
+                  lunge: 0,
+                },
+              ],
+            },
+            {
+              name: "STAGE 2/3: Infinite Loop",
+              enemies: [
+                {
+                  id: "e1",
+                  name: "Loop_Guard",
+                  hp: 175,
+                  maxHp: 175,
+                  atk: 26,
+                  shield: 25,
+                  color: "#ec4899",
+                  animOffset: 0.4,
+                  hitFlash: 0,
+                  lunge: 0,
+                },
+                {
+                  id: "e2",
+                  name: "Syntax_Error",
+                  hp: 135,
+                  maxHp: 135,
+                  atk: 38,
+                  shield: 0,
+                  color: "#ef4444",
+                  animOffset: 1.9,
+                  hitFlash: 0,
+                  lunge: 0,
+                },
+                {
+                  id: "e3",
+                  name: "Null_Pointer",
+                  hp: 125,
+                  maxHp: 125,
+                  atk: 32,
+                  shield: 0,
+                  color: "#a855f7",
+                  animOffset: 3.1,
+                  hitFlash: 0,
+                  lunge: 0,
+                },
+              ],
+            },
+            {
+              name: "STAGE 3/3: Deadlock Overlord (BOSS)",
+              enemies: [
+                {
+                  id: "e1",
+                  name: "Kernel_Panic",
+                  hp: 250,
+                  maxHp: 250,
+                  atk: 36,
+                  shield: 45,
+                  color: "#dc2626",
+                  animOffset: 0,
+                  hitFlash: 0,
+                  lunge: 0,
+                },
+                {
+                  id: "e2",
+                  name: "Memory_Leak",
+                  hp: 165,
+                  maxHp: 165,
+                  atk: 44,
+                  shield: 10,
+                  color: "#e11d48",
+                  animOffset: 1.2,
+                  hitFlash: 0,
+                  lunge: 0,
+                },
+                {
+                  id: "e3",
+                  name: "SegFault_Prime",
+                  hp: 175,
+                  maxHp: 175,
+                  atk: 42,
+                  shield: 15,
+                  color: "#9333ea",
+                  animOffset: 2.5,
+                  hitFlash: 0,
+                  lunge: 0,
+                },
+              ],
+            },
+          ];
+
+          // Buffed Stages for 2-Player Co-op Mode!
+          const COOP_STAGES = [
+            {
+              name: "CO-OP STAGE 1/3: Dual-Core Virus",
+              enemies: [
+                {
+                  id: "ce1",
+                  name: "Worm_Titan",
+                  hp: 230,
+                  maxHp: 230,
+                  atk: 30,
+                  shield: 20,
+                  color: "#ef4444",
+                  animOffset: 0,
+                  hitFlash: 0,
+                  lunge: 0,
+                },
+                {
+                  id: "ce2",
+                  name: "Ransom_Node",
+                  hp: 190,
+                  maxHp: 190,
+                  atk: 36,
+                  shield: 0,
+                  color: "#f97316",
+                  animOffset: 1.4,
+                  hitFlash: 0,
+                  lunge: 0,
+                },
+              ],
+            },
+            {
+              name: "CO-OP STAGE 2/3: Recursive Hydra",
+              enemies: [
+                {
+                  id: "ce1",
+                  name: "Hydra_Alpha",
+                  hp: 290,
+                  maxHp: 290,
+                  atk: 34,
+                  shield: 40,
+                  color: "#ec4899",
+                  animOffset: 0.3,
+                  hitFlash: 0,
+                  lunge: 0,
+                },
+                {
+                  id: "ce2",
+                  name: "Hydra_Beta",
+                  hp: 240,
+                  maxHp: 240,
+                  atk: 44,
+                  shield: 15,
+                  color: "#ef4444",
+                  animOffset: 1.8,
+                  hitFlash: 0,
+                  lunge: 0,
+                },
+                {
+                  id: "ce3",
+                  name: "Hydra_Gamma",
+                  hp: 220,
+                  maxHp: 220,
+                  atk: 38,
+                  shield: 10,
+                  color: "#a855f7",
+                  animOffset: 2.9,
+                  hitFlash: 0,
+                  lunge: 0,
+                },
+              ],
+            },
+            {
+              name: "CO-OP FINAL BOSS: Omega Rootkit",
+              enemies: [
+                {
+                  id: "ce1",
+                  name: "OMEGA_ROOTKIT",
+                  hp: 420,
+                  maxHp: 420,
+                  atk: 45,
+                  shield: 70,
+                  color: "#dc2626",
+                  animOffset: 0,
+                  hitFlash: 0,
+                  lunge: 0,
+                },
+                {
+                  id: "ce2",
+                  name: "Kernel_Crasher",
+                  hp: 260,
+                  maxHp: 260,
+                  atk: 52,
+                  shield: 20,
+                  color: "#e11d48",
+                  animOffset: 1.3,
+                  hitFlash: 0,
+                  lunge: 0,
+                },
+                {
+                  id: "ce3",
+                  name: "ZeroDay_Daemon",
+                  hp: 260,
+                  maxHp: 260,
+                  atk: 48,
+                  shield: 25,
+                  color: "#9333ea",
+                  animOffset: 2.4,
+                  hitFlash: 0,
+                  lunge: 0,
+                },
+              ],
+            },
+          ];
+
+          // =========================================================
+          // 2. GAME & PEERJS CO-OP STATE
+          // =========================================================
+          let state = {
+            studentName: "",
+            studentClass: "",
+            gameMode: "SOLO", // 'SOLO' or 'COOP'
+            coopRole: "NONE", // 'HOST' (P1) or 'GUEST' (P2)
+            roomCode: "",
+            sheetsUrl:
+              localStorage.getItem("cs_sheets_url") ||
+              "https://script.google.com/macros/s/AKfycbyMByPxJfUV_VMJL4rKuFwAGFBcpmRyBKmsePD3tzcMNLZJyKOA2umLaB-OxIYUPaXUDA/exec",
+            cmd: COMMANDERS[0],
+            coins: 14,
+            stageIdx: 0,
+            lineup: [null, null, null, null, null],
+            shop: [],
+            trackedRecipeId: "OMEGA_CHRONO",
+            totalSwaps: 0,
+            optimalSwaps: 0,
+            battlesWon: 0,
+            arenaPhase: "PREP", // 'PREP' or 'BATTLE'
+            battleSpeed: 1,
+            activeStepIdx: -1,
+            battleBanner: "",
+            enemies: [],
+            vfx: [],
+            floatTexts: [],
+            shakeTime: 0,
+            myReady: false,
+            partner: {
+              connected: false,
+              name: "Teman Co-op",
+              cmd: COMMANDERS[1],
+              x: 610,
+              y: 245,
+              targetX: 610,
+              targetY: 245,
+              walkPhase: 0,
+              ready: false,
+            },
+          };
+
+          // Local player movement on the shared map
+          const myAvatar = {
+            x: 480,
+            y: 245,
+            targetX: 480,
+            targetY: 245,
+            walkPhase: 0,
+            pendingZone: null,
+          };
+
+          // Shared Map Interactive Stations (Accessible by both P1 and P2!)
+          const MAP_ZONES = [
+            {
+              id: "shop",
+              label: "🛒 MEMORY SHOP",
+              sub: "Klik untuk beli unit tim",
+              x: 230,
+              y: 120,
+              w: 200,
+              h: 76,
+              color: "#38bdf8",
+            },
+            {
+              id: "recipe",
+              label: "📘 BUKU RESEP & ★ LEGEND",
+              sub: "Klik untuk sintesis tim",
+              x: 550,
+              y: 110,
+              w: 235,
+              h: 76,
+              color: "#f59e0b",
+            },
+            {
+              id: "battle",
+              label: "⚔️ PORTAL GELUT CO-OP",
+              sub: "Klik untuk siap bertarung",
+              x: 870,
+              y: 120,
+              w: 210,
+              h: 76,
+              color: "#22c55e",
+            },
+          ];
+
+          // PeerJS Variables
+          let peer = null;
+          let conn = null;
+          let posSyncInterval = null;
+
+          // =========================================================
+          // 3. PEERJS P2P + LOCAL TAB CONNECTION LOGIC (HOST & JOIN)
+          // =========================================================
+          const PEER_CONFIG = {
+            debug: 1,
+            config: {
+              iceServers: [
+                { urls: "stun:stun.l.google.com:19302" },
+                { urls: "stun:stun1.l.google.com:19302" },
+                { urls: "stun:stun2.l.google.com:19302" },
+              ],
+            },
+          };
+
+          // Jalur instan jika dites di 2 tab browser pada 1 perangkat yang sama
+          const localTabChannel =
+            typeof BroadcastChannel !== "undefined"
+              ? new BroadcastChannel("cswap_coop_room_v2")
+              : null;
+          let joinTimeoutTimer = null;
+
+          if (localTabChannel) {
+            localTabChannel.onmessage = (ev) => {
+              const msg = ev.data;
+              if (!msg || msg.room !== state.roomCode) return;
+              if (msg.senderId === myPeerSessionId) return;
+              handleIncomingCoopMessage(msg.payload);
+            };
           }
 
-          document.getElementById("battleActionBtn").innerText =
-            "✅ SIAP GELUT CO-OP";
-          sendPeer({ type: "HELLO", name: state.studentName, cmd: state.cmd });
-          if (state.coopRole === "HOST") broadcastSharedBoard();
-        }
+          const myPeerSessionId = "usr-" + Math.random().toString(36).slice(2, 9);
 
-        document.getElementById("hudPlayerName").innerText =
-          `${state.studentName} (${state.studentClass})`;
-        rerollShop(true);
-        renderSeqStrip();
-        showScreen("arena");
-      }
+          function selectGameMode(mode) {
+            state.gameMode = mode;
+            document
+              .getElementById("modeCardSolo")
+              .classList.toggle("active", mode === "SOLO");
+            document
+              .getElementById("modeCardCoop")
+              .classList.toggle("active", mode === "COOP");
+            document.getElementById("coopLobbyBox").style.display =
+              mode === "COOP" ? "block" : "none";
+          }
 
-      function confirmExitToMenu() {
-        if (confirm("Kembali ke Main Menu?")) {
-          showScreen("menu");
-        }
-      }
+          function hostCoopRoom() {
+            const nameVal =
+              document.getElementById("inputStudentName").value.trim() ||
+              "Player 1";
+            state.studentName = nameVal;
 
-      function broadcastSharedBoard() {
-        if (state.gameMode !== "COOP") return;
-        sendPeer({
-          type: "SYNC_BOARD",
-          lineup: state.lineup,
-          totalSwaps: state.totalSwaps,
-          optimalSwaps: state.optimalSwaps,
-        });
-      }
+            if (peer) {
+              try {
+                peer.destroy();
+              } catch {}
+            }
+            const random4 = Math.floor(1000 + Math.random() * 9000).toString();
+            state.roomCode = random4;
+            state.coopRole = "HOST";
 
-      // =========================================================
-      // 6. SHOP, RECIPES (RAW + PACKAGED + LEGEND) & SWAP
-      // =========================================================
-      function rerollShop(free = false) {
-        if (!free) {
-          if (state.coins < 1) return alert("Coins tidak cukup!");
-          state.coins--;
-        }
-        state.shop = [];
-        for (let i = 0; i < 4; i++) {
-          const pick = RAW_UNITS[Math.floor(Math.random() * RAW_UNITS.length)];
-          state.shop.push({ ...pick });
-        }
-        updateArenaHud();
-        renderShop();
-      }
+            const statusEl = document.getElementById("coopConnStatus");
+            const codeEl = document.getElementById("hostCodeDisplay");
+            codeEl.innerText = `KODE ROOM: ${random4}`;
+            statusEl.style.color = "#f59e0b";
+            statusEl.innerText = `⏳ Menyiapkan room ${random4}...`;
 
-      function renderShop() {
-        const trackedRec = RECIPES.find((r) => r.id === state.trackedRecipeId);
-        const needed = trackedRec ? trackedRec.ingredients : [];
-        document.getElementById("shopGrid").innerHTML = state.shop
-          .map((item, idx) => {
-            if (!item)
-              return `<div class="shop-item" style="opacity:0.35; align-items:center; justify-content:center;">TERBELI</div>`;
-            const isTracked = needed.includes(item.id);
-            return `
-        <div class="shop-item ${isTracked ? "tracked" : ""}">
-          <div>
-            <div style="display:flex; justify-content:space-between;">
-              <strong style="color:${item.color};">${item.name}</strong>
-              <span style="color:var(--gold); font-weight:800;">💰 ${item.cost}</span>
-            </div>
-            ${isTracked ? `<div style="font-size:0.7rem; color:var(--gold); font-weight:800; margin-top:2px;">🎯 Bahan: ${trackedRec.name}</div>` : ""}
-            <div style="font-size:0.74rem; color:var(--muted); margin-top:4px;">HP:${item.hp} | ATK:${item.atk} | ${item.role}</div>
-            <p style="font-size:0.75rem; margin-top:5px; line-height:1.35;">${item.desc}</p>
-          </div>
-          <button class="btn btn-sm" style="margin-top:8px; width:100%;" onclick="buyRawUnit(${idx})">Beli Bahan</button>
-        </div>
-      `;
-          })
-          .join("");
-      }
+            if (typeof Peer === "undefined") {
+              statusEl.innerText = `⚠️ Mode Tab Lokal aktif (Kode: ${random4}). Buka tab lain & masukkan kode ini.`;
+              return;
+            }
 
-      function buyRawUnit(idx) {
-        if (state.myReady)
-          return alert("Batalkan status Siap dulu untuk belanja!");
-        const item = state.shop[idx];
-        if (!item) return;
-        if (state.coins < item.cost) return alert("Byte-Coins tidak cukup!");
-        const emptyIdx = state.lineup.findIndex((s) => s === null);
-        if (emptyIdx === -1)
-          return alert(
-            "Slot tim penuh (5/5)! Rakit resep atau jual unit dulu.",
-          );
+            peer = new Peer("cswap-room-" + random4, PEER_CONFIG);
 
-        state.coins -= item.cost;
-        const randomCS = Math.floor(Math.random() * 80) + 12;
-        state.lineup[emptyIdx] = {
-          uid: Date.now() + Math.random(),
-          rawId: item.id,
-          name: item.name,
-          role: item.role,
-          isCommander: false,
-          ownerTag: "UNIT",
-          tier: "RAW",
-          hp: item.hp,
-          maxHp: item.hp,
-          atk: item.atk,
-          shield: 0,
-          cs: randomCS,
-          color: item.color,
-          desc: item.desc,
-          buffed: false,
-          lunge: 0,
-          hitFlash: 0,
-        };
-        state.shop[idx] = null;
-        updateArenaHud();
-        renderShop();
-        renderSeqStrip();
-        broadcastSharedBoard();
-      }
-
-      function sellUnit(slotIdx) {
-        if (state.arenaPhase === "BATTLE" || state.myReady) return;
-        const u = state.lineup[slotIdx];
-        if (!u || u.isCommander) return;
-        state.coins += 1;
-        state.lineup[slotIdx] = null;
-        updateArenaHud();
-        renderSeqStrip();
-        broadcastSharedBoard();
-      }
-
-      function renderRecipes() {
-        const ownedIds = state.lineup
-          .filter((u) => u && !u.isCommander)
-          .map((u) => u.rawId);
-        document.getElementById("recipeListBox").innerHTML = RECIPES.map(
-          (rec) => {
-            const tempOwned = [...ownedIds];
-            const ingStatus = rec.ingredients.map((reqId) => {
-              const foundIdx = tempOwned.indexOf(reqId);
-              if (foundIdx !== -1) {
-                tempOwned.splice(foundIdx, 1);
-                return { id: reqId, has: true };
-              }
-              return { id: reqId, has: false };
+            peer.on("open", () => {
+              statusEl.style.color = "#f59e0b";
+              statusEl.innerText = `📡 Room ${random4} AKTIF! Menunggu Pemain 2 menekan "Gabung"...`;
             });
-            const canCraft = ingStatus.every((x) => x.has);
-            const isTracked = state.trackedRecipeId === rec.id;
 
-            return `
-        <div class="recipe-card ${rec.tier === "LEGENDARY" ? "legendary" : ""}">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
-            <div>
-              <strong style="font-size:0.95rem; color:${rec.color};">${rec.name}</strong>
-              <span style="font-size:0.72rem; background:#090e1a; padding:2px 7px; border-radius:5px; margin-left:5px;">${rec.tier}</span>
-            </div>
-            <div style="display:flex; gap:6px;">
-              <button class="btn btn-sm ${isTracked ? "btn-gold" : "btn-outline"}" onclick="trackRecipe('${rec.id}')">
-                ${isTracked ? "🎯 Dilacak" : "Lacak Bahan"}
-              </button>
-              <button class="btn btn-green btn-sm" ${canCraft ? "" : "disabled"} onclick="craftRecipe('${rec.id}')">
-                ⚡ Rakit Sekarang
-              </button>
-            </div>
-          </div>
-          <p style="font-size:0.78rem; color:var(--text); margin-top:5px;">${rec.desc}</p>
-          <div style="margin-top:6px; font-size:0.76rem; color:var(--muted);">
-            <strong>Bahan Mentah:</strong>
-            ${ingStatus
-              .map((st) => {
-                const rawObj = RAW_UNITS.find((r) => r.id === st.id);
-                return `<span class="ing-chip ${st.has ? "owned" : ""}">${st.has ? "✔" : "○"} ${rawObj.name}</span>`;
-              })
-              .join(" + ")}
-          </div>
-        </div>
-      `;
-          },
-        ).join("");
-      }
+            peer.on("connection", (incomingConn) => {
+              conn = incomingConn;
+              setupPeerDataHandlers();
+            });
 
-      function trackRecipe(recId) {
-        state.trackedRecipeId = recId;
-        renderRecipes();
-        renderShop();
-      }
-
-      function craftRecipe(recId) {
-        if (state.myReady)
-          return alert("Batalkan status Siap dulu untuk merakit!");
-        const rec = RECIPES.find((r) => r.id === recId);
-        if (!rec) return;
-        const consumedIndices = [];
-        for (const reqId of rec.ingredients) {
-          const idx = state.lineup.findIndex(
-            (u, i) =>
-              u &&
-              !u.isCommander &&
-              u.rawId === reqId &&
-              !consumedIndices.includes(i),
-          );
-          if (idx === -1) return alert("Bahan mentah di tim belum lengkap!");
-          consumedIndices.push(idx);
-        }
-        const minCS = Math.min(
-          ...consumedIndices.map((i) => state.lineup[i].cs),
-        );
-        const targetSlot = consumedIndices[0];
-        consumedIndices.forEach((i) => {
-          state.lineup[i] = null;
-        });
-
-        state.lineup[targetSlot] = {
-          uid: Date.now(),
-          rawId: rec.id,
-          name: rec.name,
-          role: rec.role,
-          isCommander: false,
-          ownerTag: "UNIT",
-          tier: rec.tier,
-          hp: rec.hp,
-          maxHp: rec.hp,
-          atk: rec.atk,
-          shield: 0,
-          cs: minCS,
-          color: rec.color,
-          desc: rec.desc,
-          buffed: false,
-          lunge: 0,
-          hitFlash: 0,
-        };
-        closeModal("recipeModal");
-        renderSeqStrip();
-        spawnFloatText(550, 220, `SINTESIS TIM: ${rec.name}!`, "#f59e0b");
-        broadcastSharedBoard();
-      }
-
-      function swapSlots(leftIdx) {
-        if (state.arenaPhase === "BATTLE" || state.myReady) return;
-        const rightIdx = leftIdx + 1;
-        const a = state.lineup[leftIdx];
-        const b = state.lineup[rightIdx];
-        if (!a && !b) return;
-
-        state.totalSwaps++;
-        if (a && b && a.cs > b.cs) state.optimalSwaps++;
-        state.lineup[leftIdx] = b;
-        state.lineup[rightIdx] = a;
-        updateArenaHud();
-        renderSeqStrip();
-        broadcastSharedBoard();
-      }
-
-      function checkBubbleSorted() {
-        const active = state.lineup.filter((u) => u !== null);
-        if (active.length < 2) return false;
-        for (let i = 0; i < active.length - 1; i++) {
-          if (active[i].cs > active[i + 1].cs) return false;
-        }
-        return true;
-      }
-
-      function renderSeqStrip() {
-        const strip = document.getElementById("seqStrip");
-        let html = "";
-        for (let i = 0; i < 5; i++) {
-          const u = state.lineup[i];
-          if (u) {
-            let cls = "";
-            if (u.ownerTag === "P1") cls = "cmd-slot";
-            else if (u.ownerTag === "P2") cls = "p2-slot";
-            else if (u.tier === "LEGENDARY") cls = "legend-slot";
-
-            html += `
-          <div class="seq-slot ${cls}">
-            <div>
-              <span class="order-tag">#${i + 1}</span>
-              <span class="cs-tag">CS: ${u.cs}</span>
-            </div>
-            <div style="font-weight:800; font-size:0.84rem; color:${u.color}; margin-top:5px;">${u.name}</div>
-            <div style="font-size:0.72rem; color:var(--muted);">HP:${u.hp} | ATK:${u.atk}</div>
-            <p style="font-size:0.7rem; color:#cbd5e1; margin-top:4px; line-height:1.3; min-height:28px;">${u.desc}</p>
-            ${
-              !u.isCommander
-                ? `<button class="btn btn-outline" style="padding:2px 6px; font-size:0.68rem; margin-top:5px;" onclick="sellUnit(${i})">Jual (+1💰)</button>`
-                : `<span style="font-size:0.68rem; color:${u.ownerTag === "P1" ? "var(--accent)" : "var(--green)"}; display:inline-block; margin-top:6px;">★ Commander ${u.ownerTag}</span>`
-            }
-          </div>
-        `;
-          } else {
-            html += `
-          <div class="seq-slot" style="border-style:dashed; opacity:0.55;">
-            <span class="order-tag">#${i + 1}</span>
-            <div style="height:75px; display:flex; align-items:center; justify-content:center; font-size:0.74rem; color:var(--muted);">
-              Slot Kosong
-            </div>
-          </div>
-        `;
-          }
-
-          if (i < 4) {
-            const leftU = state.lineup[i];
-            const rightU = state.lineup[i + 1];
-            let cmpHtml = `<span class="cmp-pill">➔</span>`;
-            if (leftU && rightU) {
-              cmpHtml =
-                leftU.cs > rightU.cs
-                  ? `<span class="cmp-pill cmp-bad">${leftU.cs} &gt; ${rightU.cs}</span>`
-                  : `<span class="cmp-pill cmp-ok">${leftU.cs} ≤ ${rightU.cs}</span>`;
-            }
-            html += `
-          <div class="swap-zone">
-            ${cmpHtml}
-            <button class="swap-btn" onclick="swapSlots(${i})">⇄<br/>SWAP</button>
-          </div>
-        `;
-          }
-        }
-        strip.innerHTML = html;
-
-        const sorted = checkBubbleSorted();
-        const banner = document.getElementById("hintStrip");
-        const msg = document.getElementById("hintMessage");
-        const od = document.getElementById("overdriveStatus");
-        if (sorted) {
-          banner.classList.add("sorted");
-          msg.innerHTML = `✅ <strong>Bubble Sort Selesai!</strong> Angka <code>CS</code> terurut Kecil ➔ Besar. Urutan serang tim: <code>#1 ➔ #2 ➔ #3 ➔ #4 ➔ #5</code>.`;
-          od.style.color = "#22c55e";
-          od.innerText = "🔥 BUBBLE OVERDRIVE AKTIF (+35% ATK & +40 Shield)";
-        } else {
-          banner.classList.remove("sorted");
-          msg.innerHTML = `💡 <strong>Misi Bubble Sort:</strong> Klik <code>⇄ SWAP</code> pada tanda merah <code>CS Kiri &gt; CS Kanan</code> hingga urut <strong>Kecil ➔ Besar</strong>!`;
-          od.style.color = "#f59e0b";
-          od.innerText = "❄️ Overdrive: Belum Terurut";
-        }
-        updateArenaHud();
-      }
-
-      function updateArenaHud() {
-        document.getElementById("hudCoins").innerText = state.coins;
-        document.getElementById("hudSwaps").innerText =
-          `${state.optimalSwaps}/${state.totalSwaps}`;
-      }
-
-      // =========================================================
-      // 7. SHARED 1-MAP MOVEMENT & CLICK-TO-MOVE CANVAS
-      // =========================================================
-      const canvas = document.getElementById("arenaCanvas");
-      const ctx = canvas.getContext("2d");
-      let animTick = 0;
-
-      canvas.addEventListener("pointerdown", (e) => {
-        if (state.arenaPhase !== "PREP") return;
-        const rect = canvas.getBoundingClientRect();
-        const scaleX = canvas.width / rect.width;
-        const scaleY = canvas.height / rect.height;
-        const cx = (e.clientX - rect.left) * scaleX;
-        const cy = (e.clientY - rect.top) * scaleY;
-
-        // Full shared map movement [55 .. 1045]
-        myAvatar.targetX = Math.max(55, Math.min(1045, cx));
-        myAvatar.targetY = Math.max(85, Math.min(375, cy));
-        myAvatar.pendingZone = null;
-
-        for (const z of MAP_ZONES) {
-          if (Math.abs(cx - z.x) <= z.w / 2 && Math.abs(cy - z.y) <= z.h / 2) {
-            myAvatar.targetX = z.x;
-            myAvatar.targetY = z.y + 35;
-            myAvatar.pendingZone = z.id;
-            break;
-          }
-        }
-
-        if (state.gameMode === "COOP") {
-          sendPeer({ type: "MOVE", x: myAvatar.targetX, y: myAvatar.targetY });
-        }
-      });
-
-      function updateSharedMapAvatars() {
-        // Update my avatar
-        const dx = myAvatar.targetX - myAvatar.x;
-        const dy = myAvatar.targetY - myAvatar.y;
-        const dist = Math.hypot(dx, dy);
-        if (dist > 5) {
-          myAvatar.x += (dx / dist) * 5.2;
-          myAvatar.y += (dy / dist) * 5.2;
-          myAvatar.walkPhase += 0.28;
-        } else if (myAvatar.pendingZone) {
-          const zId = myAvatar.pendingZone;
-          myAvatar.pendingZone = null;
-          if (zId === "shop") openModal("shopModal");
-          if (zId === "recipe") openModal("recipeModal");
-          if (zId === "battle") handleReadyOrBattle();
-        }
-
-        // Smoothly interpolate partner's avatar on the exact same map
-        if (state.gameMode === "COOP" && state.partner.connected) {
-          const pdx = state.partner.targetX - state.partner.x;
-          const pdy = state.partner.targetY - state.partner.y;
-          const pdist = Math.hypot(pdx, pdy);
-          if (pdist > 4) {
-            state.partner.x += (pdx / pdist) * 5.2;
-            state.partner.y += (pdy / pdist) * 5.2;
-            state.partner.walkPhase += 0.28;
-          }
-        }
-      }
-
-      function loadStage(idx) {
-        state.stageIdx = idx;
-        const pool = state.gameMode === "COOP" ? COOP_STAGES : SOLO_STAGES;
-        const stg = pool[idx];
-        document.getElementById("hudModeBadge").innerText = stg.name;
-        state.enemies = JSON.parse(JSON.stringify(stg.enemies));
-      }
-
-      function toggleSpeed() {
-        state.battleSpeed = state.battleSpeed === 1 ? 2 : 1;
-        document.getElementById("speedBtn").innerText =
-          `⏩ ${state.battleSpeed}x`;
-      }
-
-      const sleep = (ms) =>
-        new Promise((r) => setTimeout(r, ms / state.battleSpeed));
-
-      function handleReadyOrBattle() {
-        if (state.arenaPhase === "BATTLE") return;
-        if (state.gameMode === "SOLO") {
-          startBattleSequence();
-        } else {
-          state.myReady = !state.myReady;
-          const btn = document.getElementById("battleActionBtn");
-          if (state.myReady) {
-            btn.className = "btn btn-gold btn-sm";
-            btn.innerText = "⏳ MENUNGGU TEMAN (BATAL)";
-          } else {
-            btn.className = "btn btn-green btn-sm";
-            btn.innerText = "✅ SIAP GELUT CO-OP";
-          }
-          sendPeer({ type: "READY_STATE", ready: state.myReady });
-
-          if (state.myReady && state.partner.ready) {
-            sendPeer({ type: "START_BATTLE" });
-            startBattleSequence();
-          }
-        }
-      }
-
-      // =========================================================
-      // 8. ANIMATED CO-OP / SOLO BATTLE ("TAMPILAN GELUT")
-      // =========================================================
-      async function startBattleSequence() {
-        if (state.arenaPhase === "BATTLE") return;
-        state.arenaPhase = "BATTLE";
-        document.getElementById("battleActionBtn").disabled = true;
-
-        const sorted = checkBubbleSorted();
-        state.lineup.forEach((u) => {
-          if (u) {
-            u.hp = u.maxHp;
-            u.shield = sorted
-              ? 40
-              : u.isCommander
-                ? u.ownerTag === "P1"
-                  ? state.cmd.shield
-                  : state.partner.cmd.shield
-                : 0;
-            u.buffed = false;
-            u.lunge = 0;
-            u.hitFlash = 0;
-          }
-        });
-
-        if (sorted) {
-          state.battleBanner =
-            "🔥 BUBBLE OVERDRIVE AKTIF! (+35% ATK & +40 SHIELD TIM)";
-          spawnFloatText(280, 120, "BUBBLE OVERDRIVE!", "#22c55e");
-          await sleep(900);
-        }
-
-        let round = 1;
-        while (round <= 8) {
-          // TEAM SEQUENTIAL EXECUTION (#1 -> #5)
-          for (let i = 0; i < 5; i++) {
-            const u = state.lineup[i];
-            if (!u || u.hp <= 0) continue;
-            if (state.enemies.every((e) => e.hp <= 0)) break;
-
-            state.activeStepIdx = i;
-            state.battleBanner = `GILIRAN #${i + 1}: ${u.name} MENGEKSEKUSI AKSI!`;
-            u.lunge = 38;
-            await sleep(330);
-
-            const odMult = sorted ? 1.35 : 1.0;
-            const pos = getAllyBattlePos(i);
-
-            if (u.rawId === "PATCH") {
-              const next = state.lineup[i + 1];
-              if (next && next.hp > 0) {
-                next.atk += 22;
-                next.buffed = true;
-                const nPos = getAllyBattlePos(i + 1);
-                spawnBeam(pos.x, pos.y, nPos.x, nPos.y, "#34d399");
-                spawnFloatText(nPos.x, nPos.y - 35, "+22 ATK BUFF!", "#34d399");
+            peer.on("error", (err) => {
+              statusEl.style.color = "#ef4444";
+              if (err.type === "unavailable-id") {
+                statusEl.innerText =
+                  '⚠️ Kode bentrok, klik "Buat Kode Room" sekali lagi.';
               } else {
-                spawnFloatText(
-                  pos.x,
-                  pos.y - 35,
-                  "NO TARGET (#i+1)",
-                  "#94a3b8",
-                );
+                statusEl.innerText = `❌ Gagal terhubung ke broker P2P (${err.type}). Cek koneksi internet.`;
               }
-            } else if (u.rawId === "SHIELD") {
-              u.shield += 25;
-              spawnFloatText(pos.x, pos.y - 35, "+25 SHIELD", "#60a5fa");
-              if (i > 0 && state.lineup[i - 1] && state.lineup[i - 1].hp > 0) {
-                state.lineup[i - 1].shield += 25;
-                const pPos = getAllyBattlePos(i - 1);
-                spawnFloatText(pPos.x, pPos.y - 35, "+25 SHIELD", "#60a5fa");
-              }
-            } else if (u.rawId === "AEGIS_RELAY") {
-              state.lineup.forEach((ally, idx) => {
-                if (ally && ally.hp > 0) {
-                  ally.shield += 35;
-                  const aPos = getAllyBattlePos(idx);
-                  spawnFloatText(aPos.x, aPos.y - 30, "+35 SHIELD", "#38bdf8");
-                }
-              });
-            } else if (u.rawId === "OMEGA_CHRONO") {
-              const dmg = Math.round(u.atk * (sorted ? 2.0 : 1.0));
-              state.shakeTime = 14;
-              state.lineup.forEach((a) => {
-                if (a && a.hp > 0) a.shield += 35;
-              });
-              state.enemies.forEach((en, eIdx) => {
-                if (en.hp > 0) {
-                  const ePos = getEnemyBattlePos(eIdx);
-                  spawnBeam(pos.x, pos.y, ePos.x, ePos.y, "#f59e0b");
-                  damageEnemy(en, eIdx, dmg);
-                }
-              });
-            } else {
-              let baseDmg = u.atk;
-              if (u.rawId === "STRIKE" && u.buffed)
-                baseDmg = Math.round(baseDmg * 1.5);
-              if (u.rawId === "PULSE") {
-                const leftCount = state.lineup
-                  .slice(0, i)
-                  .filter((a) => a && a.hp > 0).length;
-                baseDmg += leftCount * 16;
-              }
-              if (u.rawId === "FLUX_OVERCLOCK") {
-                const leftCount = state.lineup
-                  .slice(0, i)
-                  .filter((a) => a && a.hp > 0).length;
-                baseDmg += leftCount * 25;
-              }
-              const finalDmg = Math.round(baseDmg * odMult);
+            });
+          }
 
-              if (u.isCommander && u.name.includes("Lyra")) {
-                state.lineup.forEach((a) => {
-                  if (a && a.hp > 0) a.shield += 20;
+          function joinCoopRoom() {
+            const code = document.getElementById("joinCodeInput").value.trim();
+            if (!code) return alert("Masukkan kode 4 digit dari temanmu!");
+            const nameVal =
+              document.getElementById("inputStudentName").value.trim() ||
+              "Player 2";
+            state.studentName = nameVal;
+
+            if (peer) {
+              try {
+                peer.destroy();
+              } catch {}
+            }
+            if (joinTimeoutTimer) clearTimeout(joinTimeoutTimer);
+
+            state.roomCode = code;
+            state.coopRole = "GUEST";
+
+            const statusEl = document.getElementById("coopConnStatus");
+            statusEl.style.color = "#f59e0b";
+            statusEl.innerText = `⏳ Mencari Room ${code}...`;
+
+            // Coba sapa lewat tab lokal dulu (jika 1 laptop 2 tab)
+            sendPeer({ type: "HELLO", name: state.studentName, cmd: state.cmd });
+
+            if (typeof Peer === "undefined") return;
+
+            peer = new Peer(PEER_CONFIG);
+
+            peer.on("open", () => {
+              statusEl.innerText = `⏳ Menyambungkan ke perangkat Host (${code})...`;
+              conn = peer.connect("cswap-room-" + code, {
+                reliable: true,
+                serialization: "json",
+              });
+              setupPeerDataHandlers();
+
+              // Timeout 12 detik jika terblokir firewall Wi-Fi
+              joinTimeoutTimer = setTimeout(() => {
+                if (!state.partner.connected) {
+                  statusEl.style.color = "#ef4444";
+                  statusEl.innerText = `❌ Timeout (12 dtk): Tidak bisa menembus jaringan Host ${code}. Pastikan kode benar atau gunakan Hotspot HP yang sama.`;
+                }
+              }, 12000);
+            });
+
+            peer.on("error", (err) => {
+              if (joinTimeoutTimer) clearTimeout(joinTimeoutTimer);
+              statusEl.style.color = "#ef4444";
+              if (err.type === "peer-unavailable") {
+                statusEl.innerText = `❌ Room ${code} tidak ditemukan! Pastikan Pemain 1 sudah klik "Buat Kode Room" dan halamannya tidak di-refresh.`;
+              } else {
+                statusEl.innerText = `❌ Error P2P: ${err.type}`;
+              }
+            });
+          }
+
+          function setupPeerDataHandlers() {
+            if (!conn) return;
+
+            conn.on("open", () => {
+              if (joinTimeoutTimer) clearTimeout(joinTimeoutTimer);
+              state.partner.connected = true;
+              sendPeer({
+                type: "HELLO",
+                name: state.studentName,
+                cmd: state.cmd,
+              });
+            });
+
+            conn.on("data", (msg) => {
+              handleIncomingCoopMessage(msg);
+            });
+
+            conn.on("close", () => {
+              state.partner.connected = false;
+              const statusEl = document.getElementById("coopConnStatus");
+              if (statusEl) {
+                statusEl.style.color = "#ef4444";
+                statusEl.innerText = "⚠️ Koneksi dengan teman terputus.";
+              }
+            });
+          }
+
+          function handleIncomingCoopMessage(msg) {
+            if (!msg || !msg.type) return;
+
+            if (msg.type === "HELLO") {
+              const wasConnected = state.partner.connected;
+              state.partner.connected = true;
+              state.partner.name = msg.name || "Teman";
+              if (msg.cmd) state.partner.cmd = msg.cmd;
+
+              const statusEl = document.getElementById("coopConnStatus");
+              if (statusEl) {
+                statusEl.style.color = "#22c55e";
+                statusEl.innerText = `🟢 TERHUBUNG DENGAN: ${state.partner.name} (Room ${state.roomCode})!`;
+              }
+
+              // Balas sapaan balik agar kedua sisi sama-sama konfirmasi terhubung
+              if (!wasConnected || !msg.isReply) {
+                sendPeer({
+                  type: "HELLO",
+                  name: state.studentName,
+                  cmd: state.cmd,
+                  isReply: true,
                 });
-                spawnFloatText(pos.x, pos.y - 35, "+20 TEAM SHIELD", "#22c55e");
-              }
-
-              if (u.isCommander && u.name.includes("Vex")) {
-                const hitDmg = Math.round(finalDmg * 0.65);
-                strikeFrontEnemy(pos, hitDmg, u.color);
-                await sleep(210);
-                strikeFrontEnemy(pos, hitDmg, u.color);
-              } else {
-                strikeFrontEnemy(pos, finalDmg, u.color);
               }
 
               if (
-                u.rawId === "HOOK" &&
-                state.lineup[i + 1] &&
-                state.lineup[i + 1].hp > 0
+                document.getElementById("screen-arena").classList.contains("active")
               ) {
-                await sleep(230);
-                const nextAlly = state.lineup[i + 1];
-                nextAlly.lunge = 28;
-                const nPos = getAllyBattlePos(i + 1);
-                strikeFrontEnemy(
-                  nPos,
-                  Math.round(nextAlly.atk * 0.65),
-                  "#c084fc",
-                );
-                nextAlly.lunge = 0;
+                placePartnerCommanderInLineup();
+                renderSeqStrip();
               }
             }
 
-            await sleep(330);
-            u.lunge = 0;
+            if (msg.type === "MOVE") {
+              state.partner.targetX = msg.x;
+              state.partner.targetY = msg.y;
+            }
+
+            if (msg.type === "SYNC_BOARD") {
+              state.lineup = msg.lineup;
+              if (typeof msg.coins === "number") state.coins = msg.coins;
+              state.totalSwaps = msg.totalSwaps;
+              state.optimalSwaps = msg.optimalSwaps;
+              updateArenaHud();
+              renderSeqStrip();
+            }
+            if (msg.type === "SYNC_SPEED") {
+              state.battleSpeed = msg.speed;
+              document.getElementById("speedBtn").innerText =
+                `⏩ ${state.battleSpeed}x`;
+            }
+            if (msg.type === "POST_BATTLE_SYNC") {
+              state.stageIdx = msg.stageIdx;
+              state.coins = msg.coins;
+              state.battlesWon = msg.battlesWon;
+              state.lineup = msg.lineup;
+              state.arenaPhase = "PREP";
+              state.myReady = false;
+              state.partner.ready = false;
+              state.battleBanner = "";
+
+              const btn = document.getElementById("battleActionBtn");
+              btn.disabled = false;
+              btn.className = "btn btn-green btn-sm";
+              btn.innerText = "✅ SIAP GELUT CO-OP";
+
+              if (msg.finishedAll) {
+                finishToEvaluation();
+              } else {
+                loadStage(state.stageIdx);
+                rerollShop(true);
+                renderSeqStrip();
+              }
+            }
+
+            if (msg.type === "READY_STATE") {
+              state.partner.ready = msg.ready;
+              if (
+                state.myReady &&
+                state.partner.ready &&
+                state.arenaPhase === "PREP"
+              ) {
+                startBattleSequence();
+              }
+            }
+
+            if (msg.type === "START_BATTLE") {
+              if (state.arenaPhase === "PREP") {
+                startBattleSequence();
+              }
+            }
           }
 
-          state.activeStepIdx = -1;
-          if (state.enemies.every((e) => e.hp <= 0)) break;
-
-          // BOSS / ENEMY TURN
-          state.battleBanner = "👾 GILIRAN BOSS VIRUS MENYERANG!";
-          await sleep(320);
-          for (let eIdx = 0; eIdx < state.enemies.length; eIdx++) {
-            const en = state.enemies[eIdx];
-            if (en.hp <= 0) continue;
-            const targetIdx = state.lineup.findIndex((u) => u && u.hp > 0);
-            if (targetIdx === -1) break;
-
-            en.lunge = -42;
-            await sleep(250);
-            const ePos = getEnemyBattlePos(eIdx);
-            const aPos = getAllyBattlePos(targetIdx);
-            spawnBeam(ePos.x, ePos.y, aPos.x, aPos.y, "#ef4444");
-            damageAlly(state.lineup[targetIdx], targetIdx, en.atk);
-            state.shakeTime = 8;
-            await sleep(260);
-            en.lunge = 0;
+          function sendPeer(payload) {
+            if (conn && conn.open) {
+              conn.send(payload);
+            }
+            if (localTabChannel && state.roomCode) {
+              localTabChannel.postMessage({
+                room: state.roomCode,
+                senderId: myPeerSessionId,
+                payload,
+              });
+            }
           }
 
-          if (state.lineup.every((u) => !u || u.hp <= 0)) break;
-          round++;
-        }
+          // =========================================================
+          // 4. SCREEN NAVIGATION & MATERI
+          // =========================================================
+          function showScreen(screenId) {
+            document
+              .querySelectorAll(".screen")
+              .forEach((s) => s.classList.remove("active"));
+            document.getElementById("screen-" + screenId).classList.add("active");
+          }
 
-        const victory = state.enemies.every((e) => e.hp <= 0);
-        const maxStages = SOLO_STAGES.length;
-        if (victory) {
-          state.battlesWon++;
-          state.coins += 9;
-          state.battleBanner = "🏆 VICTORY! (+9 Byte-Coins)";
-          spawnFloatText(550, 195, "VICTORY! +9 COINS", "#22c55e");
-          await sleep(1300);
+          function toggleFullScreen() {
+            if (!document.fullscreenElement) {
+              document.documentElement.requestFullscreen().catch(() => {});
+            } else {
+              document.exitFullscreen().catch(() => {});
+            }
+          }
 
-          if (state.stageIdx < maxStages - 1) {
-            loadStage(state.stageIdx + 1);
+          function openModal(id) {
+            if (id === "shopModal") renderShop();
+            if (id === "recipeModal") renderRecipes();
+            document.getElementById(id).classList.add("open");
+          }
+          function closeModal(id) {
+            document.getElementById(id).classList.remove("open");
+          }
+
+          function saveSheetsUrl() {
+            state.sheetsUrl = document
+              .getElementById("sheetsUrlInput")
+              .value.trim();
+            localStorage.setItem("cs_sheets_url", state.sheetsUrl);
+            closeModal("sheetsModal");
+            alert("URL Google Sheets disimpan!");
+          }
+
+          function startFromMenu() {
+            const nameVal = document
+              .getElementById("inputStudentName")
+              .value.trim();
+            const classVal = document
+              .getElementById("inputStudentClass")
+              .value.trim();
+            if (!nameVal) {
+              alert("Silakan isi Nama Lengkap Siswa terlebih dahulu!");
+              document.getElementById("inputStudentName").focus();
+              return;
+            }
+            if (state.gameMode === "COOP" && !state.partner.connected) {
+              alert(
+                "Mode Co-op membutuhkan 2 pemain terhubung! Buat kode room atau gabung kode temanmu dulu.",
+              );
+              return;
+            }
+            state.studentName = nameVal;
+            state.studentClass = classVal || "SMK RPL";
+            initBubDemo();
+            showScreen("materi");
+          }
+
+          function switchMateriTab(tab) {
+            document
+              .getElementById("pill-seq")
+              .classList.toggle("active", tab === "seq");
+            document
+              .getElementById("pill-bub")
+              .classList.toggle("active", tab === "bub");
+            document.getElementById("materi-seq").style.display =
+              tab === "seq" ? "block" : "none";
+            document.getElementById("materi-bub").style.display =
+              tab === "bub" ? "block" : "none";
+          }
+
+          function runSeqDemo(correctOrder) {
+            const out = document.getElementById("seqDemoOutput");
+            if (correctOrder) {
+              out.innerHTML = `
+            <span style="color:#86efac; font-weight:800;">✔ EKSEKUSI BERURUTAN (#1 PATCH ➔ #2 STRIKE):</span><br/>
+            1. Baris #1: <code>PATCH.exe</code> berjalan duluan ➔ <code>STRIKE.bat</code> mendapat <strong>+22 ATK</strong>.<br/>
+            2. Baris #2: <code>STRIKE.bat</code> menyerang dengan (35 + 22) × 1.5 = <strong style="color:#f59e0b;">85 DAMAGE CRITICAL!</strong>
+          `;
+            } else {
+              out.innerHTML = `
+            <span style="color:#fca5a5; font-weight:800;">✘ URUTAN TERBALIK (#1 STRIKE ➔ #2 PATCH):</span><br/>
+            1. Baris #1: <code>STRIKE.bat</code> langsung menyerang tanpa buff = <strong>35 DAMAGE</strong>.<br/>
+            2. Baris #2: <code>PATCH.exe</code> baru memberi buff setelah serangan selesai (terlambat!).
+          `;
+            }
+          }
+
+          let bubDemoArr = [65, 20, 40];
+          function initBubDemo() {
+            bubDemoArr = [65, 20, 40];
+            renderBubDemo();
+          }
+          function renderBubDemo() {
+            const box = document.getElementById("bubDemoBoard");
+            let html = "";
+            for (let i = 0; i < bubDemoArr.length; i++) {
+              html += `<div class="sim-node">CS: ${bubDemoArr[i]}</div>`;
+              if (i < bubDemoArr.length - 1) {
+                html += `<button class="btn btn-outline btn-sm" onclick="swapBubDemo(${i})">⇄</button>`;
+              }
+            }
+            box.innerHTML = html;
+            const sorted =
+              bubDemoArr[0] <= bubDemoArr[1] && bubDemoArr[1] <= bubDemoArr[2];
+            const st = document.getElementById("bubDemoStatus");
+            st.style.color = sorted ? "#22c55e" : "#f59e0b";
+            st.innerText = sorted
+              ? "✅ Berhasil! Data sudah terurut Ascending (20 ≤ 40 ≤ 65)."
+              : "Belum urut! Klik ⇄ pada pasangan angka yang kirinya lebih besar dari kanannya.";
+          }
+          function swapBubDemo(idx) {
+            const tmp = bubDemoArr[idx];
+            bubDemoArr[idx] = bubDemoArr[idx + 1];
+            bubDemoArr[idx + 1] = tmp;
+            renderBubDemo();
+          }
+
+          // =========================================================
+          // 5. COMMANDER SELECTION & ENTER SHARED CO-OP ARENA
+          // =========================================================
+          function goToCommanderSelect() {
+            renderCommanders();
+            showScreen("commander");
+          }
+
+          function renderCommanders() {
+            document.getElementById("cmdGrid").innerHTML = COMMANDERS.map(
+              (c) => `
+          <div class="mode-card ${state.cmd.id === c.id ? "active" : ""}" onclick="pickCommander('${c.id}')">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong style="font-size:1.05rem; color:${c.color};">${c.name}</strong>
+              <span style="font-size:0.74rem; background:#090e1a; padding:3px 8px; border-radius:6px;">${c.focus}</span>
+            </div>
+            <p style="font-size:0.8rem; color:var(--muted); margin-top:8px; line-height:1.45;">${c.desc}</p>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:10px; font-size:0.76rem; font-weight:700;">
+              <span style="background:#090e1a; padding:3px 7px; border-radius:5px;">❤️ HP: ${c.hp}</span>
+              <span style="background:#090e1a; padding:3px 7px; border-radius:5px;">⚔️ ATK: ${c.atk}</span>
+              <span style="background:#090e1a; padding:3px 7px; border-radius:5px;">🛡️ Shield: ${c.shield}</span>
+              <span style="background:#090e1a; padding:3px 7px; border-radius:5px; color:#e9d5ff;">⚡ CS: ${c.cs}</span>
+            </div>
+          </div>
+        `,
+            ).join("");
+          }
+
+          function pickCommander(id) {
+            state.cmd = COMMANDERS.find((c) => c.id === id);
+            renderCommanders();
+          }
+
+          function makeCommanderUnit(cmdObj, ownerName, ownerRoleTag) {
+            return {
+              uid: "cmd-" + ownerRoleTag,
+              rawId: "COMMANDER",
+              name: `${cmdObj.name} (${ownerName})`,
+              role: ownerRoleTag,
+              isCommander: true,
+              ownerTag: ownerRoleTag,
+              tier: "CMD",
+              hp: cmdObj.hp,
+              maxHp: cmdObj.hp,
+              atk: cmdObj.atk,
+              shield: cmdObj.shield,
+              cs: cmdObj.cs,
+              color: cmdObj.color,
+              desc: cmdObj.desc,
+              buffed: false,
+              lunge: 0,
+              hitFlash: 0,
+            };
+          }
+
+          function placePartnerCommanderInLineup() {
+            if (state.gameMode !== "COOP") return;
+            const myTag = state.coopRole === "HOST" ? "P1" : "P2";
+            const partnerTag = state.coopRole === "HOST" ? "P2" : "P1";
+
+            // Ensure my commander is in lineup
+            if (!state.lineup.some((u) => u && u.ownerTag === myTag)) {
+              const slot = state.coopRole === "HOST" ? 0 : 1;
+              state.lineup[slot] = makeCommanderUnit(
+                state.cmd,
+                state.studentName,
+                myTag,
+              );
+            }
+            // Ensure partner's commander is in lineup
+            const existingIdx = state.lineup.findIndex(
+              (u) => u && u.ownerTag === partnerTag,
+            );
+            const partnerUnit = makeCommanderUnit(
+              state.partner.cmd,
+              state.partner.name,
+              partnerTag,
+            );
+            if (existingIdx !== -1) {
+              state.lineup[existingIdx] = partnerUnit;
+            } else {
+              const empty = state.lineup.findIndex((s) => s === null);
+              if (empty !== -1) state.lineup[empty] = partnerUnit;
+            }
+          }
+
+          function enterArena() {
+            state.coins = state.gameMode === "COOP" ? 12 : 14;
+            state.stageIdx = 0;
+            state.totalSwaps = 0;
+            state.optimalSwaps = 0;
+            state.battlesWon = 0;
+            state.myReady = false;
+            state.partner.ready = false;
+
+            if (state.gameMode === "SOLO") {
+              state.lineup = [
+                makeCommanderUnit(state.cmd, state.studentName, "P1"),
+                null,
+                null,
+                null,
+                null,
+              ];
+              loadStage(0);
+              document.getElementById("battleActionBtn").innerText =
+                "⚔️ MULAI GELUT";
+            } else {
+              const myTag = state.coopRole === "HOST" ? "P1" : "P2";
+              const mySlot = state.coopRole === "HOST" ? 0 : 1;
+              state.lineup = [null, null, null, null, null];
+              state.lineup[mySlot] = makeCommanderUnit(
+                state.cmd,
+                state.studentName,
+                myTag,
+              );
+              placePartnerCommanderInLineup();
+              loadStage(0);
+
+              // Position avatars side-by-side in the shared map
+              if (state.coopRole === "HOST") {
+                myAvatar.x = 460;
+                myAvatar.y = 250;
+                myAvatar.targetX = 460;
+                myAvatar.targetY = 250;
+                state.partner.x = 640;
+                state.partner.y = 250;
+                state.partner.targetX = 640;
+                state.partner.targetY = 250;
+              } else {
+                myAvatar.x = 640;
+                myAvatar.y = 250;
+                myAvatar.targetX = 640;
+                myAvatar.targetY = 250;
+                state.partner.x = 460;
+                state.partner.y = 250;
+                state.partner.targetX = 460;
+                state.partner.targetY = 250;
+              }
+
+              document.getElementById("battleActionBtn").innerText =
+                "✅ SIAP GELUT CO-OP";
+              sendPeer({ type: "HELLO", name: state.studentName, cmd: state.cmd });
+              if (state.coopRole === "HOST") broadcastSharedBoard();
+            }
+
+            document.getElementById("hudPlayerName").innerText =
+              `${state.studentName} (${state.studentClass})`;
             rerollShop(true);
-          } else {
-            finishToEvaluation();
-            return;
+            renderSeqStrip();
+            showScreen("arena");
           }
-        } else {
-          state.coins += 4;
-          state.battleBanner =
-            "💥 KALAH! Diskusikan urutan #1➔#5 atau aktifkan Bubble Overdrive (+4 Coins)";
-          spawnFloatText(550, 195, "DEFEAT! COBA LAGI", "#ef4444");
-          await sleep(1300);
-          loadStage(state.stageIdx);
-        }
 
-        // Restore base stats
-        state.lineup.forEach((u) => {
+          function confirmExitToMenu() {
+            if (confirm("Kembali ke Main Menu?")) {
+              showScreen("menu");
+            }
+          }
+
+          function broadcastSharedBoard() {
+            if (state.gameMode !== "COOP") return;
+            sendPeer({
+              type: "SYNC_BOARD",
+              lineup: state.lineup,
+              coins: state.coins,
+              totalSwaps: state.totalSwaps,
+              optimalSwaps: state.optimalSwaps,
+            });
+          }
+          // =========================================================
+          // 6. SHOP, RECIPES (RAW + PACKAGED + LEGEND) & SWAP
+          // =========================================================
+          function rerollShop(free = false) {
+            if (!free) {
+              if (state.coins < 1) return alert("Coins tidak cukup!");
+              state.coins--;
+            }
+            state.shop = [];
+            for (let i = 0; i < 4; i++) {
+              const pick = RAW_UNITS[Math.floor(Math.random() * RAW_UNITS.length)];
+              state.shop.push({ ...pick });
+            }
+            updateArenaHud();
+            renderShop();
+          }
+
+          function renderShop() {
+            const trackedRec = RECIPES.find((r) => r.id === state.trackedRecipeId);
+            const needed = trackedRec ? trackedRec.ingredients : [];
+            document.getElementById("shopGrid").innerHTML = state.shop
+              .map((item, idx) => {
+                if (!item)
+                  return `<div class="shop-item" style="opacity:0.35; align-items:center; justify-content:center;">TERBELI</div>`;
+                const isTracked = needed.includes(item.id);
+                return `
+            <div class="shop-item ${isTracked ? "tracked" : ""}">
+              <div>
+                <div style="display:flex; justify-content:space-between;">
+                  <strong style="color:${item.color};">${item.name}</strong>
+                  <span style="color:var(--gold); font-weight:800;">💰 ${item.cost}</span>
+                </div>
+                ${isTracked ? `<div style="font-size:0.7rem; color:var(--gold); font-weight:800; margin-top:2px;">🎯 Bahan: ${trackedRec.name}</div>` : ""}
+                <div style="font-size:0.74rem; color:var(--muted); margin-top:4px;">HP:${item.hp} | ATK:${item.atk} | ${item.role}</div>
+                <p style="font-size:0.75rem; margin-top:5px; line-height:1.35;">${item.desc}</p>
+              </div>
+              <button class="btn btn-sm" style="margin-top:8px; width:100%;" onclick="buyRawUnit(${idx})">Beli Bahan</button>
+            </div>
+          `;
+              })
+              .join("");
+          }
+
+          function buyRawUnit(idx) {
+            if (state.myReady)
+              return alert("Batalkan status Siap dulu untuk belanja!");
+            const item = state.shop[idx];
+            if (!item) return;
+            if (state.coins < item.cost) return alert("Byte-Coins tidak cukup!");
+            const emptyIdx = state.lineup.findIndex((s) => s === null);
+            if (emptyIdx === -1)
+              return alert(
+                "Slot tim penuh (5/5)! Rakit resep atau jual unit dulu.",
+              );
+
+            state.coins -= item.cost;
+            const randomCS = Math.floor(Math.random() * 80) + 12;
+            state.lineup[emptyIdx] = {
+              uid: Date.now() + Math.random(),
+              rawId: item.id,
+              name: item.name,
+              role: item.role,
+              isCommander: false,
+              ownerTag: "UNIT",
+              tier: "RAW",
+              hp: item.hp,
+              maxHp: item.hp,
+              atk: item.atk,
+              shield: 0,
+              cs: randomCS,
+              color: item.color,
+              desc: item.desc,
+              buffed: false,
+              lunge: 0,
+              hitFlash: 0,
+            };
+            state.shop[idx] = null;
+            updateArenaHud();
+            renderShop();
+            renderSeqStrip();
+            broadcastSharedBoard();
+          }
+
+          function sellUnit(slotIdx) {
+            if (state.arenaPhase === "BATTLE" || state.myReady) return;
+            const u = state.lineup[slotIdx];
+            if (!u || u.isCommander) return;
+            state.coins += 1;
+            state.lineup[slotIdx] = null;
+            updateArenaHud();
+            renderSeqStrip();
+            broadcastSharedBoard();
+          }
+
+          function renderRecipes() {
+            const ownedIds = state.lineup
+              .filter((u) => u && !u.isCommander)
+              .map((u) => u.rawId);
+            document.getElementById("recipeListBox").innerHTML = RECIPES.map(
+              (rec) => {
+                const tempOwned = [...ownedIds];
+                const ingStatus = rec.ingredients.map((reqId) => {
+                  const foundIdx = tempOwned.indexOf(reqId);
+                  if (foundIdx !== -1) {
+                    tempOwned.splice(foundIdx, 1);
+                    return { id: reqId, has: true };
+                  }
+                  return { id: reqId, has: false };
+                });
+                const canCraft = ingStatus.every((x) => x.has);
+                const isTracked = state.trackedRecipeId === rec.id;
+
+                return `
+            <div class="recipe-card ${rec.tier === "LEGENDARY" ? "legendary" : ""}">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+                <div>
+                  <strong style="font-size:0.95rem; color:${rec.color};">${rec.name}</strong>
+                  <span style="font-size:0.72rem; background:#090e1a; padding:2px 7px; border-radius:5px; margin-left:5px;">${rec.tier}</span>
+                </div>
+                <div style="display:flex; gap:6px;">
+                  <button class="btn btn-sm ${isTracked ? "btn-gold" : "btn-outline"}" onclick="trackRecipe('${rec.id}')">
+                    ${isTracked ? "🎯 Dilacak" : "Lacak Bahan"}
+                  </button>
+                  <button class="btn btn-green btn-sm" ${canCraft ? "" : "disabled"} onclick="craftRecipe('${rec.id}')">
+                    ⚡ Rakit Sekarang
+                  </button>
+                </div>
+              </div>
+              <p style="font-size:0.78rem; color:var(--text); margin-top:5px;">${rec.desc}</p>
+              <div style="margin-top:6px; font-size:0.76rem; color:var(--muted);">
+                <strong>Bahan Mentah:</strong>
+                ${ingStatus
+                  .map((st) => {
+                    const rawObj = RAW_UNITS.find((r) => r.id === st.id);
+                    return `<span class="ing-chip ${st.has ? "owned" : ""}">${st.has ? "✔" : "○"} ${rawObj.name}</span>`;
+                  })
+                  .join(" + ")}
+              </div>
+            </div>
+          `;
+              },
+            ).join("");
+          }
+
+          function trackRecipe(recId) {
+            state.trackedRecipeId = recId;
+            renderRecipes();
+            renderShop();
+          }
+
+          function craftRecipe(recId) {
+            if (state.myReady)
+              return alert("Batalkan status Siap dulu untuk merakit!");
+            const rec = RECIPES.find((r) => r.id === recId);
+            if (!rec) return;
+            const consumedIndices = [];
+            for (const reqId of rec.ingredients) {
+              const idx = state.lineup.findIndex(
+                (u, i) =>
+                  u &&
+                  !u.isCommander &&
+                  u.rawId === reqId &&
+                  !consumedIndices.includes(i),
+              );
+              if (idx === -1) return alert("Bahan mentah di tim belum lengkap!");
+              consumedIndices.push(idx);
+            }
+            const minCS = Math.min(
+              ...consumedIndices.map((i) => state.lineup[i].cs),
+            );
+            const targetSlot = consumedIndices[0];
+            consumedIndices.forEach((i) => {
+              state.lineup[i] = null;
+            });
+
+            state.lineup[targetSlot] = {
+              uid: Date.now(),
+              rawId: rec.id,
+              name: rec.name,
+              role: rec.role,
+              isCommander: false,
+              ownerTag: "UNIT",
+              tier: rec.tier,
+              hp: rec.hp,
+              maxHp: rec.hp,
+              atk: rec.atk,
+              shield: 0,
+              cs: minCS,
+              color: rec.color,
+              desc: rec.desc,
+              buffed: false,
+              lunge: 0,
+              hitFlash: 0,
+            };
+            closeModal("recipeModal");
+            renderSeqStrip();
+            spawnFloatText(550, 220, `SINTESIS TIM: ${rec.name}!`, "#f59e0b");
+            broadcastSharedBoard();
+          }
+
+          function swapSlots(leftIdx) {
+            if (state.arenaPhase === "BATTLE" || state.myReady) return;
+            const rightIdx = leftIdx + 1;
+            const a = state.lineup[leftIdx];
+            const b = state.lineup[rightIdx];
+            if (!a && !b) return;
+
+            state.totalSwaps++;
+            if (a && b && a.cs > b.cs) state.optimalSwaps++;
+            state.lineup[leftIdx] = b;
+            state.lineup[rightIdx] = a;
+            updateArenaHud();
+            renderSeqStrip();
+            broadcastSharedBoard();
+          }
+
+          function checkBubbleSorted() {
+            const active = state.lineup.filter((u) => u !== null);
+            if (active.length < 2) return false;
+            for (let i = 0; i < active.length - 1; i++) {
+              if (active[i].cs > active[i + 1].cs) return false;
+            }
+            return true;
+          }
+
+          function renderSeqStrip() {
+            const strip = document.getElementById("seqStrip");
+            let html = "";
+            for (let i = 0; i < 5; i++) {
+              const u = state.lineup[i];
+              if (u) {
+                let cls = "";
+                if (u.ownerTag === "P1") cls = "cmd-slot";
+                else if (u.ownerTag === "P2") cls = "p2-slot";
+                else if (u.tier === "LEGENDARY") cls = "legend-slot";
+
+                html += `
+              <div class="seq-slot ${cls}">
+                <div>
+                  <span class="order-tag">#${i + 1}</span>
+                  <span class="cs-tag">CS: ${u.cs}</span>
+                </div>
+                <div style="font-weight:800; font-size:0.84rem; color:${u.color}; margin-top:5px;">${u.name}</div>
+                <div style="font-size:0.72rem; color:var(--muted);">HP:${u.hp} | ATK:${u.atk}</div>
+                <p style="font-size:0.7rem; color:#cbd5e1; margin-top:4px; line-height:1.3; min-height:28px;">${u.desc}</p>
+                ${
+                  !u.isCommander
+                    ? `<button class="btn btn-outline" style="padding:2px 6px; font-size:0.68rem; margin-top:5px;" onclick="sellUnit(${i})">Jual (+1💰)</button>`
+                    : `<span style="font-size:0.68rem; color:${u.ownerTag === "P1" ? "var(--accent)" : "var(--green)"}; display:inline-block; margin-top:6px;">★ Commander ${u.ownerTag}</span>`
+                }
+              </div>
+            `;
+              } else {
+                html += `
+              <div class="seq-slot" style="border-style:dashed; opacity:0.55;">
+                <span class="order-tag">#${i + 1}</span>
+                <div style="height:75px; display:flex; align-items:center; justify-content:center; font-size:0.74rem; color:var(--muted);">
+                  Slot Kosong
+                </div>
+              </div>
+            `;
+              }
+
+              if (i < 4) {
+                const leftU = state.lineup[i];
+                const rightU = state.lineup[i + 1];
+                let cmpHtml = `<span class="cmp-pill">➔</span>`;
+                if (leftU && rightU) {
+                  cmpHtml =
+                    leftU.cs > rightU.cs
+                      ? `<span class="cmp-pill cmp-bad">${leftU.cs} &gt; ${rightU.cs}</span>`
+                      : `<span class="cmp-pill cmp-ok">${leftU.cs} ≤ ${rightU.cs}</span>`;
+                }
+                html += `
+              <div class="swap-zone">
+                ${cmpHtml}
+                <button class="swap-btn" onclick="swapSlots(${i})">⇄<br/>SWAP</button>
+              </div>
+            `;
+              }
+            }
+            strip.innerHTML = html;
+
+            const sorted = checkBubbleSorted();
+            const banner = document.getElementById("hintStrip");
+            const msg = document.getElementById("hintMessage");
+            const od = document.getElementById("overdriveStatus");
+            if (sorted) {
+              banner.classList.add("sorted");
+              msg.innerHTML = `✅ <strong>Bubble Sort Selesai!</strong> Angka <code>CS</code> terurut Kecil ➔ Besar. Urutan serang tim: <code>#1 ➔ #2 ➔ #3 ➔ #4 ➔ #5</code>.`;
+              od.style.color = "#22c55e";
+              od.innerText = "🔥 BUBBLE OVERDRIVE AKTIF (+35% ATK & +40 Shield)";
+            } else {
+              banner.classList.remove("sorted");
+              msg.innerHTML = `💡 <strong>Misi Bubble Sort:</strong> Klik <code>⇄ SWAP</code> pada tanda merah <code>CS Kiri &gt; CS Kanan</code> hingga urut <strong>Kecil ➔ Besar</strong>!`;
+              od.style.color = "#f59e0b";
+              od.innerText = "❄️ Overdrive: Belum Terurut";
+            }
+            updateArenaHud();
+          }
+
+          function updateArenaHud() {
+            document.getElementById("hudCoins").innerText = state.coins;
+            document.getElementById("hudSwaps").innerText =
+              `${state.optimalSwaps}/${state.totalSwaps}`;
+          }
+
+          // =========================================================
+          // 7. SHARED 1-MAP MOVEMENT & CLICK-TO-MOVE CANVAS
+          // =========================================================
+          const canvas = document.getElementById("arenaCanvas");
+          const ctx = canvas.getContext("2d");
+          let animTick = 0;
+
+          canvas.addEventListener("pointerdown", (e) => {
+            if (state.arenaPhase !== "PREP") return;
+            const rect = canvas.getBoundingClientRect();
+            const scaleX = canvas.width / rect.width;
+            const scaleY = canvas.height / rect.height;
+            const cx = (e.clientX - rect.left) * scaleX;
+            const cy = (e.clientY - rect.top) * scaleY;
+
+            // Full shared map movement [55 .. 1045]
+            myAvatar.targetX = Math.max(55, Math.min(1045, cx));
+            myAvatar.targetY = Math.max(85, Math.min(375, cy));
+            myAvatar.pendingZone = null;
+
+            for (const z of MAP_ZONES) {
+              if (Math.abs(cx - z.x) <= z.w / 2 && Math.abs(cy - z.y) <= z.h / 2) {
+                myAvatar.targetX = z.x;
+                myAvatar.targetY = z.y + 35;
+                myAvatar.pendingZone = z.id;
+                break;
+              }
+            }
+
+            if (state.gameMode === "COOP") {
+              sendPeer({ type: "MOVE", x: myAvatar.targetX, y: myAvatar.targetY });
+            }
+          });
+
+          function updateSharedMapAvatars() {
+            // Update my avatar
+            const dx = myAvatar.targetX - myAvatar.x;
+            const dy = myAvatar.targetY - myAvatar.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist > 5) {
+              myAvatar.x += (dx / dist) * 5.2;
+              myAvatar.y += (dy / dist) * 5.2;
+              myAvatar.walkPhase += 0.28;
+            } else if (myAvatar.pendingZone) {
+              const zId = myAvatar.pendingZone;
+              myAvatar.pendingZone = null;
+              if (zId === "shop") openModal("shopModal");
+              if (zId === "recipe") openModal("recipeModal");
+              if (zId === "battle") handleReadyOrBattle();
+            }
+
+            // Smoothly interpolate partner's avatar on the exact same map
+            if (state.gameMode === "COOP" && state.partner.connected) {
+              const pdx = state.partner.targetX - state.partner.x;
+              const pdy = state.partner.targetY - state.partner.y;
+              const pdist = Math.hypot(pdx, pdy);
+              if (pdist > 4) {
+                state.partner.x += (pdx / pdist) * 5.2;
+                state.partner.y += (pdy / pdist) * 5.2;
+                state.partner.walkPhase += 0.28;
+              }
+            }
+          }
+
+          function loadStage(idx) {
+            state.stageIdx = idx;
+            const pool = state.gameMode === "COOP" ? COOP_STAGES : SOLO_STAGES;
+            const stg = pool[idx];
+            document.getElementById("hudModeBadge").innerText = stg.name;
+            state.enemies = JSON.parse(JSON.stringify(stg.enemies));
+          }
+
+          function toggleSpeed() {
+        state.battleSpeed = state.battleSpeed === 1 ? 2 : 1;
+        document.getElementById('speedBtn').innerText = `⏩ ${state.battleSpeed}x`;
+        if (state.gameMode === 'COOP') {
+          sendPeer({ type: 'SYNC_SPEED', speed: state.battleSpeed });
+        }
+      }
+
+          // Web Worker Timer agar animasi battle tidak diperlambat browser saat tab di belakang
+      const timerBlob = new Blob([`
+        self.onmessage = function(e) {
+          setTimeout(() => self.postMessage(e.data), e.data.delay);
+        };
+      `], { type: 'application/javascript' });
+      const timerWorker = new Worker(URL.createObjectURL(timerBlob));
+      let timerIdCounter = 0;
+      const timerCallbacks = new Map();
+
+      timerWorker.onmessage = (e) => {
+        const fn = timerCallbacks.get(e.data.id);
+        if (fn) {
+          timerCallbacks.delete(e.data.id);
+          fn();
+        }
+      };
+
+      const sleep = ms => new Promise(resolve => {
+        const id = ++timerIdCounter;
+        timerCallbacks.set(id, resolve);
+        timerWorker.postMessage({ id, delay: ms / state.battleSpeed });
+      });
+
+
+
+          function handleReadyOrBattle() {
+            if (state.arenaPhase === "BATTLE") return;
+            if (state.gameMode === "SOLO") {
+              startBattleSequence();
+            } else {
+              state.myReady = !state.myReady;
+              const btn = document.getElementById("battleActionBtn");
+              if (state.myReady) {
+                btn.className = "btn btn-gold btn-sm";
+                btn.innerText = "⏳ MENUNGGU TEMAN (BATAL)";
+              } else {
+                btn.className = "btn btn-green btn-sm";
+                btn.innerText = "✅ SIAP GELUT CO-OP";
+              }
+              sendPeer({ type: "READY_STATE", ready: state.myReady });
+
+              if (state.myReady && state.partner.ready) {
+                sendPeer({ type: "START_BATTLE" });
+                startBattleSequence();
+              }
+            }
+          }
+
+          // =========================================================
+          // 8. ANIMATED CO-OP / SOLO BATTLE ("TAMPILAN GELUT")
+          // =========================================================
+          async function startBattleSequence() {
+            if (state.arenaPhase === "BATTLE") return;
+            state.arenaPhase = "BATTLE";
+            document.getElementById("battleActionBtn").disabled = true;
+
+            const sorted = checkBubbleSorted();
+            state.lineup.forEach((u) => {
+              if (u) {
+                u.hp = u.maxHp;
+                u.shield = sorted
+                  ? 40
+                  : u.isCommander
+                    ? u.ownerTag === "P1"
+                      ? state.cmd.shield
+                      : state.partner.cmd.shield
+                    : 0;
+                u.buffed = false;
+                u.lunge = 0;
+                u.hitFlash = 0;
+              }
+            });
+
+            if (sorted) {
+              state.battleBanner =
+                "🔥 BUBBLE OVERDRIVE AKTIF! (+35% ATK & +40 SHIELD TIM)";
+              spawnFloatText(280, 120, "BUBBLE OVERDRIVE!", "#22c55e");
+              await sleep(900);
+            }
+
+            let round = 1;
+            while (round <= 8) {
+              // TEAM SEQUENTIAL EXECUTION (#1 -> #5)
+              for (let i = 0; i < 5; i++) {
+                const u = state.lineup[i];
+                if (!u || u.hp <= 0) continue;
+                if (state.enemies.every((e) => e.hp <= 0)) break;
+
+                state.activeStepIdx = i;
+                state.battleBanner = `GILIRAN #${i + 1}: ${u.name} MENGEKSEKUSI AKSI!`;
+                u.lunge = 38;
+                await sleep(330);
+
+                const odMult = sorted ? 1.35 : 1.0;
+                const pos = getAllyBattlePos(i);
+
+                if (u.rawId === "PATCH") {
+                  const next = state.lineup[i + 1];
+                  if (next && next.hp > 0) {
+                    next.atk += 22;
+                    next.buffed = true;
+                    const nPos = getAllyBattlePos(i + 1);
+                    spawnBeam(pos.x, pos.y, nPos.x, nPos.y, "#34d399");
+                    spawnFloatText(nPos.x, nPos.y - 35, "+22 ATK BUFF!", "#34d399");
+                  } else {
+                    spawnFloatText(
+                      pos.x,
+                      pos.y - 35,
+                      "NO TARGET (#i+1)",
+                      "#94a3b8",
+                    );
+                  }
+                } else if (u.rawId === "SHIELD") {
+                  u.shield += 25;
+                  spawnFloatText(pos.x, pos.y - 35, "+25 SHIELD", "#60a5fa");
+                  if (i > 0 && state.lineup[i - 1] && state.lineup[i - 1].hp > 0) {
+                    state.lineup[i - 1].shield += 25;
+                    const pPos = getAllyBattlePos(i - 1);
+                    spawnFloatText(pPos.x, pPos.y - 35, "+25 SHIELD", "#60a5fa");
+                  }
+                } else if (u.rawId === "AEGIS_RELAY") {
+                  state.lineup.forEach((ally, idx) => {
+                    if (ally && ally.hp > 0) {
+                      ally.shield += 35;
+                      const aPos = getAllyBattlePos(idx);
+                      spawnFloatText(aPos.x, aPos.y - 30, "+35 SHIELD", "#38bdf8");
+                    }
+                  });
+                } else if (u.rawId === "OMEGA_CHRONO") {
+                  const dmg = Math.round(u.atk * (sorted ? 2.0 : 1.0));
+                  state.shakeTime = 14;
+                  state.lineup.forEach((a) => {
+                    if (a && a.hp > 0) a.shield += 35;
+                  });
+                  state.enemies.forEach((en, eIdx) => {
+                    if (en.hp > 0) {
+                      const ePos = getEnemyBattlePos(eIdx);
+                      spawnBeam(pos.x, pos.y, ePos.x, ePos.y, "#f59e0b");
+                      damageEnemy(en, eIdx, dmg);
+                    }
+                  });
+                } else {
+                  let baseDmg = u.atk;
+                  if (u.rawId === "STRIKE" && u.buffed)
+                    baseDmg = Math.round(baseDmg * 1.5);
+                  if (u.rawId === "PULSE") {
+                    const leftCount = state.lineup
+                      .slice(0, i)
+                      .filter((a) => a && a.hp > 0).length;
+                    baseDmg += leftCount * 16;
+                  }
+                  if (u.rawId === "FLUX_OVERCLOCK") {
+                    const leftCount = state.lineup
+                      .slice(0, i)
+                      .filter((a) => a && a.hp > 0).length;
+                    baseDmg += leftCount * 25;
+                  }
+                  const finalDmg = Math.round(baseDmg * odMult);
+
+                  if (u.isCommander && u.name.includes("Lyra")) {
+                    state.lineup.forEach((a) => {
+                      if (a && a.hp > 0) a.shield += 20;
+                    });
+                    spawnFloatText(pos.x, pos.y - 35, "+20 TEAM SHIELD", "#22c55e");
+                  }
+
+                  if (u.isCommander && u.name.includes("Vex")) {
+                    const hitDmg = Math.round(finalDmg * 0.65);
+                    strikeFrontEnemy(pos, hitDmg, u.color);
+                    await sleep(210);
+                    strikeFrontEnemy(pos, hitDmg, u.color);
+                  } else {
+                    strikeFrontEnemy(pos, finalDmg, u.color);
+                  }
+
+                  if (
+                    u.rawId === "HOOK" &&
+                    state.lineup[i + 1] &&
+                    state.lineup[i + 1].hp > 0
+                  ) {
+                    await sleep(230);
+                    const nextAlly = state.lineup[i + 1];
+                    nextAlly.lunge = 28;
+                    const nPos = getAllyBattlePos(i + 1);
+                    strikeFrontEnemy(
+                      nPos,
+                      Math.round(nextAlly.atk * 0.65),
+                      "#c084fc",
+                    );
+                    nextAlly.lunge = 0;
+                  }
+                }
+
+                await sleep(330);
+                u.lunge = 0;
+              }
+
+              state.activeStepIdx = -1;
+              if (state.enemies.every((e) => e.hp <= 0)) break;
+
+              // BOSS / ENEMY TURN
+              state.battleBanner = "👾 GILIRAN BOSS VIRUS MENYERANG!";
+              await sleep(320);
+              for (let eIdx = 0; eIdx < state.enemies.length; eIdx++) {
+                const en = state.enemies[eIdx];
+                if (en.hp <= 0) continue;
+                const targetIdx = state.lineup.findIndex((u) => u && u.hp > 0);
+                if (targetIdx === -1) break;
+
+                en.lunge = -42;
+                await sleep(250);
+                const ePos = getEnemyBattlePos(eIdx);
+                const aPos = getAllyBattlePos(targetIdx);
+                spawnBeam(ePos.x, ePos.y, aPos.x, aPos.y, "#ef4444");
+                damageAlly(state.lineup[targetIdx], targetIdx, en.atk);
+                state.shakeTime = 8;
+                await sleep(260);
+                en.lunge = 0;
+              }
+
+              if (state.lineup.every((u) => !u || u.hp <= 0)) break;
+              round++;
+            }
+
+            const victory = state.enemies.every((e) => e.hp <= 0);
+            const maxStages = SOLO_STAGES.length;
+            if (victory) {
+              state.battlesWon++;
+              state.coins += 9;
+              state.battleBanner = "🏆 VICTORY! (+9 Byte-Coins)";
+              spawnFloatText(550, 195, "VICTORY! +9 COINS", "#22c55e");
+              await sleep(1300);
+
+              if (state.stageIdx < maxStages - 1) {
+                loadStage(state.stageIdx + 1);
+                rerollShop(true);
+              } else {
+                finishToEvaluation();
+                return;
+              }
+            } else {
+              state.coins += 4;
+              state.battleBanner =
+                "💥 KALAH! Diskusikan urutan #1➔#5 atau aktifkan Bubble Overdrive (+4 Coins)";
+              spawnFloatText(550, 195, "DEFEAT! COBA LAGI", "#ef4444");
+              await sleep(1300);
+              loadStage(state.stageIdx);
+            }
+
+            // Restore base stats
+        state.lineup.forEach(u => {
           if (u) {
             if (u.isCommander) {
-              const cObj =
-                COMMANDERS.find((c) => u.name.startsWith(c.name)) || state.cmd;
-              u.atk = cObj.atk;
-              u.hp = cObj.hp;
-              u.shield = cObj.shield;
+              const cObj = COMMANDERS.find(c => u.name.startsWith(c.name)) || state.cmd;
+              u.atk = cObj.atk; u.hp = cObj.hp; u.shield = cObj.shield;
             } else {
-              const rawTpl = RAW_UNITS.find((r) => r.id === u.rawId);
-              const recTpl = RECIPES.find((r) => r.id === u.rawId);
+              const rawTpl = RAW_UNITS.find(r => r.id === u.rawId);
+              const recTpl = RECIPES.find(r => r.id === u.rawId);
               u.atk = rawTpl ? rawTpl.atk : recTpl.atk;
-              u.hp = u.maxHp;
-              u.shield = 0;
+              u.hp = u.maxHp; u.shield = 0;
             }
             u.buffed = false;
           }
         });
 
-        state.arenaPhase = "PREP";
-        state.myReady = false;
-        state.partner.ready = false;
-        state.battleBanner = "";
-        const btn = document.getElementById("battleActionBtn");
-        btn.disabled = false;
-        btn.className = "btn btn-green btn-sm";
-        btn.innerText =
-          state.gameMode === "SOLO" ? "⚔️ MULAI GELUT" : "✅ SIAP GELUT CO-OP";
-        renderSeqStrip();
-      }
+        if (state.gameMode === 'COOP') {
+          // Host menjadi acuan tunggal untuk Stage berikutnya, Koin, dan Formasi
+          if (state.coopRole === 'HOST') {
+            const finishedAll = victory && (state.stageIdx >= maxStages - 1);
+            sendPeer({
+              type: 'POST_BATTLE_SYNC',
+              stageIdx: state.stageIdx,
+              coins: state.coins,
+              battlesWon: state.battlesWon,
+              lineup: state.lineup,
+              finishedAll
+            });
 
-      function finishToEvaluation() {
-        state.arenaPhase = "PREP";
-        renderQuiz();
-        showScreen("eval");
-      }
+            state.arenaPhase = 'PREP';
+            state.myReady = false;
+            state.partner.ready = false;
+            state.battleBanner = '';
+            const btn = document.getElementById('battleActionBtn');
+            btn.disabled = false;
+            btn.className = 'btn btn-green btn-sm';
+            btn.innerText = '✅ SIAP GELUT CO-OP';
 
-      function strikeFrontEnemy(fromPos, dmg, color) {
-        const eIdx = state.enemies.findIndex((e) => e.hp > 0);
-        if (eIdx === -1) return;
-        const ePos = getEnemyBattlePos(eIdx);
-        spawnBeam(fromPos.x, fromPos.y, ePos.x, ePos.y, color);
-        damageEnemy(state.enemies[eIdx], eIdx, dmg);
-        state.shakeTime = 6;
-      }
-
-      function damageEnemy(en, eIdx, dmg) {
-        let rem = dmg;
-        if (en.shield > 0) {
-          const a = Math.min(en.shield, rem);
-          en.shield -= a;
-          rem -= a;
-        }
-        en.hp = Math.max(0, en.hp - rem);
-        en.hitFlash = 10;
-        const pos = getEnemyBattlePos(eIdx);
-        spawnFloatText(pos.x, pos.y - 35, `-${dmg}`, "#fca5a5");
-      }
-
-      function damageAlly(ally, aIdx, dmg) {
-        let rem = dmg;
-        if (ally.shield > 0) {
-          const a = Math.min(ally.shield, rem);
-          ally.shield -= a;
-          rem -= a;
-        }
-        ally.hp = Math.max(0, ally.hp - rem);
-        ally.hitFlash = 10;
-        const pos = getAllyBattlePos(aIdx);
-        spawnFloatText(pos.x, pos.y - 35, `-${dmg}`, "#ef4444");
-      }
-
-      // =========================================================
-      // 9. CANVAS RENDERING (1 SHARED MAP FOR 2 PLAYERS + GELUT)
-      // =========================================================
-      function getAllyBattlePos(idx) {
-        const coords = [
-          { x: 350, y: 135 },
-          { x: 255, y: 195 },
-          { x: 350, y: 255 },
-          { x: 245, y: 315 },
-          { x: 150, y: 245 },
-        ];
-        return coords[idx] || { x: 200, y: 200 };
-      }
-
-      function getEnemyBattlePos(idx) {
-        const coords = [
-          { x: 760, y: 155 },
-          { x: 875, y: 235 },
-          { x: 760, y: 315 },
-        ];
-        return coords[idx] || { x: 800, y: 220 };
-      }
-
-      function spawnBeam(x1, y1, x2, y2, color) {
-        state.vfx.push({ x1, y1, x2, y2, color, life: 14 });
-      }
-      function spawnFloatText(x, y, text, color) {
-        state.floatTexts.push({ x, y, text, color, life: 36 });
-      }
-
-      function drawAvatar(
-        x,
-        y,
-        color,
-        name,
-        sub,
-        isCmd,
-        isEnemy,
-        bob,
-        hpPct,
-        shieldVal,
-        isActing,
-        hitFlash,
-      ) {
-        ctx.save();
-        ctx.translate(x, y + bob);
-
-        if (isActing) {
-          ctx.strokeStyle = "#f59e0b";
-          ctx.lineWidth = 3;
-          ctx.beginPath();
-          ctx.ellipse(0, 26, 36, 13, 0, 0, Math.PI * 2);
-          ctx.stroke();
-        }
-
-        ctx.fillStyle = "rgba(0,0,0,0.45)";
-        ctx.beginPath();
-        ctx.ellipse(0, 26, 23, 8, 0, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = hitFlash > 0 ? "#ffffff" : color;
-        if (isEnemy) {
-          ctx.beginPath();
-          ctx.moveTo(0, -28);
-          ctx.lineTo(25, 0);
-          ctx.lineTo(0, 25);
-          ctx.lineTo(-25, 0);
-          ctx.closePath();
-          ctx.fill();
-          ctx.fillStyle = "#050811";
-          ctx.fillRect(-10, -6, 20, 6);
-          ctx.fillStyle = "#fef08a";
-          ctx.fillRect(-6, -5, 5, 4);
-          ctx.fillRect(2, -5, 5, 4);
-        } else {
-          ctx.beginPath();
-          ctx.roundRect(-14, -14, 28, 33, 8);
-          ctx.fill();
-          ctx.fillStyle = hitFlash > 0 ? "#ffffff" : "#e2e8f0";
-          ctx.beginPath();
-          ctx.arc(0, -23, 11, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.fillStyle = "#0f172a";
-          ctx.fillRect(-6, -26, 13, 5);
-          if (isCmd) {
-            ctx.strokeStyle = "#f59e0b";
-            ctx.lineWidth = 2.5;
-            ctx.strokeRect(-16, -16, 32, 37);
+            if (finishedAll) {
+              finishToEvaluation();
+            } else {
+              renderSeqStrip();
+            }
           }
-        }
-
-        if (hpPct !== null) {
-          ctx.fillStyle = "#0f172a";
-          ctx.fillRect(-28, -44, 56, 7);
-          ctx.fillStyle = isEnemy ? "#ef4444" : "#22c55e";
-          ctx.fillRect(-28, -44, 56 * Math.max(0, hpPct), 7);
-          if (shieldVal > 0) {
-            ctx.strokeStyle = "#38bdf8";
-            ctx.lineWidth = 2;
-            ctx.strokeRect(-29, -45, 58, 9);
-          }
-        }
-
-        ctx.fillStyle = "#f8fafc";
-        ctx.font = "bold 11px Segoe UI, sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText(name, 0, 41);
-        if (sub) {
-          ctx.fillStyle = "#94a3b8";
-          ctx.font = "10px Segoe UI, sans-serif";
-          ctx.fillText(sub, 0, 53);
-        }
-        ctx.restore();
-      }
-
-      function renderLoop() {
-        animTick += 0.06;
-        ctx.save();
-        if (state.shakeTime > 0) {
-          state.shakeTime--;
-          ctx.translate((Math.random() - 0.5) * 8, (Math.random() - 0.5) * 8);
-        }
-
-        // Shared Lab Floor Grid
-        ctx.fillStyle = "#050912";
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.strokeStyle = "rgba(56, 189, 248, 0.07)";
-        ctx.lineWidth = 1;
-        for (let x = 0; x < canvas.width; x += 50) {
-          ctx.beginPath();
-          ctx.moveTo(x, 0);
-          ctx.lineTo(x, canvas.height);
-          ctx.stroke();
-        }
-        for (let y = 0; y < canvas.height; y += 50) {
-          ctx.beginPath();
-          ctx.moveTo(0, y);
-          ctx.lineTo(canvas.width, y);
-          ctx.stroke();
-        }
-
-        if (state.arenaPhase === "PREP") {
-          updateSharedMapAvatars();
-
-          // Top Status Bar on Map
-          ctx.fillStyle = "rgba(15, 23, 42, 0.92)";
-          ctx.fillRect(0, 0, canvas.width, 40);
-          ctx.fillStyle = "#38bdf8";
-          ctx.font = "bold 13px Segoe UI, sans-serif";
-          ctx.textAlign = "left";
-          ctx.fillText(
-            state.gameMode === "COOP"
-              ? `🤝 SHARED CO-OP LAB [Room: ${state.roomCode}] — Klik lantai atau bangunan untuk bergerak bersama!`
-              : `🤖 SOLO LAB — Klik bangunan di bawah untuk menyiapkan formasi`,
-            20,
-            25,
-          );
-
-          // Draw Shared Interactive Stations across the whole map
-          for (const z of MAP_ZONES) {
-            ctx.fillStyle = "rgba(16, 23, 38, 0.9)";
-            ctx.strokeStyle = z.color;
-            ctx.lineWidth = 2;
-            ctx.beginPath();
-            ctx.roundRect(z.x - z.w / 2, z.y - z.h / 2, z.w, z.h, 12);
-            ctx.fill();
-            ctx.stroke();
-
-            ctx.fillStyle = "#f8fafc";
-            ctx.font = "bold 13px Segoe UI, sans-serif";
-            ctx.textAlign = "center";
-            ctx.fillText(z.label, z.x, z.y - 4);
-            ctx.fillStyle = "#94a3b8";
-            ctx.font = "11px Segoe UI, sans-serif";
-            ctx.fillText(z.sub, z.x, z.y + 16);
-          }
-
-          // Upcoming Boss Preview Panel at Bottom-Right of Shared Map
-          ctx.fillStyle = "rgba(24, 18, 38, 0.72)";
-          ctx.strokeStyle = "#ef4444";
-          ctx.lineWidth = 1.5;
-          ctx.beginPath();
-          ctx.roundRect(740, 270, 320, 120, 12);
-          ctx.fill();
-          ctx.stroke();
-          ctx.fillStyle = "#fca5a5";
-          ctx.font = "bold 12px Segoe UI, sans-serif";
-          ctx.textAlign = "center";
-          ctx.fillText("TARGET MUSUH BERIKUTNYA:", 900, 294);
-          ctx.fillStyle = "#e2e8f0";
-          ctx.font = "11px Segoe UI, sans-serif";
-          const enemySummary = state.enemies
-            .map((e) => `${e.name} (${e.hp} HP)`)
-            .join(" • ");
-          ctx.fillText(enemySummary, 900, 318);
-          if (state.gameMode === "COOP") {
-            ctx.fillStyle = state.partner.ready ? "#22c55e" : "#f59e0b";
-            ctx.font = "bold 11px Segoe UI, sans-serif";
-            ctx.fillText(
-              `Status ${state.partner.name}: ${state.partner.ready ? "✅ SIAP GELUT!" : "⏳ Sedang menyusun..."}`,
-              900,
-              355,
-            );
-          }
-
-          // Draw Player 1 (Me) on the Shared Map
-          const myBob = Math.sin(myAvatar.walkPhase) * 3.5;
-          drawAvatar(
-            myAvatar.x,
-            myAvatar.y,
-            state.cmd.color,
-            `${state.studentName} (Kamu)`,
-            state.myReady ? "✅ SIAP GELUT!" : state.cmd.name,
-            true,
-            false,
-            myBob,
-            null,
-            0,
-            false,
-            0,
-          );
-
-          // Draw Player 2 (Co-op Partner) in the EXACT SAME MAP!
-          if (state.gameMode === "COOP" && state.partner.connected) {
-            const pBob = Math.sin(state.partner.walkPhase) * 3.5;
-            drawAvatar(
-              state.partner.x,
-              state.partner.y,
-              state.partner.cmd.color,
-              `${state.partner.name} (Teman)`,
-              state.partner.ready ? "✅ SIAP GELUT!" : state.partner.cmd.name,
-              true,
-              false,
-              pBob,
-              null,
-              0,
-              false,
-              0,
-            );
-          }
-        } else {
-          // ANIMATED BATTLE ARENA ("TAMPILAN GELUT")
-          ctx.strokeStyle = "rgba(255,255,255,0.08)";
-          ctx.setLineDash([8, 8]);
-          ctx.beginPath();
-          ctx.moveTo(550, 45);
-          ctx.lineTo(550, 405);
-          ctx.stroke();
-          ctx.setLineDash([]);
-
-          ctx.fillStyle = "rgba(15, 23, 42, 0.92)";
-          ctx.fillRect(0, 0, canvas.width, 42);
-          ctx.fillStyle = "#f59e0b";
-          ctx.font = "bold 14px Segoe UI, sans-serif";
-          ctx.textAlign = "center";
-          ctx.fillText(
-            state.battleBanner || "PERTARUNGAN BERLANGSUNG",
-            550,
-            26,
-          );
-
-          for (let i = 0; i < 5; i++) {
-            const u = state.lineup[i];
-            if (!u || u.hp <= 0) continue;
-            if (u.hitFlash > 0) u.hitFlash--;
-            const pos = getAllyBattlePos(i);
-            const bob = Math.sin(animTick + i) * 3.5;
-            drawAvatar(
-              pos.x + u.lunge,
-              pos.y,
-              u.color,
-              `#${i + 1} ${u.name}`,
-              `CS:${u.cs} | ATK:${u.atk}`,
-              u.isCommander,
-              false,
-              bob,
-              u.hp / u.maxHp,
-              u.shield,
-              state.activeStepIdx === i,
-              u.hitFlash,
-            );
-          }
-
-          for (let i = 0; i < state.enemies.length; i++) {
-            const en = state.enemies[i];
-            if (en.hp <= 0) continue;
-            if (en.hitFlash > 0) en.hitFlash--;
-            const pos = getEnemyBattlePos(i);
-            const bob = Math.sin(animTick * 1.2 + en.animOffset) * 4.5;
-            drawAvatar(
-              pos.x + en.lunge,
-              pos.y,
-              en.color,
-              en.name,
-              `HP:${en.hp} | ATK:${en.atk}`,
-              false,
-              true,
-              bob,
-              en.hp / en.maxHp,
-              en.shield,
-              false,
-              en.hitFlash,
-            );
-          }
-        }
-
-        // VFX Beams & Floating Numbers
-        state.vfx = state.vfx.filter((v) => v.life > 0);
-        for (const v of state.vfx) {
-          ctx.strokeStyle = v.color;
-          ctx.lineWidth = v.life * 0.45;
-          ctx.beginPath();
-          ctx.moveTo(v.x1, v.y1);
-          ctx.lineTo(v.x2, v.y2);
-          ctx.stroke();
-          v.life--;
-        }
-
-        state.floatTexts = state.floatTexts.filter((f) => f.life > 0);
-        for (const f of state.floatTexts) {
-          ctx.fillStyle = f.color;
-          ctx.font = "bold 14px Segoe UI, sans-serif";
-          ctx.textAlign = "center";
-          ctx.fillText(f.text, f.x, f.y);
-          f.y -= 0.9;
-          f.life--;
-        }
-
-        ctx.restore();
-        requestAnimationFrame(renderLoop);
-      }
-
-      // =========================================================
-      // 10. EVALUATION QUIZ & GOOGLE SHEETS
-      // =========================================================
-      const QUIZ_ITEMS = [
-        {
-          q: "1. [Sequential] Mengapa PATCH.exe (+ATK ke urutan berikutnya) harus diletakkan di slot #1 atau #2 sebelum STRIKE.bat?",
-          opts: [
-            "Karena eksekusi berjalan berurutan dari #1 ke #5 sehingga buff masuk sebelum STRIKE.bat menyerang",
-            "Karena slot #5 tidak bisa menyerang musuh",
-            "Karena Bubble Sort selalu menukar PATCH.exe ke depan",
-          ],
-          ans: 0,
-        },
-        {
-          q: "2. [Bubble Sort] Diberikan Clock Speed: [65, 20, 40]. Berapa kali pertukaran bersebelahan (SWAP) minimal agar urut Ascending?",
-          opts: [
-            "1 kali swap",
-            "2 kali swap (65⇄20, lalu 65⇄40)",
-            "3 kali swap",
-          ],
-          ans: 1,
-        },
-        {
-          q: "3. [Logika Kondisi] Pada pseudocode Bubble Sort Ascending, kapan perintah SWAP(CS[i], CS[i+1]) dijalankan?",
-          opts: [
-            "Jika CS[i] < CS[i+1]",
-            "Jika CS[i] == CS[i+1]",
-            "Jika CS[i] > CS[i+1]",
-          ],
-          ans: 2,
-        },
-      ];
-
-      function renderQuiz() {
-        document.getElementById("quizContainer").innerHTML = QUIZ_ITEMS.map(
-          (item, qIdx) => `
-      <div style="background:var(--panel-2); padding:12px; border-radius:9px; margin-bottom:10px;">
-        <strong style="font-size:0.88rem;">${item.q}</strong>
-        <div style="margin-top:8px; display:flex; flex-direction:column; gap:6px;">
-          ${item.opts
-            .map(
-              (opt, oIdx) => `
-            <label style="font-size:0.83rem; cursor:pointer; display:flex; align-items:center; gap:8px;">
-              <input type="radio" name="eval_q_${qIdx}" value="${oIdx}" style="width:auto;" /> ${opt}
-            </label>
-          `,
-            )
-            .join("")}
-        </div>
-      </div>
-    `,
-        ).join("");
-      }
-
-      let latestReport = null;
-
-      function calculateFinalGrade() {
-        let correct = 0;
-        QUIZ_ITEMS.forEach((item, idx) => {
-          const sel = document.querySelector(
-            `input[name="eval_q_${idx}"]:checked`,
-          );
-          if (sel && parseInt(sel.value) === item.ans) correct++;
-        });
-        const quizScore = Math.round((correct / QUIZ_ITEMS.length) * 100);
-        const swapEff =
-          state.totalSwaps > 0
-            ? Math.round((state.optimalSwaps / state.totalSwaps) * 100)
-            : 0;
-        const finalGrade = Math.round(
-          quizScore * 0.5 +
-            swapEff * 0.3 +
-            Math.min(100, state.battlesWon * 35) * 0.2,
-        );
-
-        latestReport = {
-          timestamp: new Date().toISOString(),
-          nama_siswa: state.studentName,
-          kelas: state.studentClass,
-          mode: state.gameMode,
-          partner_coop: state.gameMode === "COOP" ? state.partner.name : "-",
-          commander: state.cmd.name,
-          stage_menang: state.battlesWon,
-          efisiensi_bubble_sort: `${swapEff}% (${state.optimalSwaps}/${state.totalSwaps})`,
-          nilai_kuis: quizScore,
-          nilai_akhir: finalGrade,
-        };
-
-        document.getElementById("finalReportCard").style.display = "block";
-        document.getElementById("finalJsonBox").innerText = JSON.stringify(
-          latestReport,
-          null,
-          2,
-        );
-      }
-
-      function copyReportJson() {
-        if (!latestReport) return;
-        navigator.clipboard?.writeText(JSON.stringify(latestReport, null, 2));
-        alert("Data evaluasi JSON berhasil disalin!");
-      }
-
-      async function sendToGoogleSheets() {
-        if (!latestReport) return;
-        if (!state.sheetsUrl) {
-          alert(
-            'URL Google Apps Script belum diisi! Klik tombol "📊 Sheets" di Main Menu untuk menempel URL Web App Spreadsheet.',
-          );
+          // Jika GUEST, tunggu paket POST_BATTLE_SYNC dari HOST (maks 1.5 dtk fallback)
           return;
         }
-        try {
-          await fetch(state.sheetsUrl, {
-            method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(latestReport),
-          });
-          alert("✅ Data evaluasi berhasil dikirim ke Google Sheets!");
-        } catch {
-          alert("Gagal mengirim ke Google Sheets.");
-        }
-      }
 
-      document.getElementById("sheetsUrlInput").value = state.sheetsUrl;
-      requestAnimationFrame(renderLoop);
+        state.arenaPhase = 'PREP';
+        state.myReady = false;
+        state.partner.ready = false;
+        state.battleBanner = '';
+        const btn = document.getElementById('battleActionBtn');
+        btn.disabled = false;
+        btn.className = 'btn btn-green btn-sm';
+        btn.innerText = '⚔️ MULAI GELUT';
+        renderSeqStrip();
+
+          function finishToEvaluation() {
+            state.arenaPhase = "PREP";
+            renderQuiz();
+            showScreen("eval");
+          }
+
+          function strikeFrontEnemy(fromPos, dmg, color) {
+            const eIdx = state.enemies.findIndex((e) => e.hp > 0);
+            if (eIdx === -1) return;
+            const ePos = getEnemyBattlePos(eIdx);
+            spawnBeam(fromPos.x, fromPos.y, ePos.x, ePos.y, color);
+            damageEnemy(state.enemies[eIdx], eIdx, dmg);
+            state.shakeTime = 6;
+          }
+
+          function damageEnemy(en, eIdx, dmg) {
+            let rem = dmg;
+            if (en.shield > 0) {
+              const a = Math.min(en.shield, rem);
+              en.shield -= a;
+              rem -= a;
+            }
+            en.hp = Math.max(0, en.hp - rem);
+            en.hitFlash = 10;
+            const pos = getEnemyBattlePos(eIdx);
+            spawnFloatText(pos.x, pos.y - 35, `-${dmg}`, "#fca5a5");
+          }
+
+          function damageAlly(ally, aIdx, dmg) {
+            let rem = dmg;
+            if (ally.shield > 0) {
+              const a = Math.min(ally.shield, rem);
+              ally.shield -= a;
+              rem -= a;
+            }
+            ally.hp = Math.max(0, ally.hp - rem);
+            ally.hitFlash = 10;
+            const pos = getAllyBattlePos(aIdx);
+            spawnFloatText(pos.x, pos.y - 35, `-${dmg}`, "#ef4444");
+          }
+
+          // =========================================================
+          // 9. CANVAS RENDERING (1 SHARED MAP FOR 2 PLAYERS + GELUT)
+          // =========================================================
+          function getAllyBattlePos(idx) {
+            const coords = [
+              { x: 350, y: 135 },
+              { x: 255, y: 195 },
+              { x: 350, y: 255 },
+              { x: 245, y: 315 },
+              { x: 150, y: 245 },
+            ];
+            return coords[idx] || { x: 200, y: 200 };
+          }
+
+          function getEnemyBattlePos(idx) {
+            const coords = [
+              { x: 760, y: 155 },
+              { x: 875, y: 235 },
+              { x: 760, y: 315 },
+            ];
+            return coords[idx] || { x: 800, y: 220 };
+          }
+
+          function spawnBeam(x1, y1, x2, y2, color) {
+            state.vfx.push({ x1, y1, x2, y2, color, life: 14 });
+          }
+          function spawnFloatText(x, y, text, color) {
+            state.floatTexts.push({ x, y, text, color, life: 36 });
+          }
+
+          function drawAvatar(
+            x,
+            y,
+            color,
+            name,
+            sub,
+            isCmd,
+            isEnemy,
+            bob,
+            hpPct,
+            shieldVal,
+            isActing,
+            hitFlash,
+          ) {
+            ctx.save();
+            ctx.translate(x, y + bob);
+
+            if (isActing) {
+              ctx.strokeStyle = "#f59e0b";
+              ctx.lineWidth = 3;
+              ctx.beginPath();
+              ctx.ellipse(0, 26, 36, 13, 0, 0, Math.PI * 2);
+              ctx.stroke();
+            }
+
+            ctx.fillStyle = "rgba(0,0,0,0.45)";
+            ctx.beginPath();
+            ctx.ellipse(0, 26, 23, 8, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = hitFlash > 0 ? "#ffffff" : color;
+            if (isEnemy) {
+              ctx.beginPath();
+              ctx.moveTo(0, -28);
+              ctx.lineTo(25, 0);
+              ctx.lineTo(0, 25);
+              ctx.lineTo(-25, 0);
+              ctx.closePath();
+              ctx.fill();
+              ctx.fillStyle = "#050811";
+              ctx.fillRect(-10, -6, 20, 6);
+              ctx.fillStyle = "#fef08a";
+              ctx.fillRect(-6, -5, 5, 4);
+              ctx.fillRect(2, -5, 5, 4);
+            } else {
+              ctx.beginPath();
+              ctx.roundRect(-14, -14, 28, 33, 8);
+              ctx.fill();
+              ctx.fillStyle = hitFlash > 0 ? "#ffffff" : "#e2e8f0";
+              ctx.beginPath();
+              ctx.arc(0, -23, 11, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.fillStyle = "#0f172a";
+              ctx.fillRect(-6, -26, 13, 5);
+              if (isCmd) {
+                ctx.strokeStyle = "#f59e0b";
+                ctx.lineWidth = 2.5;
+                ctx.strokeRect(-16, -16, 32, 37);
+              }
+            }
+
+            if (hpPct !== null) {
+              ctx.fillStyle = "#0f172a";
+              ctx.fillRect(-28, -44, 56, 7);
+              ctx.fillStyle = isEnemy ? "#ef4444" : "#22c55e";
+              ctx.fillRect(-28, -44, 56 * Math.max(0, hpPct), 7);
+              if (shieldVal > 0) {
+                ctx.strokeStyle = "#38bdf8";
+                ctx.lineWidth = 2;
+                ctx.strokeRect(-29, -45, 58, 9);
+              }
+            }
+
+            ctx.fillStyle = "#f8fafc";
+            ctx.font = "bold 11px Segoe UI, sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText(name, 0, 41);
+            if (sub) {
+              ctx.fillStyle = "#94a3b8";
+              ctx.font = "10px Segoe UI, sans-serif";
+              ctx.fillText(sub, 0, 53);
+            }
+            ctx.restore();
+          }
+
+          function renderLoop() {
+            animTick += 0.06;
+            ctx.save();
+            if (state.shakeTime > 0) {
+              state.shakeTime--;
+              ctx.translate((Math.random() - 0.5) * 8, (Math.random() - 0.5) * 8);
+            }
+
+            // Shared Lab Floor Grid
+            ctx.fillStyle = "#050912";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.strokeStyle = "rgba(56, 189, 248, 0.07)";
+            ctx.lineWidth = 1;
+            for (let x = 0; x < canvas.width; x += 50) {
+              ctx.beginPath();
+              ctx.moveTo(x, 0);
+              ctx.lineTo(x, canvas.height);
+              ctx.stroke();
+            }
+            for (let y = 0; y < canvas.height; y += 50) {
+              ctx.beginPath();
+              ctx.moveTo(0, y);
+              ctx.lineTo(canvas.width, y);
+              ctx.stroke();
+            }
+
+            if (state.arenaPhase === "PREP") {
+              updateSharedMapAvatars();
+
+              // Top Status Bar on Map
+              ctx.fillStyle = "rgba(15, 23, 42, 0.92)";
+              ctx.fillRect(0, 0, canvas.width, 40);
+              ctx.fillStyle = "#38bdf8";
+              ctx.font = "bold 13px Segoe UI, sans-serif";
+              ctx.textAlign = "left";
+              ctx.fillText(
+                state.gameMode === "COOP"
+                  ? `🤝 SHARED CO-OP LAB [Room: ${state.roomCode}] — Klik lantai atau bangunan untuk bergerak bersama!`
+                  : `🤖 SOLO LAB — Klik bangunan di bawah untuk menyiapkan formasi`,
+                20,
+                25,
+              );
+
+              // Draw Shared Interactive Stations across the whole map
+              for (const z of MAP_ZONES) {
+                ctx.fillStyle = "rgba(16, 23, 38, 0.9)";
+                ctx.strokeStyle = z.color;
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.roundRect(z.x - z.w / 2, z.y - z.h / 2, z.w, z.h, 12);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = "#f8fafc";
+                ctx.font = "bold 13px Segoe UI, sans-serif";
+                ctx.textAlign = "center";
+                ctx.fillText(z.label, z.x, z.y - 4);
+                ctx.fillStyle = "#94a3b8";
+                ctx.font = "11px Segoe UI, sans-serif";
+                ctx.fillText(z.sub, z.x, z.y + 16);
+              }
+
+              // Upcoming Boss Preview Panel at Bottom-Right of Shared Map
+              ctx.fillStyle = "rgba(24, 18, 38, 0.72)";
+              ctx.strokeStyle = "#ef4444";
+              ctx.lineWidth = 1.5;
+              ctx.beginPath();
+              ctx.roundRect(740, 270, 320, 120, 12);
+              ctx.fill();
+              ctx.stroke();
+              ctx.fillStyle = "#fca5a5";
+              ctx.font = "bold 12px Segoe UI, sans-serif";
+              ctx.textAlign = "center";
+              ctx.fillText("TARGET MUSUH BERIKUTNYA:", 900, 294);
+              ctx.fillStyle = "#e2e8f0";
+              ctx.font = "11px Segoe UI, sans-serif";
+              const enemySummary = state.enemies
+                .map((e) => `${e.name} (${e.hp} HP)`)
+                .join(" • ");
+              ctx.fillText(enemySummary, 900, 318);
+              if (state.gameMode === "COOP") {
+                ctx.fillStyle = state.partner.ready ? "#22c55e" : "#f59e0b";
+                ctx.font = "bold 11px Segoe UI, sans-serif";
+                ctx.fillText(
+                  `Status ${state.partner.name}: ${state.partner.ready ? "✅ SIAP GELUT!" : "⏳ Sedang menyusun..."}`,
+                  900,
+                  355,
+                );
+              }
+
+              // Draw Player 1 (Me) on the Shared Map
+              const myBob = Math.sin(myAvatar.walkPhase) * 3.5;
+              drawAvatar(
+                myAvatar.x,
+                myAvatar.y,
+                state.cmd.color,
+                `${state.studentName} (Kamu)`,
+                state.myReady ? "✅ SIAP GELUT!" : state.cmd.name,
+                true,
+                false,
+                myBob,
+                null,
+                0,
+                false,
+                0,
+              );
+
+              // Draw Player 2 (Co-op Partner) in the EXACT SAME MAP!
+              if (state.gameMode === "COOP" && state.partner.connected) {
+                const pBob = Math.sin(state.partner.walkPhase) * 3.5;
+                drawAvatar(
+                  state.partner.x,
+                  state.partner.y,
+                  state.partner.cmd.color,
+                  `${state.partner.name} (Teman)`,
+                  state.partner.ready ? "✅ SIAP GELUT!" : state.partner.cmd.name,
+                  true,
+                  false,
+                  pBob,
+                  null,
+                  0,
+                  false,
+                  0,
+                );
+              }
+            } else {
+              // ANIMATED BATTLE ARENA ("TAMPILAN GELUT")
+              ctx.strokeStyle = "rgba(255,255,255,0.08)";
+              ctx.setLineDash([8, 8]);
+              ctx.beginPath();
+              ctx.moveTo(550, 45);
+              ctx.lineTo(550, 405);
+              ctx.stroke();
+              ctx.setLineDash([]);
+
+              ctx.fillStyle = "rgba(15, 23, 42, 0.92)";
+              ctx.fillRect(0, 0, canvas.width, 42);
+              ctx.fillStyle = "#f59e0b";
+              ctx.font = "bold 14px Segoe UI, sans-serif";
+              ctx.textAlign = "center";
+              ctx.fillText(
+                state.battleBanner || "PERTARUNGAN BERLANGSUNG",
+                550,
+                26,
+              );
+
+              for (let i = 0; i < 5; i++) {
+                const u = state.lineup[i];
+                if (!u || u.hp <= 0) continue;
+                if (u.hitFlash > 0) u.hitFlash--;
+                const pos = getAllyBattlePos(i);
+                const bob = Math.sin(animTick + i) * 3.5;
+                drawAvatar(
+                  pos.x + u.lunge,
+                  pos.y,
+                  u.color,
+                  `#${i + 1} ${u.name}`,
+                  `CS:${u.cs} | ATK:${u.atk}`,
+                  u.isCommander,
+                  false,
+                  bob,
+                  u.hp / u.maxHp,
+                  u.shield,
+                  state.activeStepIdx === i,
+                  u.hitFlash,
+                );
+              }
+
+              for (let i = 0; i < state.enemies.length; i++) {
+                const en = state.enemies[i];
+                if (en.hp <= 0) continue;
+                if (en.hitFlash > 0) en.hitFlash--;
+                const pos = getEnemyBattlePos(i);
+                const bob = Math.sin(animTick * 1.2 + en.animOffset) * 4.5;
+                drawAvatar(
+                  pos.x + en.lunge,
+                  pos.y,
+                  en.color,
+                  en.name,
+                  `HP:${en.hp} | ATK:${en.atk}`,
+                  false,
+                  true,
+                  bob,
+                  en.hp / en.maxHp,
+                  en.shield,
+                  false,
+                  en.hitFlash,
+                );
+              }
+            }
+
+            // VFX Beams & Floating Numbers
+            state.vfx = state.vfx.filter((v) => v.life > 0);
+            for (const v of state.vfx) {
+              ctx.strokeStyle = v.color;
+              ctx.lineWidth = v.life * 0.45;
+              ctx.beginPath();
+              ctx.moveTo(v.x1, v.y1);
+              ctx.lineTo(v.x2, v.y2);
+              ctx.stroke();
+              v.life--;
+            }
+
+            state.floatTexts = state.floatTexts.filter((f) => f.life > 0);
+            for (const f of state.floatTexts) {
+              ctx.fillStyle = f.color;
+              ctx.font = "bold 14px Segoe UI, sans-serif";
+              ctx.textAlign = "center";
+              ctx.fillText(f.text, f.x, f.y);
+              f.y -= 0.9;
+              f.life--;
+            }
+
+            ctx.restore();
+            requestAnimationFrame(renderLoop);
+          }
+
+          // =========================================================
+          // 10. EVALUATION QUIZ & GOOGLE SHEETS
+          // =========================================================
+          const QUIZ_ITEMS = [
+            {
+              q: "1. [Sequential] Mengapa PATCH.exe (+ATK ke urutan berikutnya) harus diletakkan di slot #1 atau #2 sebelum STRIKE.bat?",
+              opts: [
+                "Karena eksekusi berjalan berurutan dari #1 ke #5 sehingga buff masuk sebelum STRIKE.bat menyerang",
+                "Karena slot #5 tidak bisa menyerang musuh",
+                "Karena Bubble Sort selalu menukar PATCH.exe ke depan",
+              ],
+              ans: 0,
+            },
+            {
+              q: "2. [Bubble Sort] Diberikan Clock Speed: [65, 20, 40]. Berapa kali pertukaran bersebelahan (SWAP) minimal agar urut Ascending?",
+              opts: [
+                "1 kali swap",
+                "2 kali swap (65⇄20, lalu 65⇄40)",
+                "3 kali swap",
+              ],
+              ans: 1,
+            },
+            {
+              q: "3. [Logika Kondisi] Pada pseudocode Bubble Sort Ascending, kapan perintah SWAP(CS[i], CS[i+1]) dijalankan?",
+              opts: [
+                "Jika CS[i] < CS[i+1]",
+                "Jika CS[i] == CS[i+1]",
+                "Jika CS[i] > CS[i+1]",
+              ],
+              ans: 2,
+            },
+          ];
+
+          function renderQuiz() {
+            document.getElementById("quizContainer").innerHTML = QUIZ_ITEMS.map(
+              (item, qIdx) => `
+          <div style="background:var(--panel-2); padding:12px; border-radius:9px; margin-bottom:10px;">
+            <strong style="font-size:0.88rem;">${item.q}</strong>
+            <div style="margin-top:8px; display:flex; flex-direction:column; gap:6px;">
+              ${item.opts
+                .map(
+                  (opt, oIdx) => `
+                <label style="font-size:0.83rem; cursor:pointer; display:flex; align-items:center; gap:8px;">
+                  <input type="radio" name="eval_q_${qIdx}" value="${oIdx}" style="width:auto;" /> ${opt}
+                </label>
+              `,
+                )
+                .join("")}
+            </div>
+          </div>
+        `,
+            ).join("");
+          }
+
+          let latestReport = null;
+
+          function calculateFinalGrade() {
+            let correct = 0;
+            QUIZ_ITEMS.forEach((item, idx) => {
+              const sel = document.querySelector(
+                `input[name="eval_q_${idx}"]:checked`,
+              );
+              if (sel && parseInt(sel.value) === item.ans) correct++;
+            });
+            const quizScore = Math.round((correct / QUIZ_ITEMS.length) * 100);
+            const swapEff =
+              state.totalSwaps > 0
+                ? Math.round((state.optimalSwaps / state.totalSwaps) * 100)
+                : 0;
+            const finalGrade = Math.round(
+              quizScore * 0.5 +
+                swapEff * 0.3 +
+                Math.min(100, state.battlesWon * 35) * 0.2,
+            );
+
+            latestReport = {
+              timestamp: new Date().toISOString(),
+              nama_siswa: state.studentName,
+              kelas: state.studentClass,
+              mode: state.gameMode,
+              partner_coop: state.gameMode === "COOP" ? state.partner.name : "-",
+              commander: state.cmd.name,
+              stage_menang: state.battlesWon,
+              efisiensi_bubble_sort: `${swapEff}% (${state.optimalSwaps}/${state.totalSwaps})`,
+              nilai_kuis: quizScore,
+              nilai_akhir: finalGrade,
+            };
+
+            document.getElementById("finalReportCard").style.display = "block";
+            document.getElementById("finalJsonBox").innerText = JSON.stringify(
+              latestReport,
+              null,
+              2,
+            );
+          }
+
+          function copyReportJson() {
+            if (!latestReport) return;
+            navigator.clipboard?.writeText(JSON.stringify(latestReport, null, 2));
+            alert("Data evaluasi JSON berhasil disalin!");
+          }
+
+          async function sendToGoogleSheets() {
+            if (!latestReport) return;
+            if (!state.sheetsUrl) {
+              alert(
+                'URL Google Apps Script belum diisi! Klik tombol "📊 Sheets" di Main Menu untuk menempel URL Web App Spreadsheet.',
+              );
+              return;
+            }
+            try {
+              await fetch(state.sheetsUrl, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(latestReport),
+              });
+              alert("✅ Data evaluasi berhasil dikirim ke Google Sheets!");
+            } catch {
+              alert("Gagal mengirim ke Google Sheets.");
+            }
+          }
+
+          document.getElementById("sheetsUrlInput").value = state.sheetsUrl;
+          requestAnimationFrame(renderLoop);
     </script>
   </body>
 </html>
