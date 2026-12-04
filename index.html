@@ -1726,8 +1726,37 @@
       let posSyncInterval = null;
 
       // =========================================================
-      // 3. PEERJS P2P CONNECTION LOGIC (HOST & JOIN)
+      // 3. PEERJS P2P + LOCAL TAB CONNECTION LOGIC (HOST & JOIN)
       // =========================================================
+      const PEER_CONFIG = {
+        debug: 1,
+        config: {
+          iceServers: [
+            { urls: "stun:stun.l.google.com:19302" },
+            { urls: "stun:stun1.l.google.com:19302" },
+            { urls: "stun:stun2.l.google.com:19302" },
+          ],
+        },
+      };
+
+      // Jalur instan jika dites di 2 tab browser pada 1 perangkat yang sama
+      const localTabChannel =
+        typeof BroadcastChannel !== "undefined"
+          ? new BroadcastChannel("cswap_coop_room_v2")
+          : null;
+      let joinTimeoutTimer = null;
+
+      if (localTabChannel) {
+        localTabChannel.onmessage = (ev) => {
+          const msg = ev.data;
+          if (!msg || msg.room !== state.roomCode) return;
+          if (msg.senderId === myPeerSessionId) return;
+          handleIncomingCoopMessage(msg.payload);
+        };
+      }
+
+      const myPeerSessionId = "usr-" + Math.random().toString(36).slice(2, 9);
+
       function selectGameMode(mode) {
         state.gameMode = mode;
         document
@@ -1741,30 +1770,36 @@
       }
 
       function hostCoopRoom() {
-        if (typeof Peer === "undefined") {
-          return alert(
-            "Library PeerJS gagal dimuat. Pastikan perangkat terhubung ke internet!",
-          );
-        }
         const nameVal =
           document.getElementById("inputStudentName").value.trim() ||
           "Player 1";
         state.studentName = nameVal;
 
-        if (peer) peer.destroy();
+        if (peer) {
+          try {
+            peer.destroy();
+          } catch {}
+        }
         const random4 = Math.floor(1000 + Math.random() * 9000).toString();
         state.roomCode = random4;
         state.coopRole = "HOST";
 
         const statusEl = document.getElementById("coopConnStatus");
         const codeEl = document.getElementById("hostCodeDisplay");
+        codeEl.innerText = `KODE ROOM: ${random4}`;
         statusEl.style.color = "#f59e0b";
-        statusEl.innerText = "⏳ Membuat room P2P...";
+        statusEl.innerText = `⏳ Menyiapkan room ${random4}...`;
 
-        peer = new Peer("cswap-" + random4);
+        if (typeof Peer === "undefined") {
+          statusEl.innerText = `⚠️ Mode Tab Lokal aktif (Kode: ${random4}). Buka tab lain & masukkan kode ini.`;
+          return;
+        }
+
+        peer = new Peer("cswap-room-" + random4, PEER_CONFIG);
+
         peer.on("open", () => {
-          codeEl.innerText = `KODE ROOM: ${random4}`;
-          statusEl.innerText = `⏳ Menunggu Pemain 2 memasukkan kode ${random4}...`;
+          statusEl.style.color = "#f59e0b";
+          statusEl.innerText = `📡 Room ${random4} AKTIF! Menunggu Pemain 2 menekan "Gabung"...`;
         });
 
         peer.on("connection", (incomingConn) => {
@@ -1774,17 +1809,16 @@
 
         peer.on("error", (err) => {
           statusEl.style.color = "#ef4444";
-          statusEl.innerText =
-            "❌ Error P2P: " + err.type + ". Coba buat kode lagi.";
+          if (err.type === "unavailable-id") {
+            statusEl.innerText =
+              '⚠️ Kode bentrok, klik "Buat Kode Room" sekali lagi.';
+          } else {
+            statusEl.innerText = `❌ Gagal terhubung ke broker P2P (${err.type}). Cek koneksi internet.`;
+          }
         });
       }
 
       function joinCoopRoom() {
-        if (typeof Peer === "undefined") {
-          return alert(
-            "Library PeerJS gagal dimuat. Pastikan perangkat terhubung ke internet!",
-          );
-        }
         const code = document.getElementById("joinCodeInput").value.trim();
         if (!code) return alert("Masukkan kode 4 digit dari temanmu!");
         const nameVal =
@@ -1792,100 +1826,155 @@
           "Player 2";
         state.studentName = nameVal;
 
-        if (peer) peer.destroy();
+        if (peer) {
+          try {
+            peer.destroy();
+          } catch {}
+        }
+        if (joinTimeoutTimer) clearTimeout(joinTimeoutTimer);
+
         state.roomCode = code;
         state.coopRole = "GUEST";
 
         const statusEl = document.getElementById("coopConnStatus");
         statusEl.style.color = "#f59e0b";
-        statusEl.innerText = `⏳ Menghubungkan ke Room ${code}...`;
+        statusEl.innerText = `⏳ Mencari Room ${code}...`;
 
-        peer = new Peer();
+        // Coba sapa lewat tab lokal dulu (jika 1 laptop 2 tab)
+        sendPeer({ type: "HELLO", name: state.studentName, cmd: state.cmd });
+
+        if (typeof Peer === "undefined") return;
+
+        peer = new Peer(PEER_CONFIG);
+
         peer.on("open", () => {
-          conn = peer.connect("cswap-" + code, { reliable: true });
+          statusEl.innerText = `⏳ Menyambungkan ke perangkat Host (${code})...`;
+          conn = peer.connect("cswap-room-" + code, {
+            reliable: true,
+            serialization: "json",
+          });
           setupPeerDataHandlers();
+
+          // Timeout 12 detik jika terblokir firewall Wi-Fi
+          joinTimeoutTimer = setTimeout(() => {
+            if (!state.partner.connected) {
+              statusEl.style.color = "#ef4444";
+              statusEl.innerText = `❌ Timeout (12 dtk): Tidak bisa menembus jaringan Host ${code}. Pastikan kode benar atau gunakan Hotspot HP yang sama.`;
+            }
+          }, 12000);
         });
 
         peer.on("error", (err) => {
+          if (joinTimeoutTimer) clearTimeout(joinTimeoutTimer);
           statusEl.style.color = "#ef4444";
-          statusEl.innerText = `❌ Gagal terhubung ke kode ${code}. Pastikan kode benar & internet aktif.`;
+          if (err.type === "peer-unavailable") {
+            statusEl.innerText = `❌ Room ${code} tidak ditemukan! Pastikan Pemain 1 sudah klik "Buat Kode Room" dan halamannya tidak di-refresh.`;
+          } else {
+            statusEl.innerText = `❌ Error P2P: ${err.type}`;
+          }
         });
       }
 
       function setupPeerDataHandlers() {
+        if (!conn) return;
+
         conn.on("open", () => {
+          if (joinTimeoutTimer) clearTimeout(joinTimeoutTimer);
           state.partner.connected = true;
           sendPeer({
             type: "HELLO",
             name: state.studentName,
             cmd: state.cmd,
           });
-          const statusEl = document.getElementById("coopConnStatus");
-          statusEl.style.color = "#22c55e";
-          statusEl.innerText = `🟢 Terhubung di Room ${state.roomCode}! Menunggu konfirmasi nama teman...`;
         });
 
         conn.on("data", (msg) => {
-          if (!msg || !msg.type) return;
-
-          if (msg.type === "HELLO") {
-            state.partner.connected = true;
-            state.partner.name = msg.name || "Teman";
-            if (msg.cmd) state.partner.cmd = msg.cmd;
-            const statusEl = document.getElementById("coopConnStatus");
-            statusEl.style.color = "#22c55e";
-            statusEl.innerText = `🟢 TERHUBUNG DENGAN: ${state.partner.name} (Room ${state.roomCode})!`;
-
-            // If already in arena, update partner's Commander slot!
-            if (
-              document
-                .getElementById("screen-arena")
-                .classList.contains("active")
-            ) {
-              placePartnerCommanderInLineup();
-              renderSeqStrip();
-            }
-          }
-
-          if (msg.type === "MOVE") {
-            state.partner.targetX = msg.x;
-            state.partner.targetY = msg.y;
-          }
-
-          if (msg.type === "SYNC_BOARD") {
-            state.lineup = msg.lineup;
-            state.totalSwaps = msg.totalSwaps;
-            state.optimalSwaps = msg.optimalSwaps;
-            renderSeqStrip();
-          }
-
-          if (msg.type === "READY_STATE") {
-            state.partner.ready = msg.ready;
-            if (
-              state.myReady &&
-              state.partner.ready &&
-              state.arenaPhase === "PREP"
-            ) {
-              startBattleSequence();
-            }
-          }
-
-          if (msg.type === "START_BATTLE") {
-            if (state.arenaPhase === "PREP") {
-              startBattleSequence();
-            }
-          }
+          handleIncomingCoopMessage(msg);
         });
 
         conn.on("close", () => {
           state.partner.connected = false;
-          alert("Koneksi dengan teman Co-op terputus.");
+          const statusEl = document.getElementById("coopConnStatus");
+          if (statusEl) {
+            statusEl.style.color = "#ef4444";
+            statusEl.innerText = "⚠️ Koneksi dengan teman terputus.";
+          }
         });
+      }
+
+      function handleIncomingCoopMessage(msg) {
+        if (!msg || !msg.type) return;
+
+        if (msg.type === "HELLO") {
+          const wasConnected = state.partner.connected;
+          state.partner.connected = true;
+          state.partner.name = msg.name || "Teman";
+          if (msg.cmd) state.partner.cmd = msg.cmd;
+
+          const statusEl = document.getElementById("coopConnStatus");
+          if (statusEl) {
+            statusEl.style.color = "#22c55e";
+            statusEl.innerText = `🟢 TERHUBUNG DENGAN: ${state.partner.name} (Room ${state.roomCode})!`;
+          }
+
+          // Balas sapaan balik agar kedua sisi sama-sama konfirmasi terhubung
+          if (!wasConnected || !msg.isReply) {
+            sendPeer({
+              type: "HELLO",
+              name: state.studentName,
+              cmd: state.cmd,
+              isReply: true,
+            });
+          }
+
+          if (
+            document.getElementById("screen-arena").classList.contains("active")
+          ) {
+            placePartnerCommanderInLineup();
+            renderSeqStrip();
+          }
+        }
+
+        if (msg.type === "MOVE") {
+          state.partner.targetX = msg.x;
+          state.partner.targetY = msg.y;
+        }
+
+        if (msg.type === "SYNC_BOARD") {
+          state.lineup = msg.lineup;
+          state.totalSwaps = msg.totalSwaps;
+          state.optimalSwaps = msg.optimalSwaps;
+          renderSeqStrip();
+        }
+
+        if (msg.type === "READY_STATE") {
+          state.partner.ready = msg.ready;
+          if (
+            state.myReady &&
+            state.partner.ready &&
+            state.arenaPhase === "PREP"
+          ) {
+            startBattleSequence();
+          }
+        }
+
+        if (msg.type === "START_BATTLE") {
+          if (state.arenaPhase === "PREP") {
+            startBattleSequence();
+          }
+        }
       }
 
       function sendPeer(payload) {
         if (conn && conn.open) {
           conn.send(payload);
+        }
+        if (localTabChannel && state.roomCode) {
+          localTabChannel.postMessage({
+            room: state.roomCode,
+            senderId: myPeerSessionId,
+            payload,
+          });
         }
       }
 
