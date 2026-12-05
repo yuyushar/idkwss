@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <radialGradient id="phxG" cx="50%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#f5d0fe"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="60" cy="108" rx="32" ry="6" fill="rgba(0,0,0,0.45)"/>
+  <!-- Phoenix Wings -->
+  <path d="M44,56 Q6,18 12,64 Q26,58 40,68 Z" fill="#8b5cf6" stroke="#ede9fe" stroke-width="2"/>
+  <path d="M76,56 Q114,18 108,64 Q94,58 80,68 Z" fill="#8b5cf6" stroke="#ede9fe" stroke-width="2"/>
+  <!-- Flowing Tail Plumage -->
+  <polygon points="50,82 36,106 60,96 84,106 70,82" fill="#a855f7" stroke="#fde047" stroke-width="1.5"/>
+  <!-- Talons -->
+  <path d="M50,84 L47,103 M47,103 L42,106 M47,103 L52,106" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+  <path d="M70,84 L73,103 M73,103 L68,106 M73,103 L78,106" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+  <!-- Phoenix Body & Crested Head -->
+  <ellipse cx="60" cy="64" rx="18" ry="23" fill="url(#phxG)" stroke="#f5f3ff" stroke-width="2"/>
+  <polygon points="60,10 68,26 60,22 52,26" fill="#fbbf24"/>
+  <circle cx="60" cy="36" r="14" fill="#a855f7" stroke="#f5f3ff" stroke-width="2"/>
+  <polygon points="60,36 74,40 60,46" fill="#fbbf24"/>
+  <circle cx="55" cy="34" r="3" fill="#fef08a"/>
+  <circle cx="65" cy="34" r="3" fill="#fef08a"/>
+</svg>

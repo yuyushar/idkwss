@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 150">
+  <!-- Kaelen: Cyber-Knight Human Commander -->
+  <ellipse cx="55" cy="142" rx="26" ry="5" fill="rgba(0,0,0,0.45)"/>
+  <!-- Cape -->
+  <polygon points="36,52 18,124 44,118 52,60" fill="#1e3a8a" stroke="#38bdf8" stroke-width="1.5"/>
+  <!-- Legs & Boots -->
+  <rect x="40" y="96" width="12" height="40" rx="4" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+  <rect x="58" y="96" width="12" height="40" rx="4" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+  <rect x="38" y="126" width="16" height="14" rx="4" fill="#1d4ed8" stroke="#7dd3fc" stroke-width="1.5"/>
+  <rect x="56" y="126" width="16" height="14" rx="4" fill="#1d4ed8" stroke="#7dd3fc" stroke-width="1.5"/>
+  <!-- Torso Armor -->
+  <polygon points="35,48 75,48 70,98 40,98" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
+  <polygon points="48,54 62,54 55,78" fill="#38bdf8"/>
+  <!-- Arms + Plasma Blade -->
+  <rect x="24" y="50" width="11" height="38" rx="5" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <rect x="75" y="50" width="11" height="38" rx="5" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <polygon points="84,78 104,28 108,32 88,82" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.5"/>
+  <!-- Head & Visor & Spiky Hair -->
+  <circle cx="55" cy="30" r="15" fill="#fde68a"/>
+  <path d="M38,24 Q48,6 64,12 Q74,14 71,28 L66,22 L54,18 L44,24 Z" fill="#0f172a"/>
+  <rect x="44" y="25" width="23" height="8" rx="3" fill="#38bdf8" opacity="0.9"/>
+</svg>

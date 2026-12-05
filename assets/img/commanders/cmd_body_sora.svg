@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 150">
+  <!-- Sora: Golden Technomancer Human Commander -->
+  <ellipse cx="55" cy="142" rx="26" ry="5" fill="rgba(0,0,0,0.45)"/>
+  <!-- Legs & Sneakers -->
+  <rect x="41" y="96" width="11" height="40" rx="4" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
+  <rect x="58" y="96" width="11" height="40" rx="4" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
+  <rect x="38" y="128" width="16" height="12" rx="4" fill="#d97706"/>
+  <rect x="56" y="128" width="16" height="12" rx="4" fill="#d97706"/>
+  <!-- Tech Jacket -->
+  <polygon points="34,48 76,48 72,96 38,96" fill="#334155" stroke="#fbbf24" stroke-width="2.5"/>
+  <polygon points="48,50 62,50 58,92 52,92" fill="#f59e0b"/>
+  <!-- Arms + Tech Staff -->
+  <rect x="24" y="50" width="10" height="35" rx="5" fill="#475569" stroke="#fbbf24" stroke-width="1.5"/>
+  <rect x="76" y="50" width="10" height="35" rx="5" fill="#475569" stroke="#fbbf24" stroke-width="1.5"/>
+  <line x1="92" y1="26" x2="92" y2="132" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="92" cy="24" r="9" fill="#fef08a" stroke="#f59e0b" stroke-width="2"/>
+  <!-- Head & Headset -->
+  <circle cx="55" cy="30" r="14" fill="#fde68a"/>
+  <path d="M39,26 Q48,8 65,12 Q74,18 70,30 L64,20 L48,18 Z" fill="#b45309"/>
+  <rect x="38" y="24" width="6" height="12" rx="3" fill="#fbbf24"/>
+  <rect x="66" y="24" width="6" height="12" rx="3" fill="#fbbf24"/>
+  <circle cx="50" cy="30" r="2.2" fill="#1c1917"/>
+  <circle cx="60" cy="30" r="2.2" fill="#1c1917"/>
+</svg>

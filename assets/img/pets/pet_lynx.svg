@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <ellipse cx="60" cy="108" rx="34" ry="6" fill="rgba(0,0,0,0.45)"/>
+  <!-- Agile Chrono-Lynx Cat -->
+  <path d="M36,76 Q10,64 16,42 Q24,52 36,68 Z" fill="#a855f7" stroke="#f3e8ff" stroke-width="2"/>
+  <!-- 4 Slender Cat Legs -->
+  <rect x="38" y="84" width="8" height="22" rx="4" fill="#6b21a8" stroke="#d8b4fe" stroke-width="1.5"/>
+  <rect x="48" y="86" width="8" height="21" rx="4" fill="#9333ea" stroke="#f3e8ff" stroke-width="1.5"/>
+  <rect x="64" y="86" width="8" height="21" rx="4" fill="#9333ea" stroke="#f3e8ff" stroke-width="1.5"/>
+  <rect x="74" y="84" width="8" height="22" rx="4" fill="#6b21a8" stroke="#d8b4fe" stroke-width="1.5"/>
+  <!-- Torso -->
+  <ellipse cx="58" cy="74" rx="24" ry="15" fill="#581c87" stroke="#c084fc" stroke-width="2"/>
+  <!-- Lynx Ears with Tufts -->
+  <polygon points="48,30 42,8 58,24" fill="#a855f7" stroke="#f3e8ff" stroke-width="2"/>
+  <polygon points="78,30 86,8 68,24" fill="#a855f7" stroke="#f3e8ff" stroke-width="2"/>
+  <!-- Cat Head -->
+  <ellipse cx="64" cy="44" rx="20" ry="17" fill="#c084fc" stroke="#f5f3ff" stroke-width="2"/>
+  <polygon points="54,42 62,45 56,48" fill="#38bdf8"/>
+  <polygon points="76,42 68,45 74,48" fill="#38bdf8"/>
+  <polygon points="62,51 68,51 65,55" fill="#fde047"/>
+</svg>

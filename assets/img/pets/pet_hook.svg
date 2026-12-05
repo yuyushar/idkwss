@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="hawkBody" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e9d5ff"/>
+      <stop offset="100%" stop-color="#7e22ce"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="60" cy="108" rx="30" ry="6" fill="rgba(0,0,0,0.45)"/>
+  <!-- Spread Cyber Wings -->
+  <polygon points="46,56 8,24 14,56 38,66" fill="#9333ea" stroke="#f3e8ff" stroke-width="2"/>
+  <polygon points="74,56 112,24 106,56 82,66" fill="#9333ea" stroke="#f3e8ff" stroke-width="2"/>
+  <!-- Tail Feathers -->
+  <polygon points="50,82 40,104 60,96 80,104 70,82" fill="#6b21a8" stroke="#d8b4fe" stroke-width="1.5"/>
+  <!-- Bird Legs & Talons -->
+  <path d="M50,84 L46,102 M46,102 L40,105 M46,102 L51,106" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+  <path d="M70,84 L74,102 M74,102 L69,106 M74,102 L80,105" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+  <!-- Body & Head -->
+  <ellipse cx="60" cy="64" rx="18" ry="24" fill="url(#hawkBody)" stroke="#f5f3ff" stroke-width="2"/>
+  <circle cx="60" cy="36" r="15" fill="#a855f7" stroke="#f5f3ff" stroke-width="2"/>
+  <!-- Beak & Eyes -->
+  <polygon points="60,36 74,40 60,46" fill="#fbbf24"/>
+  <circle cx="55" cy="34" r="3" fill="#0f172a"/>
+  <circle cx="66" cy="34" r="3" fill="#0f172a"/>
+  <circle cx="55" cy="33" r="1.2" fill="#38bdf8"/>
+  <circle cx="66" cy="33" r="1.2" fill="#38bdf8"/>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <ellipse cx="60" cy="106" rx="30" ry="6" fill="rgba(0,0,0,0.45)"/>
+  <!-- Cyber Spider / Malware Minion -->
+  <path d="M36,64 L14,48 L12,68 M36,74 L14,76 L16,92 M84,64 L106,48 L108,68 M84,74 L106,76 L104,92" fill="none" stroke="#f87171" stroke-width="4" stroke-linecap="round"/>
+  <polygon points="60,22 88,48 80,88 40,88 32,48" fill="#991b1b" stroke="#fca5a5" stroke-width="2.5"/>
+  <polygon points="60,30 78,48 72,78 48,78 42,48" fill="#ef4444"/>
+  <!-- Glitch Eyes -->
+  <rect x="42" y="48" width="14" height="8" fill="#090d16"/>
+  <rect x="64" y="48" width="14" height="8" fill="#090d16"/>
+  <rect x="46" y="50" width="6" height="4" fill="#fef08a"/>
+  <rect x="68" y="50" width="6" height="4" fill="#fef08a"/>
+  <!-- Fang -->
+  <polygon points="50,66 56,75 60,66 64,75 70,66" fill="#fef08a"/>
+</svg>

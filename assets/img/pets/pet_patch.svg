@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="foxFur" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6ee7b7"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+  <!-- Shadow -->
+  <ellipse cx="58" cy="108" rx="34" ry="6" fill="rgba(0,0,0,0.45)"/>
+  <!-- Fluffy Cyber Tail -->
+  <path d="M36,78 Q8,68 14,42 Q26,48 34,64 Q40,68 42,76 Z" fill="#34d399" stroke="#d1fae5" stroke-width="2"/>
+  <path d="M14,42 Q20,44 24,52 Q16,52 14,42 Z" fill="#ecfdf5"/>
+  <!-- Back Legs -->
+  <rect x="38" y="84" width="9" height="20" rx="4" fill="#047857" stroke="#6ee7b7" stroke-width="1.5"/>
+  <rect x="74" y="84" width="9" height="20" rx="4" fill="#047857" stroke="#6ee7b7" stroke-width="1.5"/>
+  <!-- Torso -->
+  <ellipse cx="60" cy="74" rx="25" ry="16" fill="#065f46" stroke="#34d399" stroke-width="2.5"/>
+  <!-- Front Legs & Paws -->
+  <rect x="46" y="85" width="9" height="22" rx="4" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5"/>
+  <rect x="65" y="85" width="9" height="22" rx="4" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5"/>
+  <!-- Collar Heal Cross -->
+  <rect x="57" y="65" width="6" height="14" rx="1.5" fill="#ecfdf5"/>
+  <rect x="53" y="69" width="14" height="6" rx="1.5" fill="#ecfdf5"/>
+  <!-- Ears -->
+  <polygon points="44,32 36,10 56,24" fill="#10b981" stroke="#a7f3d0" stroke-width="2"/>
+  <polygon points="82,32 92,10 70,24" fill="#10b981" stroke="#a7f3d0" stroke-width="2"/>
+  <!-- Fox Head -->
+  <ellipse cx="64" cy="44" rx="23" ry="18" fill="url(#foxFur)" stroke="#d1fae5" stroke-width="2"/>
+  <!-- Snout & Eyes -->
+  <polygon points="62,46 88,48 72,58" fill="#ecfdf5"/>
+  <circle cx="57" cy="40" r="3.5" fill="#042f2e"/>
+  <circle cx="74" cy="40" r="3.5" fill="#042f2e"/>
+  <circle cx="58" cy="39" r="1.2" fill="#a7f3d0"/>
+  <circle cx="75" cy="39" r="1.2" fill="#a7f3d0"/>
+  <circle cx="86" cy="48" r="2.5" fill="#042f2e"/>
+</svg>

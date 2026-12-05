@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <ellipse cx="60" cy="106" rx="32" ry="7" fill="rgba(0,0,0,0.45)"/>
+  <!-- Armored Trojan / Loop Sentinel -->
+  <polygon points="24,42 10,22 36,30" fill="#ec4899" stroke="#fbcfe8" stroke-width="2"/>
+  <polygon points="96,42 110,22 84,30" fill="#ec4899" stroke="#fbcfe8" stroke-width="2"/>
+  <polygon points="60,16 94,42 86,92 60,102 34,92 26,42" fill="#581c87" stroke="#f472b6" stroke-width="3"/>
+  <polygon points="60,26 84,46 76,84 44,84 36,46" fill="#a855f7" opacity="0.85"/>
+  <polygon points="38,48 82,48 74,62 46,62" fill="#090d16"/>
+  <polygon points="44,52 56,55 48,59" fill="#f43f5e"/>
+  <polygon points="76,52 64,55 72,59" fill="#f43f5e"/>
+  <rect x="52" y="69" width="16" height="8" rx="2" fill="#fbcfe8"/>
+</svg>

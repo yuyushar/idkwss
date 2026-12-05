@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <radialGradient id="owlGrad" cx="50%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="60" cy="108" rx="30" ry="6" fill="rgba(0,0,0,0.45)"/>
+  <!-- Orbit Ring -->
+  <ellipse cx="60" cy="58" rx="48" ry="15" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="7 4" transform="rotate(-14 60 58)"/>
+  <!-- Wings -->
+  <path d="M36,54 Q16,66 26,86 Q38,80 42,66 Z" fill="#b45309" stroke="#fde68a" stroke-width="2"/>
+  <path d="M84,54 Q104,66 94,86 Q82,80 78,66 Z" fill="#b45309" stroke="#fde68a" stroke-width="2"/>
+  <!-- Owl Feet -->
+  <path d="M48,88 L45,103 M45,103 L40,106 M45,103 L50,106" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+  <path d="M72,88 L75,103 M75,103 L70,106 M75,103 L80,106" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+  <!-- Owl Body & Ear Tufts -->
+  <polygon points="42,32 34,14 50,24" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.5"/>
+  <polygon points="78,32 86,14 70,24" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.5"/>
+  <ellipse cx="60" cy="58" rx="24" ry="30" fill="url(#owlGrad)" stroke="#fef3c7" stroke-width="2.5"/>
+  <!-- Owl Face -->
+  <circle cx="50" cy="46" r="8" fill="#1c1917" stroke="#fde047" stroke-width="1.5"/>
+  <circle cx="70" cy="46" r="8" fill="#1c1917" stroke="#fde047" stroke-width="1.5"/>
+  <circle cx="50" cy="46" r="3.5" fill="#fef08a"/>
+  <circle cx="70" cy="46" r="3.5" fill="#fef08a"/>
+  <polygon points="60,50 65,58 55,58" fill="#92400e"/>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <!-- Astral Simurgh (Legendary Finisher - Golden Cosmic Owl-Phoenix) -->
+  <ellipse cx="60" cy="108" rx="34" ry="6" fill="rgba(245,158,11,0.35)"/>
+  <ellipse cx="60" cy="54" rx="50" ry="16" fill="none" stroke="#fde047" stroke-width="2.5" transform="rotate(-16 60 54)"/>
+  <!-- Radiant Wings -->
+  <path d="M40,56 Q6,20 12,68 Q26,64 42,70 Z" fill="#f59e0b" stroke="#fef08a" stroke-width="2"/>
+  <path d="M80,56 Q114,20 108,68 Q94,64 78,70 Z" fill="#f59e0b" stroke="#fef08a" stroke-width="2"/>
+  <!-- Feet -->
+  <path d="M48,88 L45,104 M45,104 L40,107 M45,104 L51,107" stroke="#fef08a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M72,88 L75,104 M75,104 L69,107 M75,104 L80,107" stroke="#fef08a" stroke-width="3" stroke-linecap="round"/>
+  <!-- Royal Owl Body -->
+  <polygon points="40,30 30,8 52,22" fill="#fde047"/>
+  <polygon points="80,30 90,8 68,22" fill="#fde047"/>
+  <ellipse cx="60" cy="58" rx="25" ry="30" fill="#fbbf24" stroke="#fffbeb" stroke-width="2.5"/>
+  <circle cx="50" cy="46" r="8" fill="#1c1917" stroke="#38bdf8" stroke-width="2"/>
+  <circle cx="70" cy="46" r="8" fill="#1c1917" stroke="#38bdf8" stroke-width="2"/>
+  <circle cx="50" cy="46" r="3.5" fill="#38bdf8"/>
+  <circle cx="70" cy="46" r="3.5" fill="#38bdf8"/>
+  <polygon points="60,50 65,58 55,58" fill="#b45309"/>
+</svg>

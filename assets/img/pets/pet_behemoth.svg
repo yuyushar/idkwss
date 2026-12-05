@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <!-- Crimson Behemoth (Legendary Striker - Armored Saber-Tiger) -->
+  <ellipse cx="60" cy="108" rx="38" ry="6" fill="rgba(239,68,68,0.35)"/>
+  <!-- Spiked Tail -->
+  <path d="M32,72 Q6,56 12,30 L22,42 Q18,58 34,68 Z" fill="#dc2626" stroke="#fde047" stroke-width="2"/>
+  <!-- 4 Muscular Legs -->
+  <path d="M34,82 L28,106 L39,106 L44,84 Z" fill="#991b1b" stroke="#fde047" stroke-width="1.5"/>
+  <path d="M47,84 L45,106 L55,106 L57,84 Z" fill="#ef4444" stroke="#fde047" stroke-width="1.5"/>
+  <path d="M64,84 L66,106 L76,106 L74,84 Z" fill="#ef4444" stroke="#fde047" stroke-width="1.5"/>
+  <path d="M77,82 L83,106 L72,106 L68,84 Z" fill="#991b1b" stroke="#fde047" stroke-width="1.5"/>
+  <!-- Armored Body -->
+  <path d="M30,66 Q60,48 88,64 L82,86 L34,86 Z" fill="#7f1d1d" stroke="#fde047" stroke-width="2.5"/>
+  <!-- Saber-Tiger Head + Golden Mane -->
+  <polygon points="48,26 38,8 60,20 74,8 84,26" fill="#f59e0b"/>
+  <polygon points="44,34 62,20 86,24 98,42 84,58 46,58" fill="#ef4444" stroke="#fef08a" stroke-width="2"/>
+  <!-- Twin Saber Fangs -->
+  <polygon points="74,54 78,69 83,54" fill="#fef08a"/>
+  <polygon points="84,54 88,69 93,54" fill="#fef08a"/>
+  <rect x="64" y="34" width="22" height="7" rx="3" fill="#1c0606"/>
+  <circle cx="72" cy="37.5" r="2.5" fill="#fef08a"/>
+  <circle cx="82" cy="37.5" r="2.5" fill="#fef08a"/>
+</svg>

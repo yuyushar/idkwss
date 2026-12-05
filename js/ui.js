@@ -1,0 +1,646 @@
+// =========================================================
+// CUSTOM ART NOTIFICATIONS, NAVIGATION, MATERI ANIMATIONS,
+// REAL UI HIGHLIGHT TUTORIAL & 3-OF-6 COMMANDER SELECT
+// =========================================================
+
+let confirmCallback = null;
+
+function notifyToast(msg, variant = "info") {
+  const stack = document.getElementById("toastStack");
+  if (!stack) return;
+  const el = document.createElement("div");
+  el.className = `cyber-toast ${variant}`;
+  const icon =
+    variant === "ok" ? "✅" : variant === "err" ? "❌" : variant === "warn" ? "⚠️" : "💠";
+  el.innerHTML = `<span>${icon} ${msg}</span><button class="btn btn-outline btn-sm" style="padding:2px 6px; font-size:0.7rem;" onclick="this.parentElement.remove()">✕</button>`;
+  stack.appendChild(el);
+  setTimeout(() => {
+    if (el.parentElement) el.remove();
+  }, 3600);
+}
+
+function uiConfirm(title, message, onConfirm) {
+  document.getElementById("confirmTitle").innerText = title;
+  document.getElementById("confirmMessage").innerText = message;
+  confirmCallback = onConfirm;
+  openModal("confirmModal");
+}
+
+function runConfirmYes() {
+  closeModal("confirmModal");
+  if (typeof confirmCallback === "function") {
+    const fn = confirmCallback;
+    confirmCallback = null;
+    fn();
+  }
+}
+
+function showScreen(screenId) {
+  document
+    .querySelectorAll(".screen")
+    .forEach((s) => s.classList.remove("active"));
+  document.getElementById("screen-" + screenId).classList.add("active");
+  if (typeof AudioCore !== "undefined") {
+    const mood = ["tutorial", "commander", "arena"].includes(screenId)
+      ? "focus"
+      : "ambient";
+    AudioCore.setMood(mood);
+  }
+}
+
+function toggleFullScreen() {
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen().catch(() => {});
+  } else {
+    document.exitFullscreen().catch(() => {});
+  }
+}
+
+function openModal(id) {
+  SFX.click();
+  if (id === "shopModal") renderShop();
+  if (id === "recipeModal") renderRecipes();
+  document.getElementById(id).classList.add("open");
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove("open");
+}
+
+function openCommanderSkillModal() {
+  const renderCmdBlock = (cmdObj, roleLabel) => {
+    const sigRecs = RECIPES.filter((r) => r.recommendedFor === cmdObj.id)
+      .map((r) => PET_CATALOG.find((p) => p.id === r.id))
+      .filter(Boolean);
+
+    return `
+      <div style="background:var(--panel-2); border:1.5px solid ${cmdObj.color}; border-radius:12px; padding:14px; margin-bottom:10px;">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <img src="${cmdObj.avatar}" alt="${cmdObj.name}" class="cmd-portrait" style="border-color:${cmdObj.color}; width:64px; height:64px;" />
+          <div>
+            <span style="font-size:0.7rem; color:var(--gold); font-weight:800;">${roleLabel}</span>
+            <h4 style="font-size:1.08rem; color:${cmdObj.color}; margin-top:2px;">${cmdObj.name} — ${cmdObj.title}</h4>
+            <p style="font-size:0.78rem; color:var(--muted); margin-top:3px;">${cmdObj.desc}</p>
+          </div>
+        </div>
+        <div class="cmd-aura-box" style="margin-top:10px;">
+          <strong style="font-size:0.74rem; color:var(--gold);">★ AURA &amp; SKILL ASSIST:</strong>
+          <p style="font-size:0.82rem; color:var(--text); margin-top:3px; line-height:1.45;">${cmdObj.auraDesc}</p>
+        </div>
+        ${
+          sigRecs.length
+            ? `<div style="margin-top:8px; font-size:0.76rem; color:var(--muted);"><strong>Rekomendasi Sintesis:</strong> ${sigRecs.map((p) => `<span style="color:${p.color}; font-weight:700;">${p.name} (${p.rarity})</span>`).join(" • ")}</div>`
+            : ""
+        }
+      </div>
+    `;
+  };
+
+  let html = renderCmdBlock(state.cmd, `KOMANDANMU (${state.studentName})`);
+  if (state.gameMode !== "SOLO" && state.partner.connected && state.partner.cmd) {
+    html += renderCmdBlock(
+      state.partner.cmd,
+      state.gameMode === "PVP"
+        ? `KOMANDAN LAWAN (${state.partner.name})`
+        : `KOMANDAN REKAN KO-OP (${state.partner.name})`,
+    );
+  }
+  document.getElementById("cmdSkillModalBody").innerHTML = html;
+  openModal("cmdSkillModal");
+}
+
+function saveSheetsUrl() {
+  state.sheetsUrl = document.getElementById("sheetsUrlInput").value.trim();
+  localStorage.setItem("cs_sheets_url", state.sheetsUrl);
+  closeModal("sheetsModal");
+  notifyToast("URL Google Sheets disimpan!", "ok");
+}
+
+function selectAiDifficulty(diffId) {
+  SFX.click();
+  state.aiDifficulty = diffId;
+  ["normal", "hard", "nightmare"].forEach((id) => {
+    const el = document.getElementById("diffPill-" + id);
+    if (el) el.classList.toggle("active", id === diffId);
+  });
+}
+
+function enterModeFlow(mode) {
+  SFX.click();
+  const nameInput = document.getElementById("inputStudentName");
+  const nameVal = nameInput.value.trim();
+  const classVal = document.getElementById("inputStudentClass").value;
+  if (!nameVal) {
+    nameInput.style.borderColor = "var(--red)";
+    nameInput.focus();
+    notifyToast("Nama Lengkap wajib diisi sebelum melanjutkan!", "warn");
+    return;
+  }
+  nameInput.style.borderColor = "var(--border)";
+  state.studentName = nameVal;
+  state.studentClass = classVal;
+
+  if (mode === "SOLO") {
+    state.gameMode = "SOLO";
+    state.coopRole = "NONE";
+    startMateriPage();
+  } else {
+    state.gameMode = state.multiSubMode;
+    const nextBtn = document.getElementById("coopNextBtn");
+    if (nextBtn) nextBtn.disabled = !state.partner.connected;
+    const diffInfo = document.getElementById("lobbyAiDiffLabel");
+    if (diffInfo) {
+      diffInfo.innerText = AI_DIFFICULTIES[state.aiDifficulty].label;
+    }
+    showScreen("coop-lobby");
+  }
+}
+
+function proceedFromCoopLobby() {
+  SFX.click();
+  if (!state.partner.connected) {
+    notifyToast("Tunggu 2 pemain terhubung di Room terlebih dahulu!", "warn");
+    return;
+  }
+  state.gameMode = state.multiSubMode;
+  startMateriPage();
+}
+
+function backFromMateri() {
+  SFX.click();
+  stopSeqFlowAnim();
+  stopBubbleSortAnim();
+  showScreen(state.gameMode === "SOLO" ? "menu" : "coop-lobby");
+}
+
+// =========================================================
+// HALAMAN MATERI (ANALOGI, FLOWCHART, ANIMASI BUBBLE SORT)
+// =========================================================
+function startMateriPage() {
+  switchMateriTab("seq");
+  resetBubbleSortAnim();
+  showScreen("materi");
+}
+
+function switchMateriTab(tab) {
+  ["seq", "bub"].forEach((t) => {
+    document.getElementById(`pill-${t}`).classList.toggle("active", tab === t);
+    document.getElementById(`materi-${t}`).style.display =
+      tab === t ? "block" : "none";
+  });
+}
+
+function stopSeqFlowAnim() {
+  if (seqAnimTimer) {
+    clearInterval(seqAnimTimer);
+    seqAnimTimer = null;
+  }
+}
+
+function playSeqFlowAnim() {
+  SFX.click();
+  stopSeqFlowAnim();
+  const nodes = ["fc-0", "fc-1", "fc-2", "fc-3", "fc-4"];
+  let step = 0;
+  const labels = [
+    "Mulai: Menyiapkan langkah dari atas ke bawah.",
+    "Langkah 1: Siapkan gelas & teh (di permainan: Pet #1 memperkuat).",
+    "Langkah 2: Tuang air panas (di permainan: Pet #2 menyerang!).",
+    "Langkah 3: Sajikan (di permainan: Pet #3 menutup serangan).",
+    "Selesai: Semua langkah dijalankan tepat satu per satu!",
+  ];
+
+  const highlight = (idx) => {
+    nodes.forEach((id, i) => {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle("lit", i === idx);
+    });
+    const cap = document.getElementById("seqFlowCaption");
+    if (cap) cap.innerText = labels[idx];
+  };
+
+  highlight(0);
+  seqAnimTimer = setInterval(() => {
+    step++;
+    if (step >= nodes.length) {
+      stopSeqFlowAnim();
+      SFX.buff();
+      return;
+    }
+    SFX.click();
+    highlight(step);
+  }, 850);
+}
+
+function stopBubbleSortAnim() {
+  bubAnimRunning = false;
+  if (bubAnimTimer) {
+    clearInterval(bubAnimTimer);
+    bubAnimTimer = null;
+  }
+}
+
+function resetBubbleSortAnim() {
+  stopBubbleSortAnim();
+  bubAnimArr = [65, 25, 80, 18];
+  bubAnimI = 0;
+  bubAnimPass = 1;
+  bubAnimSwaps = 0;
+  bubAnimPhase = "COMPARE";
+  bubAnimSorted = false;
+  renderBubbleSortBars(-1, -1, "");
+  const st = document.getElementById("bubAnimStatus");
+  if (st) st.innerText = "Siap menyorot indeks [0] dan [1] (Putaran 1).";
+}
+
+function renderBubbleSortBars(cmpA, cmpB, mode) {
+  const box = document.getElementById("bubAnimStage");
+  if (!box) return;
+  box.innerHTML = bubAnimArr
+    .map((val, idx) => {
+      let cls = "";
+      if (bubAnimSorted && mode === "done") cls = "done";
+      else if (idx === cmpA || idx === cmpB) {
+        cls = mode || "comparing";
+      } else if (bubAnimSorted) {
+        cls = "done";
+      }
+      const h = 38 + Math.round((val / 85) * 84);
+      return `
+        <div class="bsort-bar-wrap">
+          <div class="bsort-bar ${cls}" style="height:${h}px;">${val}</div>
+          <span style="font-size:0.74rem; color:var(--muted);">Idx [${idx}]</span>
+        </div>
+      `;
+    })
+    .join("");
+}
+
+function stepBubbleSortAnim() {
+  if (bubAnimSorted) return;
+  const st = document.getElementById("bubAnimStatus");
+  const n = bubAnimArr.length;
+
+  if (bubAnimPhase === "COMPARE") {
+    const limit = n - bubAnimPass;
+    if (bubAnimI >= limit) {
+      bubAnimPass++;
+      bubAnimI = 0;
+      if (bubAnimPass >= n) {
+        bubAnimSorted = true;
+        stopBubbleSortAnim();
+        SFX.overdrive();
+        renderBubbleSortBars(-1, -1, "done");
+        if (st) {
+          st.innerText = `✅ Selesai! Data terurut (${bubAnimArr.join(" ≤ ")}) dalam ${bubAnimSwaps} kali tukar.`;
+        }
+        return;
+      }
+    }
+
+    const left = bubAnimArr[bubAnimI];
+    const right = bubAnimArr[bubAnimI + 1];
+    SFX.click();
+    renderBubbleSortBars(bubAnimI, bubAnimI + 1, "comparing");
+    if (st) {
+      st.innerText = `Putaran ${bubAnimPass}: Sorot [${bubAnimI}] (${left}) & [${bubAnimI + 1}] (${right}) ➔ Periksa urutan...`;
+    }
+    bubAnimPhase = "ACT";
+    return;
+  }
+
+  // Fase ACT: setelah disorot, tukar bila perlu atau tetap lalu lanjut
+  const left = bubAnimArr[bubAnimI];
+  const right = bubAnimArr[bubAnimI + 1];
+  if (left > right) {
+    SFX.swap();
+    bubAnimArr[bubAnimI] = right;
+    bubAnimArr[bubAnimI + 1] = left;
+    bubAnimSwaps++;
+    renderBubbleSortBars(bubAnimI, bubAnimI + 1, "swapping");
+    if (st) {
+      st.innerText = `Putaran ${bubAnimPass}: ${left} > ${right} ➔ TUKAR! (Total: ${bubAnimSwaps})`;
+    }
+  } else {
+    SFX.click();
+    renderBubbleSortBars(bubAnimI, bubAnimI + 1, "kept");
+    if (st) {
+      st.innerText = `Putaran ${bubAnimPass}: ${left} ≤ ${right} ➔ Tetap, lanjut!`;
+    }
+  }
+
+  bubAnimI++;
+  bubAnimPhase = "COMPARE";
+
+  if (bubAnimArr.every((v, idx) => idx === 0 || bubAnimArr[idx - 1] <= v)) {
+    bubAnimSorted = true;
+    stopBubbleSortAnim();
+    setTimeout(() => {
+      if (!bubAnimSorted) return;
+      SFX.overdrive();
+      renderBubbleSortBars(-1, -1, "done");
+      if (st) {
+        st.innerText = `✅ Selesai! Data terurut (${bubAnimArr.join(" ≤ ")}) dalam ${bubAnimSwaps} kali tukar.`;
+      }
+    }, 540);
+  }
+}
+
+function playBubbleSortAnim() {
+  if (bubAnimSorted) resetBubbleSortAnim();
+  if (bubAnimRunning) {
+    stopBubbleSortAnim();
+    return;
+  }
+  bubAnimRunning = true;
+  stepBubbleSortAnim();
+  bubAnimTimer = setInterval(() => {
+    if (!bubAnimRunning || bubAnimSorted) {
+      stopBubbleSortAnim();
+      return;
+    }
+    stepBubbleSortAnim();
+  }, 640);
+}
+
+// =========================================================
+// HALAMAN TUTORIAL: HIGHLIGHT UI GAMEPLAY + ALURNYA
+// =========================================================
+const TUTORIAL_STEPS = [
+  {
+    zoneId: "tutUiTopbar",
+    title: "Alur 1: Rekrut & Sintesis Pet",
+    materiLink: "Persiapan Dek & Bahan",
+    desc: "Pilih 'Toko Pet' untuk merekrut Pet, atau 'Sintesis' untuk menggabungkan Pet (Dasar ➔ Langka ➔ Epik ➔ Legendaris). Kumpulkan kelima Pet Dasar sekaligus untuk membangkitkan Apex Aethelion!",
+  },
+  {
+    zoneId: "tutUiStrip",
+    title: "Alur 2: Barisan Rapat & Urutkan CS",
+    materiLink: "Konsep: Sequential & Bubble Sort",
+    desc: "Susun Pet rapat mulai dari #1 tanpa slot kosong (Pet di belakang slot kosong menjadi TERPUTUS). Urutkan CS Kecil ➔ Besar memakai tombol ⇄ agar Pet tidak MACET.",
+  },
+  {
+    zoneId: "tutUiOverdrive",
+    title: "Alur 3: Status Overdrive & Penilaian Akhir",
+    materiLink: "Evaluasi di Akhir Permainan",
+    desc: "Saat seluruh Pet rapat dan CS terurut, Overdrive (+35% Serangan & +40 Perisai) aktif otomatis! Setelah seluruh Tahap selesai, kamu menjawab 7 soal Evaluasi (Kuis 55%, Efisiensi Urut 25%, Arena 20%).",
+  },
+  {
+    zoneId: "tutUiCanvas",
+    title: "Alur 4: Komandan Memantau, Tim Pet Menyerang",
+    materiLink: "Eksekusi Arena Pertarungan",
+    desc: "Di sisi kiri arena, Komandan memantau dan memberi Aura. Tim Pet maju berurutan #1 ➔ #5 melawan Virus di kanan. Jika sudah siap, tekan 'MULAI BERTARUNG' di bilah atas!",
+  },
+];
+
+function goToTutorialPage() {
+  SFX.click();
+  stopSeqFlowAnim();
+  stopBubbleSortAnim();
+  tutStepIdx = 0;
+  renderTutorialStep();
+  showScreen("tutorial");
+}
+
+function renderTutorialStep() {
+  const step = TUTORIAL_STEPS[tutStepIdx];
+  TUTORIAL_STEPS.forEach((s) => {
+    const el = document.getElementById(s.zoneId);
+    if (el) el.classList.toggle("spotlight", s.zoneId === step.zoneId);
+  });
+
+  document.getElementById("tutStepCounter").innerText =
+    `SOROTAN ${tutStepIdx + 1} DARI ${TUTORIAL_STEPS.length}`;
+  document.getElementById("tutTitle").innerText = step.title;
+  document.getElementById("tutMateriTag").innerText = step.materiLink;
+  document.getElementById("tutDesc").innerText = step.desc;
+
+  document.getElementById("tutPrevBtn").disabled = tutStepIdx === 0;
+  const nextBtn = document.getElementById("tutNextBtn");
+  nextBtn.innerText =
+    tutStepIdx === TUTORIAL_STEPS.length - 1
+      ? "Pilih Komandan ➔"
+      : "Sorotan Berikutnya ➔";
+}
+
+function prevTutorialStep() {
+  SFX.click();
+  if (tutStepIdx > 0) {
+    tutStepIdx--;
+    renderTutorialStep();
+  }
+}
+
+function nextTutorialStep() {
+  SFX.click();
+  if (tutStepIdx < TUTORIAL_STEPS.length - 1) {
+    tutStepIdx++;
+    renderTutorialStep();
+  } else {
+    goToCommanderSelect();
+  }
+}
+
+// =========================================================
+// PILIH COMMANDER (3 ACAK DARI 6 COMMANDER, TANPA ACAK ULANG)
+// =========================================================
+function rollRandomCommanders() {
+  const pool = [...COMMANDERS];
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  state.commanderChoices = pool.slice(0, 3);
+  state.cmd = state.commanderChoices[0];
+}
+
+function goToCommanderSelect() {
+  SFX.click();
+  rollRandomCommanders();
+  renderCommanders();
+  showScreen("commander");
+}
+
+function renderCommanders() {
+  document.getElementById("cmdGrid").innerHTML = state.commanderChoices
+    .map(
+      (c) => `
+      <div class="cmd-card ${state.cmd.id === c.id ? "active" : ""}" onclick="pickCommander('${c.id}')">
+        <div class="cmd-card-head">
+          <img src="${c.avatar}" alt="${c.name}" class="cmd-portrait" style="border-color:${c.color};" />
+          <div>
+            <strong style="font-size:1.08rem; color:${c.color}; display:block;">${c.name}</strong>
+            <span class="cmd-role-pill">${c.title}</span>
+          </div>
+        </div>
+        <div class="cmd-aura-box">
+          <span style="color:var(--gold); font-weight:800; font-size:0.74rem;">★ AURA PET:</span>
+          <p style="font-size:0.78rem; color:var(--text); margin-top:2px; line-height:1.4;">${c.auraDesc}</p>
+        </div>
+        <p style="font-size:0.75rem; color:var(--muted); margin-top:8px; line-height:1.4;">${c.desc}</p>
+      </div>
+    `,
+    )
+    .join("");
+}
+
+function pickCommander(id) {
+  SFX.click();
+  state.cmd = state.commanderChoices.find((c) => c.id === id);
+  renderCommanders();
+}
+
+// =========================================================
+// MASUK ARENA & INSTANSI PET (CS DIBATASI SESUAI KELANGKAAN)
+// =========================================================
+function createPetInstance(tpl, forcedCs = null) {
+  const rar = RARITY_CONFIG[tpl.rarity] || RARITY_CONFIG.BASIC;
+  const rawCs =
+    forcedCs !== null
+      ? forcedCs
+      : Math.floor(Math.random() * (rar.csMax - rar.csMin + 1)) + rar.csMin;
+
+  const csMod = state.cmd.aura.csMod || 0;
+  const finalCs = Math.max(5, rawCs + csMod);
+  const hpBonus = state.cmd.aura.hpBonus || 0;
+  const finalHp = tpl.hp + hpBonus;
+
+  return {
+    uid: Date.now() + Math.random(),
+    rawId: tpl.id,
+    name: tpl.name,
+    rarity: tpl.rarity,
+    role: tpl.role,
+    sprite: tpl.sprite,
+    hp: finalHp,
+    maxHp: finalHp,
+    atk: tpl.atk,
+    shield: state.cmd.aura.shieldBonus || 0,
+    cs: finalCs,
+    color: tpl.color,
+    desc: tpl.desc,
+    buffed: false,
+    isDisconnected: false,
+    isJammed: false,
+    lunge: 0,
+    drawLunge: 0,
+    hitFlash: 0,
+  };
+}
+
+function enterArena() {
+  SFX.click();
+  state.battleRunId++;
+  state.arenaPhase = "PREP";
+  state.activeStepIdx = -1;
+  state.activeEnemyStepIdx = -1;
+  state.battleBanner = "";
+  state.cmdAssistFlash = 0;
+  state.partnerAssistFlash = 0;
+  state.stageIdx = 0;
+  state.pvpRound = 1;
+  state.pvpMyWins = 0;
+  state.pvpPartnerWins = 0;
+  state.pvpEnemyLineup = null;
+  state.pvpPartnerLineupReady = false;
+  state.totalSwaps = 0;
+  state.optimalSwaps = 0;
+  state.battlesWon = 0;
+  state.myReady = false;
+  state.partner.ready = false;
+  state.trackedPetIds = [];
+
+  const sigRec = RECIPES.find((r) => r.recommendedFor === state.cmd.id);
+  state.trackedRecipeId = sigRec ? sigRec.id : RECIPES[0].id;
+
+  const diff = AI_DIFFICULTIES[state.aiDifficulty];
+  state.livesLeft = state.gameMode === "SOLO" ? diff.maxLives : 0;
+
+  let baseCoins = diff.starterCoins;
+  if (state.gameMode === "COOP") baseCoins = 14;
+  else if (state.gameMode === "PVP") baseCoins = 16;
+  state.coins = baseCoins + (state.cmd.aura.starterCoins || 0);
+
+  // 2 Starter Pet Basic dengan CS terbalik (32 > 14) agar player langsung belajar unjam & Overdrive
+  const pPatch = PET_CATALOG.find((p) => p.id === "PATCH");
+  const pStrike = PET_CATALOG.find((p) => p.id === "STRIKE");
+  state.lineup = [
+    createPetInstance(pPatch, 32),
+    createPetInstance(pStrike, 14),
+    null,
+    null,
+    null,
+  ];
+
+  const actionBtn = document.getElementById("battleActionBtn");
+  actionBtn.disabled = false;
+  actionBtn.className = "btn btn-green btn-sm";
+
+  const modeBadge = document.getElementById("arenaModeTypeBadge");
+  if (state.gameMode === "SOLO") {
+    modeBadge.innerText = `🤖 Lawan AI (${diff.label})`;
+    modeBadge.style.borderColor = "var(--accent)";
+    modeBadge.style.color = "var(--accent)";
+    loadStage(0);
+    actionBtn.innerText = "⚔️ MULAI BERTARUNG";
+  } else if (state.gameMode === "COOP") {
+    modeBadge.innerText = `🤝 Ko-op #${state.roomCode}`;
+    modeBadge.style.borderColor = "var(--green)";
+    modeBadge.style.color = "var(--green)";
+    loadStage(0);
+    actionBtn.innerText = "✅ SIAP BERTARUNG";
+    sendPeer({ type: "HELLO", name: state.studentName, cmd: state.cmd });
+    if (state.coopRole === "HOST") broadcastSharedBoard();
+  } else if (state.gameMode === "PVP") {
+    modeBadge.innerText = `⚔️ Duel 1v1 #${state.roomCode}`;
+    modeBadge.style.borderColor = "var(--red)";
+    modeBadge.style.color = "#fca5a5";
+    loadPvpRoundHud();
+    actionBtn.innerText = "✅ SIAP DUEL 1V1";
+    sendPeer({ type: "HELLO", name: state.studentName, cmd: state.cmd });
+  }
+
+  document.getElementById("hudPlayerName").innerText =
+    `${state.studentName} (${state.cmd.name})`;
+  rerollShop(true);
+  renderSeqStrip();
+  showScreen("arena");
+  setTimeout(() => autoOpenShopOnStagePrep(), 220);
+}
+
+function autoOpenShopOnStagePrep() {
+  const arenaEl = document.getElementById("screen-arena");
+  const shopEl = document.getElementById("shopModal");
+  if (
+    state.arenaPhase === "PREP" &&
+    arenaEl &&
+    arenaEl.classList.contains("active") &&
+    shopEl &&
+    !shopEl.classList.contains("open")
+  ) {
+    openModal("shopModal");
+  }
+}
+
+function confirmExitToMenu() {
+  uiConfirm(
+    "Kembali ke Menu Utama?",
+    "Progres pertarungan pada sesi ini akan diulang dari awal.",
+    () => {
+      state.battleRunId++;
+      state.arenaPhase = "PREP";
+      state.activeStepIdx = -1;
+      state.battleBanner = "";
+      state.myReady = false;
+      showScreen("menu");
+    },
+  );
+}
+
+function returnToMenuAfterEval() {
+  SFX.click();
+  state.battleRunId++;
+  state.arenaPhase = "PREP";
+  state.myReady = false;
+  showScreen("menu");
+}

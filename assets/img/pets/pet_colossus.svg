@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <!-- Astral Colossus (Legendary Tank - Armored Cyber-Rhino/Turtle) -->
+  <ellipse cx="60" cy="108" rx="40" ry="6" fill="rgba(56,189,248,0.35)"/>
+  <!-- 4 Heavy Pillar Legs -->
+  <rect x="24" y="82" width="15" height="24" rx="5" fill="#0369a1" stroke="#fde047" stroke-width="2"/>
+  <rect x="43" y="84" width="15" height="24" rx="5" fill="#0284c7" stroke="#fde047" stroke-width="2"/>
+  <rect x="64" y="84" width="15" height="24" rx="5" fill="#0284c7" stroke="#fde047" stroke-width="2"/>
+  <rect x="81" y="82" width="15" height="24" rx="5" fill="#0369a1" stroke="#fde047" stroke-width="2"/>
+  <!-- Fortress Armor Shell -->
+  <polygon points="20,82 28,36 60,24 92,36 100,82" fill="#0c4a6e" stroke="#fde047" stroke-width="2.5"/>
+  <polygon points="38,76 44,44 60,36 76,44 82,76" fill="#38bdf8" opacity="0.85" stroke="#fef08a" stroke-width="1.5"/>
+  <!-- Horned Colossus Head -->
+  <polygon points="82,48 110,40 114,62 94,74 78,66" fill="#38bdf8" stroke="#fef08a" stroke-width="2"/>
+  <polygon points="104,42 118,22 110,50" fill="#f59e0b"/>
+  <circle cx="96" cy="54" r="3.5" fill="#fef08a"/>
+</svg>

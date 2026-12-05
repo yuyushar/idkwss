@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="fenrirG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fda4af"/>
+      <stop offset="100%" stop-color="#e11d48"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="60" cy="108" rx="36" ry="6" fill="rgba(0,0,0,0.45)"/>
+  <!-- Energy Wings -->
+  <polygon points="44,58 8,24 16,60 40,68" fill="#fb7185" opacity="0.88" stroke="#ffe4e6" stroke-width="2"/>
+  <!-- Flame Tail -->
+  <path d="M32,72 Q10,60 14,38 Q26,48 34,64 Z" fill="#34d399" stroke="#d1fae5" stroke-width="2"/>
+  <!-- 4 Wolf Legs -->
+  <path d="M36,82 L30,105 L40,105 L45,84 Z" fill="#9f1239" stroke="#fda4af" stroke-width="1.5"/>
+  <path d="M48,84 L46,106 L55,106 L57,84 Z" fill="#e11d48" stroke="#ffe4e6" stroke-width="1.5"/>
+  <path d="M64,84 L66,106 L75,106 L73,84 Z" fill="#e11d48" stroke="#ffe4e6" stroke-width="1.5"/>
+  <path d="M76,82 L82,105 L72,105 L68,84 Z" fill="#9f1239" stroke="#fda4af" stroke-width="1.5"/>
+  <!-- Torso -->
+  <path d="M32,64 Q60,50 86,66 L80,86 L36,86 Z" fill="#881337" stroke="#fb7185" stroke-width="2.5"/>
+  <!-- Horned Wolf Head -->
+  <polygon points="46,28 36,6 58,20" fill="#34d399" stroke="#d1fae5" stroke-width="1.5"/>
+  <polygon points="78,28 90,6 68,20" fill="#34d399" stroke="#d1fae5" stroke-width="1.5"/>
+  <polygon points="44,36 62,22 84,26 98,42 84,56 48,56" fill="url(#fenrirG)" stroke="#ffe4e6" stroke-width="2"/>
+  <polygon points="62,35 90,37 86,44 64,43" fill="#1c0610"/>
+  <polygon points="68,38 78,40 72,42" fill="#6ee7b7"/>
+</svg>

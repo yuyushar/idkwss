@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 150">
+  <!-- Nyx: Crimson Shadow Debugger Human Commander -->
+  <ellipse cx="55" cy="142" rx="26" ry="5" fill="rgba(0,0,0,0.45)"/>
+  <!-- Obsidian Trench Coat -->
+  <polygon points="34,48 20,128 48,120 55,76 62,120 90,128 76,48" fill="#1f0810" stroke="#fb7185" stroke-width="2"/>
+  <!-- Legs -->
+  <rect x="42" y="96" width="10" height="40" rx="4" fill="#090d16" stroke="#f43f5e" stroke-width="1.5"/>
+  <rect x="58" y="96" width="10" height="40" rx="4" fill="#090d16" stroke="#f43f5e" stroke-width="1.5"/>
+  <!-- Torso -->
+  <polygon points="37,48 73,48 68,96 42,96" fill="#4c0519" stroke="#fb7185" stroke-width="2"/>
+  <!-- Arms + Crimson Data Dagger -->
+  <rect x="25" y="50" width="10" height="35" rx="5" fill="#881337"/>
+  <rect x="75" y="50" width="10" height="35" rx="5" fill="#881337"/>
+  <polygon points="84,82 106,46 100,82" fill="#fb7185" stroke="#ffe4e6" stroke-width="1.5"/>
+  <!-- Head & Visor -->
+  <path d="M36,24 Q55,4 74,24 L76,50 L34,50 Z" fill="#0f172a"/>
+  <circle cx="55" cy="30" r="13.5" fill="#fed7aa"/>
+  <polygon points="43,25 68,25 64,33 46,33" fill="#f43f5e"/>
+</svg>

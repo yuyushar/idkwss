@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <!-- APEX AETHELION (Ultimate 5-Basic Synthesis Mythic Beast) -->
+  <defs>
+    <radialGradient id="apexG" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#fffbeb"/>
+      <stop offset="45%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#dc2626"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="60" cy="109" rx="42" ry="7" fill="rgba(245,158,11,0.45)"/>
+  <!-- Dual Cosmic Rings -->
+  <ellipse cx="60" cy="56" rx="54" ry="18" fill="none" stroke="#38bdf8" stroke-width="2.5" transform="rotate(-24 60 56)"/>
+  <ellipse cx="60" cy="56" rx="54" ry="18" fill="none" stroke="#fde047" stroke-width="2.5" transform="rotate(24 60 56)"/>
+  <!-- Imperial Seraph Wings -->
+  <polygon points="42,56 4,10 14,52 6,74 40,70" fill="#f59e0b" stroke="#fffbeb" stroke-width="2"/>
+  <polygon points="78,56 116,10 106,52 114,74 80,70" fill="#f59e0b" stroke="#fffbeb" stroke-width="2"/>
+  <!-- 4 Mythic Clawed Limbs -->
+  <path d="M36,84 L30,107 L41,107 L46,84 Z" fill="#b45309" stroke="#fef08a" stroke-width="2"/>
+  <path d="M49,84 L47,107 L57,107 L59,84 Z" fill="#f59e0b" stroke="#fffbeb" stroke-width="2"/>
+  <path d="M62,84 L64,107 L74,107 L72,84 Z" fill="#f59e0b" stroke="#fffbeb" stroke-width="2"/>
+  <path d="M75,84 L80,107 L91,107 L85,84 Z" fill="#b45309" stroke="#fef08a" stroke-width="2"/>
+  <!-- Body & Crown -->
+  <ellipse cx="60" cy="70" rx="23" ry="18" fill="url(#apexG)" stroke="#fffbeb" stroke-width="2.5"/>
+  <polygon points="38,26 28,4 50,18 60,2 70,18 92,4 82,26" fill="#fde047" stroke="#fffbeb" stroke-width="1.5"/>
+  <polygon points="44,34 60,22 76,22 92,40 78,54 44,54" fill="url(#apexG)" stroke="#fffbeb" stroke-width="2"/>
+  <circle cx="54" cy="37" r="4" fill="#38bdf8"/>
+  <circle cx="70" cy="37" r="4" fill="#38bdf8"/>
+</svg>

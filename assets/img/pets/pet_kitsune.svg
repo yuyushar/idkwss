@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <!-- Celestial Kitsune (Legendary Buffer - Nine-Tail Cyber-Fox) -->
+  <ellipse cx="60" cy="108" rx="36" ry="6" fill="rgba(245,158,11,0.35)"/>
+  <!-- Multi-Tails -->
+  <path d="M36,76 Q6,62 12,32 Q24,44 36,64 Z" fill="#34d399" stroke="#fef08a" stroke-width="2"/>
+  <path d="M36,80 Q4,82 14,54 Q26,62 38,74 Z" fill="#10b981" stroke="#fde047" stroke-width="1.5"/>
+  <path d="M40,70 Q16,42 26,20 Q34,36 42,60 Z" fill="#6ee7b7" stroke="#fef08a" stroke-width="1.5"/>
+  <!-- 4 Legs -->
+  <rect x="40" y="84" width="9" height="22" rx="4" fill="#059669" stroke="#fef08a" stroke-width="1.5"/>
+  <rect x="51" y="85" width="9" height="22" rx="4" fill="#10b981" stroke="#fef08a" stroke-width="1.5"/>
+  <rect x="65" y="85" width="9" height="22" rx="4" fill="#10b981" stroke="#fef08a" stroke-width="1.5"/>
+  <rect x="75" y="84" width="9" height="22" rx="4" fill="#059669" stroke="#fef08a" stroke-width="1.5"/>
+  <!-- Body & Golden Halo -->
+  <circle cx="62" cy="48" r="34" fill="none" stroke="#fde047" stroke-width="2" stroke-dasharray="6 4"/>
+  <ellipse cx="60" cy="74" rx="24" ry="16" fill="#047857" stroke="#fde047" stroke-width="2.5"/>
+  <!-- Fox Head & Crown Ears -->
+  <polygon points="46,32 36,6 58,22" fill="#34d399" stroke="#fef08a" stroke-width="2"/>
+  <polygon points="82,32 94,6 70,22" fill="#34d399" stroke="#fef08a" stroke-width="2"/>
+  <ellipse cx="64" cy="44" rx="22" ry="17" fill="#6ee7b7" stroke="#fef08a" stroke-width="2"/>
+  <polygon points="64,46 90,48 72,58" fill="#fef3c7"/>
+  <circle cx="57" cy="40" r="3.5" fill="#042f2e"/>
+  <circle cx="74" cy="40" r="3.5" fill="#042f2e"/>
+  <polygon points="64,14 68,24 60,24" fill="#f59e0b"/>
+</svg>

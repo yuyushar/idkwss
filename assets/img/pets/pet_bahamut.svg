@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <!-- Chrono Bahamut (Global Legendary Dragon) -->
+  <ellipse cx="60" cy="108" rx="40" ry="6" fill="rgba(56,189,248,0.35)"/>
+  <polygon points="42,52 6,12 16,60 40,66" fill="#0284c7" stroke="#fde047" stroke-width="2"/>
+  <polygon points="78,52 114,12 104,60 80,66" fill="#0284c7" stroke="#fde047" stroke-width="2"/>
+  <!-- 4 Dragon Legs -->
+  <path d="M36,84 L31,106 L41,106 L46,84 Z" fill="#0369a1" stroke="#fde047" stroke-width="1.5"/>
+  <path d="M48,84 L46,106 L56,106 L58,84 Z" fill="#38bdf8" stroke="#fef08a" stroke-width="1.5"/>
+  <path d="M62,84 L64,106 L74,106 L72,84 Z" fill="#38bdf8" stroke="#fef08a" stroke-width="1.5"/>
+  <path d="M74,84 L79,106 L89,106 L84,84 Z" fill="#0369a1" stroke="#fde047" stroke-width="1.5"/>
+  <!-- Body & Crowned Head -->
+  <ellipse cx="60" cy="70" rx="24" ry="18" fill="#0284c7" stroke="#fde047" stroke-width="2.5"/>
+  <polygon points="48,26 38,4 58,20" fill="#fde047"/>
+  <polygon points="72,26 82,4 62,20" fill="#fde047"/>
+  <polygon points="44,36 60,20 78,24 96,40 80,54 46,54" fill="#38bdf8" stroke="#fef08a" stroke-width="2"/>
+  <circle cx="62" cy="36" r="3.5" fill="#fef08a"/>
+  <circle cx="78" cy="36" r="3.5" fill="#fef08a"/>
+</svg>

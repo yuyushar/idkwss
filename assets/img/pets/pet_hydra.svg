@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <ellipse cx="60" cy="108" rx="36" ry="6" fill="rgba(0,0,0,0.45)"/>
+  <!-- Shadow Twin-Hydra Beast -->
+  <path d="M34,78 Q12,68 18,46 Q26,56 36,70 Z" fill="#be123c" stroke="#fda4af" stroke-width="2"/>
+  <!-- 4 Beast Legs -->
+  <rect x="38" y="84" width="10" height="22" rx="4" fill="#881337" stroke="#fb7185" stroke-width="1.5"/>
+  <rect x="50" y="85" width="10" height="22" rx="4" fill="#e11d48" stroke="#ffe4e6" stroke-width="1.5"/>
+  <rect x="64" y="85" width="10" height="22" rx="4" fill="#e11d48" stroke="#ffe4e6" stroke-width="1.5"/>
+  <rect x="76" y="84" width="10" height="22" rx="4" fill="#881337" stroke="#fb7185" stroke-width="1.5"/>
+  <!-- Body -->
+  <ellipse cx="60" cy="74" rx="25" ry="16" fill="#4c0519" stroke="#fb7185" stroke-width="2.5"/>
+  <!-- Twin Serpent/Dragon Necks & Heads -->
+  <path d="M50,60 Q40,42 46,24" fill="none" stroke="#e11d48" stroke-width="10" stroke-linecap="round"/>
+  <path d="M70,60 Q82,42 78,24" fill="none" stroke="#be123c" stroke-width="10" stroke-linecap="round"/>
+  <polygon points="36,22 50,14 60,26 48,34" fill="#fb7185" stroke="#ffe4e6" stroke-width="2"/>
+  <polygon points="68,24 82,14 94,26 80,34" fill="#f43f5e" stroke="#ffe4e6" stroke-width="2"/>
+  <circle cx="48" cy="23" r="2.5" fill="#fef08a"/>
+  <circle cx="80" cy="23" r="2.5" fill="#fef08a"/>
+</svg>
