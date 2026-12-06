@@ -88,6 +88,173 @@ function toggleTrackPet(petId) {
     state.trackedPetIds.splice(idx, 1);
   }
   renderShop();
+  if (typeof broadcastTracking === "function") broadcastTracking();
+}
+
+// =========================================================
+// CRAFTING TABLE INSPECTOR (HOVER DESKTOP + TAP HP)
+// =========================================================
+let craftPopoverPinned = false;
+
+function buildCraftInspectorHtml(petId, pinned = false) {
+  const pet = PET_CATALOG.find((p) => p.id === petId);
+  if (!pet) return "";
+  const rar = RARITY_CONFIG[pet.rarity] || RARITY_CONFIG.BASIC;
+  const ownedIds = state.lineup.filter((u) => u).map((u) => u.rawId);
+
+  const ownRecipe = RECIPES.find((r) => r.id === petId);
+  const usedIn = RECIPES.filter((r) => r.ingredients.includes(petId));
+
+  let materialsHtml = "";
+  if (ownRecipe) {
+    const tempOwned = [...ownedIds];
+    const items = ownRecipe.ingredients
+      .map((ingId) => {
+        const idx = tempOwned.indexOf(ingId);
+        const has = idx !== -1;
+        if (has) tempOwned.splice(idx, 1);
+        const ingPet = PET_CATALOG.find((p) => p.id === ingId);
+        const ingRar = ingPet
+          ? (RARITY_CONFIG[ingPet.rarity] || RARITY_CONFIG.BASIC).label
+          : "";
+        return `<span class="ing-chip ${has ? "owned" : ""}" style="margin:2px 3px 0 0; cursor:default;">${has ? "✔" : "○"} ${ingPet ? ingPet.name : ingId} (${ingRar})</span>`;
+      })
+      .join(" ");
+    materialsHtml = `
+      <div class="craft-popover-sec">
+        <div style="font-size:0.7rem; font-weight:800; color:var(--accent);">🧬 Bahan untuk membuat ${pet.name}:</div>
+        <div style="margin-top:3px;">${items}</div>
+      </div>
+    `;
+  } else {
+    materialsHtml = `
+      <div class="craft-popover-sec" style="color:var(--muted); font-size:0.71rem;">
+        🛒 <strong>Pet Dasar:</strong> Didapat langsung dari Toko Pet.
+      </div>
+    `;
+  }
+
+  let buildsIntoHtml = "";
+  if (usedIn.length > 0) {
+    const rows = usedIn
+      .map((r) => {
+        const target = PET_CATALOG.find((p) => p.id === r.id);
+        if (!target) return "";
+        const tRar = RARITY_CONFIG[target.rarity] || RARITY_CONFIG.RARE;
+        const others = r.ingredients.filter((id) => id !== petId);
+        let partnerStr = "";
+        if (r.id === "APEX_AETHELION") {
+          partnerStr = "+ 4 Pet Dasar lain";
+        } else {
+          partnerStr =
+            "+ " +
+            others
+              .map((oid) => {
+                const op = PET_CATALOG.find((p) => p.id === oid);
+                return op ? op.name : oid;
+              })
+              .join(" + ");
+        }
+        return `
+          <div class="craft-popover-row">
+            <span style="color:${target.color}; font-weight:800;">➔ ${target.name}</span>
+            <span style="color:${tRar.color}; font-size:0.66rem; font-weight:800; white-space:nowrap;">${partnerStr}</span>
+          </div>
+        `;
+      })
+      .join("");
+    buildsIntoHtml = `
+      <div class="craft-popover-sec">
+        <div style="font-size:0.7rem; font-weight:800; color:var(--gold);">⚒️ Bisa Diolah Menjadi (${usedIn.length} Resep):</div>
+        ${rows}
+      </div>
+    `;
+  } else {
+    buildsIntoHtml = `
+      <div class="craft-popover-sec" style="color:var(--gold); font-size:0.71rem;">
+        👑 <strong>Tingkat Puncak:</strong> Evolusi akhir paling kuat!
+      </div>
+    `;
+  }
+
+  return `
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <img src="${pet.sprite}" alt="${pet.name}" style="width:30px; height:30px; object-fit:contain;" />
+        <div>
+          <strong style="color:${pet.color}; font-size:0.84rem; display:block;">${pet.name}</strong>
+          <span style="font-size:0.66rem; font-weight:800; color:${rar.color};">${rar.label} • ${pet.role} • HP:${pet.hp} SRG:${pet.atk}</span>
+        </div>
+      </div>
+      ${
+        pinned
+          ? `<button type="button" class="btn btn-red btn-sm" style="padding:2px 7px; font-size:0.7rem;" onclick="hideCraftPopover(true)">✕</button>`
+          : ""
+      }
+    </div>
+    ${materialsHtml}
+    ${buildsIntoHtml}
+  `;
+}
+
+function showCraftPopover(petId, evt, pinned = false) {
+  const pop = document.getElementById("craftPopover");
+  if (!pop) return;
+  if (!pinned && craftPopoverPinned) return;
+
+  craftPopoverPinned = pinned;
+  pop.innerHTML = buildCraftInspectorHtml(petId, pinned);
+  pop.classList.add("open");
+  pop.classList.toggle("pinned", pinned);
+  pop.setAttribute("aria-hidden", "false");
+
+  const vw = typeof window !== "undefined" ? window.innerWidth : 1024;
+  const vh = typeof window !== "undefined" ? window.innerHeight : 768;
+
+  if (pinned && vw <= 640) {
+    pop.style.left = "50%";
+    pop.style.top = "50%";
+    pop.style.transform = "translate(-50%, -50%)";
+    return;
+  }
+
+  pop.style.transform = "none";
+  let x = 20;
+  let y = 20;
+  if (evt && typeof evt.clientX === "number" && typeof evt.clientY === "number") {
+    x = evt.clientX + 14;
+    y = evt.clientY + 14;
+  } else if (evt && evt.currentTarget && typeof evt.currentTarget.getBoundingClientRect === "function") {
+    const rect = evt.currentTarget.getBoundingClientRect();
+    x = rect.left;
+    y = rect.bottom + 8;
+  }
+
+  const popW = 304;
+  const popH = 240;
+  if (x + popW > vw - 10) x = Math.max(10, vw - popW - 10);
+  if (y + popH > vh - 10) y = Math.max(10, vh - popH - 10);
+  pop.style.left = x + "px";
+  pop.style.top = y + "px";
+}
+
+function hideCraftPopover(force = false) {
+  if (!force && craftPopoverPinned) return;
+  craftPopoverPinned = false;
+  const pop = document.getElementById("craftPopover");
+  if (!pop) return;
+  pop.classList.remove("open", "pinned");
+  pop.setAttribute("aria-hidden", "true");
+}
+
+if (typeof document !== "undefined" && typeof document.addEventListener === "function") {
+  document.addEventListener("click", (e) => {
+    if (!craftPopoverPinned) return;
+    const pop = document.getElementById("craftPopover");
+    if (pop && pop.contains(e.target)) return;
+    if (e.target && e.target.closest && e.target.closest(".craft-trigger")) return;
+    hideCraftPopover(true);
+  });
 }
 
 // Kembalikan seluruh ID Pet (langsung maupun sub-bahan rekursif) untuk suatu resep
@@ -134,7 +301,7 @@ function renderShop() {
       .map((p) => {
         const active = state.trackedPetIds.includes(p.id);
         const rar = RARITY_CONFIG[p.rarity] || RARITY_CONFIG.BASIC;
-        return `<button type="button" class="btn btn-sm ${active ? "btn-gold" : "btn-outline"}" style="padding:3px 8px; font-size:0.7rem; border-color:${active ? "var(--gold)" : rar.color};" onclick="toggleTrackPet('${p.id}')">${active ? "🎯" : "○"} ${p.name} <span style="opacity:0.75;">(${rar.label[0]})</span></button>`;
+        return `<button type="button" class="btn btn-sm ${active ? "btn-gold" : "btn-slate"}" style="padding:3px 8px; font-size:0.7rem; border-color:${active ? "var(--gold)" : rar.color};" onmouseenter="showCraftPopover('${p.id}', event, false)" onmouseleave="hideCraftPopover(false)" onclick="toggleTrackPet('${p.id}')">${active ? "🎯" : "○"} ${p.name} <span style="opacity:0.75;">(${rar.label[0]})</span></button>`;
       })
       .join("");
   }
@@ -150,7 +317,7 @@ function renderShop() {
   document.getElementById("shopGrid").innerHTML = state.shop
     .map((item, idx) => {
       if (!item) {
-        return `<div class="shop-item" style="opacity:0.35; align-items:center; justify-content:center;">TERBELI</div>`;
+        return `<div class="shop-item bought-slot"><span>✅ TERBELI</span><small>Stok baru tiap tahap</small></div>`;
       }
       const isDirectIng = recTree.direct.has(item.id);
       const isSubIng = !isDirectIng && recTree.sub.has(item.id);
@@ -173,7 +340,7 @@ function renderShop() {
       return `
         <div class="shop-item ${rarCls} ${isTracked ? "tracked is-tracked" : ""}">
           <div>
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+            <div class="craft-trigger" style="display:flex; justify-content:space-between; align-items:center; gap:6px;" onmouseenter="showCraftPopover('${item.id}', event, false)" onmouseleave="hideCraftPopover(false)">
               <div style="display:flex; align-items:center; gap:8px;">
                 <img src="${item.sprite}" alt="${item.name}" class="pet-thumb" />
                 <div>
@@ -191,8 +358,9 @@ function renderShop() {
             <p style="font-size:0.74rem; margin-top:4px; line-height:1.35;">${item.desc}</p>
           </div>
           <div style="display:flex; gap:6px; margin-top:8px;">
-            <button class="btn btn-sm" style="flex:1;" onclick="buyRawUnit(${idx})">Rekrut</button>
-            <button class="btn btn-sm ${isManualTracked ? "btn-gold" : "btn-outline"}" title="Lacak Pet ini" onclick="toggleTrackPet('${item.id}')">🎯</button>
+            <button class="btn btn-blue btn-sm" style="flex:1;" onclick="buyRawUnit(${idx})">Rekrut</button>
+            <button class="btn btn-teal btn-sm craft-trigger" title="Lihat pohon resep &amp; bahan" onclick="event.stopPropagation(); showCraftPopover('${item.id}', event, true)">ℹ️</button>
+            <button class="btn btn-sm ${isManualTracked ? "btn-gold" : "btn-slate"}" title="Lacak Pet ini" onclick="toggleTrackPet('${item.id}')">🎯</button>
           </div>
         </div>
       `;
@@ -295,7 +463,7 @@ function renderRecipeCard(
   return `
     <div class="${cardClasses.join(" ")}">
       <div class="recipe-card-top">
-        <div class="recipe-card-info">
+        <div class="recipe-card-info craft-trigger" onmouseenter="showCraftPopover('${rec.id}', event, false)" onmouseleave="hideCraftPopover(false)">
           <img src="${resultPet.sprite}" alt="${resultPet.name}" class="pet-thumb" />
           <div style="min-width:0;">
             <strong style="font-size:0.95rem; color:${resultPet.color};">${resultPet.name}</strong>
@@ -320,7 +488,8 @@ function renderRecipeCard(
           </div>
         </div>
         <div class="recipe-card-actions">
-          <button class="btn btn-sm ${isTracked ? "btn-gold" : "btn-outline"}" onclick="trackRecipe('${rec.id}')">
+          <button class="btn btn-teal btn-sm craft-trigger" title="Lihat pohon bahan &amp; evolusi" onclick="event.stopPropagation(); showCraftPopover('${rec.id}', event, true)">ℹ️</button>
+          <button class="btn btn-sm ${isTracked ? "btn-gold" : "btn-indigo"}" onclick="trackRecipe('${rec.id}')">
             ${isTracked ? "🎯 Dilacak" : "Lacak"}
           </button>
           <button class="btn btn-green btn-sm" ${canCraft ? "" : "disabled"} onclick="craftRecipe('${rec.id}')">
@@ -335,7 +504,7 @@ function renderRecipeCard(
           .map((st) => {
             const rawObj = PET_CATALOG.find((r) => r.id === st.id);
             const rawRar = rawObj ? (RARITY_CONFIG[rawObj.rarity] || RARITY_CONFIG.BASIC).label : "";
-            return `<span class="ing-chip ${st.has ? "owned" : ""}">${st.has ? "✔" : "○"} ${rawObj ? rawObj.name : st.id} (${rawRar})</span>`;
+            return `<span class="ing-chip craft-trigger ${st.has ? "owned" : ""}" onmouseenter="showCraftPopover('${st.id}', event, false)" onmouseleave="hideCraftPopover(false)" onclick="event.stopPropagation(); showCraftPopover('${st.id}', event, true)">${st.has ? "✔" : "○"} ${rawObj ? rawObj.name : st.id} (${rawRar})</span>`;
           })
           .join(" + ")}
       </div>
@@ -351,7 +520,7 @@ function renderRecipes() {
   const trackedPetObj = PET_CATALOG.find((p) => p.id === state.trackedRecipeId);
   const trackedName = trackedPetObj ? trackedPetObj.name : "";
 
-  // Kumpulkan juga sub-resep dari resep rekomendasi Komandanmu (dan rekan jika Ko-op)
+  // Kumpulkan juga sub-resep dari resep rekomendasi Komandanmu (dan rekan jika Co-op)
   const mySignature = RECIPES.filter(
     (r) =>
       r.recommendedFor === state.cmd.id ||
@@ -412,11 +581,12 @@ function trackRecipe(recId) {
   state.trackedRecipeId = state.trackedRecipeId === recId ? null : recId;
   renderRecipes();
   renderShop();
+  if (typeof broadcastTracking === "function") broadcastTracking();
 }
 
 function craftRecipe(recId) {
   if (state.arenaPhase === "BATTLE" || state.myReady) {
-    notifyToast("Tidak bisa sintesis saat Siap atau sedang Gelut!", "warn");
+    notifyToast("Tidak bisa sintesis saat Siap atau Bertarung!", "warn");
     return;
   }
   const rec = RECIPES.find((r) => r.id === recId);
@@ -520,7 +690,7 @@ function renderSeqStrip() {
             <span style="font-size:0.63rem; font-weight:800; color:${rar.color};">${rar.label}</span>
             <span class="cs-tag">CS: ${u.cs}</span>
           </div>
-          <div style="display:flex; align-items:center; gap:7px; margin-top:6px;">
+          <div class="craft-trigger" style="display:flex; align-items:center; gap:7px; margin-top:6px;" onmouseenter="showCraftPopover('${u.rawId}', event, false)" onmouseleave="hideCraftPopover(false)">
             <img src="${u.sprite}" alt="${u.name}" class="pet-slot-img" />
             <div>
               <div style="font-weight:800; font-size:0.79rem; color:${u.color};">${u.name}</div>
@@ -528,8 +698,11 @@ function renderSeqStrip() {
             </div>
           </div>
           <p style="font-size:0.67rem; color:#cbd5e1; margin-top:4px; line-height:1.3; min-height:26px;">${u.desc}</p>
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">
-            <button class="btn btn-outline" ${locked ? "disabled" : ""} style="padding:2px 6px; font-size:0.64rem;" onclick="sellUnit(${i})">Lepas (+${refund}💰)</button>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:4px; margin-top:4px;">
+            <div style="display:flex; gap:4px;">
+              <button class="btn btn-slate" ${locked ? "disabled" : ""} style="padding:2px 7px; font-size:0.64rem;" onclick="sellUnit(${i})">Lepas (+${refund}💰)</button>
+              <button class="btn btn-teal craft-trigger" style="padding:2px 6px; font-size:0.64rem;" title="Lihat resep evolusi Pet ini" onclick="event.stopPropagation(); showCraftPopover('${u.rawId}', event, true)">ℹ️</button>
+            </div>
             ${
               isDisc
                 ? `<span style="font-size:0.64rem; color:#fca5a5; font-weight:800;">⛔ TERPUTUS</span>`

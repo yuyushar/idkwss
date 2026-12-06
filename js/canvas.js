@@ -371,7 +371,7 @@ function renderLoop() {
       state.gameMode === "PVP"
         ? `⚔️ PERSIAPAN DUEL 1V1 [Ruang: ${state.roomCode}] — Rekrut & urutkan CS di bawah, lalu pilih SIAP DUEL!`
         : state.gameMode === "COOP"
-          ? `🤝 PERSIAPAN KO-OP [Ruang: ${state.roomCode}] — Atur 1 Tim Pet bersama rekan lewat tombol di atas dan bawah!`
+          ? `🤝 PERSIAPAN CO-OP [Ruang: ${state.roomCode}] — Atur 1 Tim Pet bersama rekan lewat tombol di atas dan bawah!`
           : `🤖 FASE PERSIAPAN (${AI_DIFFICULTIES[state.aiDifficulty].label}) — Rekrut Pet, urutkan CS, lalu pilih MULAI BERTARUNG!`,
       18,
       24,

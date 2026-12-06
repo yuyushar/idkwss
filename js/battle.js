@@ -3,36 +3,36 @@
 // LEGENDARY SKILLS & EVALUATION (NO RAW JSON / NO RESEND)
 // =========================================================
 
+function getActiveDifficultyConfig() {
+  return state.gameMode === "COOP"
+    ? COOP_DIFFICULTY
+    : AI_DIFFICULTIES[state.aiDifficulty];
+}
+
 function getActiveStageCount() {
-  return AI_DIFFICULTIES[state.aiDifficulty].stageCount;
+  return getActiveDifficultyConfig().stageCount;
 }
 
 function loadStage(idx) {
   state.stageIdx = idx;
   const maxStg = getActiveStageCount();
   const stg = BASE_STAGES[idx] || BASE_STAGES[0];
-  const diff = AI_DIFFICULTIES[state.aiDifficulty];
+  const diff = getActiveDifficultyConfig();
 
-  const prefix = state.gameMode === "COOP" ? `Ko-op (${diff.label}) ` : "";
+  const prefix = state.gameMode === "COOP" ? `Co-op ` : "";
   document.getElementById("hudModeBadge").innerText =
     `${prefix}TAHAP ${idx + 1}/${maxStg}: ${stg.name.replace(/^TAHAP \d+:\s*/, "")}`;
 
-  const coopMult = state.gameMode === "COOP" ? 1.28 : 1.0;
   const stageScale = 1 + idx * (diff.stageScaleStep || 0);
   const stageShieldStep =
-    diff.id === "nightmare" ? idx * 8 : diff.id === "hard" ? idx * 5 : 0;
+    diff.id === "nightmare" ? idx * 8 : diff.id === "hard" ? idx * 5 : idx * 2;
 
   state.enemies = stg.enemies.map((e, i) => ({
     ...e,
     id: `${idx}_${i}_${e.id}`,
-    hp: Math.round(e.hp * diff.enemyMult * stageScale * coopMult),
-    maxHp: Math.round(e.maxHp * diff.enemyMult * stageScale * coopMult),
-    atk: Math.round(
-      e.atk *
-        diff.enemyMult *
-        stageScale *
-        (state.gameMode === "COOP" ? 1.12 : 1.0),
-    ),
+    hp: Math.round(e.hp * diff.enemyMult * stageScale),
+    maxHp: Math.round(e.maxHp * diff.enemyMult * stageScale),
+    atk: Math.round(e.atk * diff.enemyMult * stageScale),
     shield: e.shield + diff.extraShield + stageShieldStep,
     lunge: 0,
     drawLunge: 0,
@@ -84,6 +84,82 @@ const sleep = (ms) =>
     timerWorker.postMessage({ id, delay: ms / state.battleSpeed });
   });
 
+let readyAlertTimer = null;
+
+function stopReadyAlerts() {
+  if (readyAlertTimer) {
+    clearInterval(readyAlertTimer);
+    readyAlertTimer = null;
+  }
+}
+
+function syncReadyUiAndAlerts() {
+  const badge = document.getElementById("coopReadyBadge");
+  const btn = document.getElementById("battleActionBtn");
+  const isMulti = state.gameMode === "COOP" || state.gameMode === "PVP";
+
+  if (!isMulti) {
+    stopReadyAlerts();
+    if (badge) badge.style.display = "none";
+    if (btn) btn.classList.remove("ready-pulse");
+    return;
+  }
+
+  const readyCount = (state.myReady ? 1 : 0) + (state.partner.ready ? 1 : 0);
+  const partnerName = state.partner.name || "Rekan";
+  const baseLabel =
+    state.gameMode === "PVP" ? "✅ SIAP DUEL 1V1" : "✅ SIAP BERTARUNG";
+
+  if (badge) {
+    badge.style.display = "inline-block";
+    badge.classList.remove("waiting-me");
+    if (readyCount === 2) {
+      badge.innerText = "✅ Siap: 2/2";
+    } else if (readyCount === 1 && state.partner.ready && !state.myReady) {
+      badge.classList.add("waiting-me");
+      badge.innerText = `🔔 Siap: 1/2 (${partnerName} Menunggumu!)`;
+    } else if (readyCount === 1 && state.myReady && !state.partner.ready) {
+      badge.innerText = `⏳ Siap: 1/2 (Menunggu ${partnerName})`;
+    } else {
+      badge.innerText = "⏳ Siap: 0/2";
+    }
+  }
+
+  if (btn && state.arenaPhase === "PREP") {
+    btn.classList.remove("ready-pulse");
+    if (state.myReady) {
+      btn.className = "btn btn-gold btn-sm";
+      btn.innerText = `❌ BATAL SIAP (${readyCount}/2 Menunggu)`;
+    } else if (state.partner.ready) {
+      btn.className = "btn btn-green btn-sm ready-pulse";
+      btn.innerText = `${baseLabel} (1/2 • ${partnerName} Menunggu!)`;
+    } else {
+      btn.className = "btn btn-green btn-sm";
+      btn.innerText = `${baseLabel} (0/2)`;
+    }
+  }
+
+  if (state.arenaPhase === "PREP" && readyCount === 1) {
+    if (!readyAlertTimer) {
+      readyAlertTimer = setInterval(() => {
+        const curReady =
+          (state.myReady ? 1 : 0) + (state.partner.ready ? 1 : 0);
+        if (
+          state.arenaPhase !== "PREP" ||
+          curReady !== 1 ||
+          (state.gameMode !== "COOP" && state.gameMode !== "PVP")
+        ) {
+          stopReadyAlerts();
+          return;
+        }
+        SFX.readyPing();
+      }, 3500);
+    }
+  } else {
+    stopReadyAlerts();
+  }
+}
+
 function handleReadyOrBattle() {
   if (state.arenaPhase === "BATTLE") return;
   if (!state.lineup.some(Boolean)) {
@@ -96,15 +172,10 @@ function handleReadyOrBattle() {
     startBattleSequence();
   } else {
     state.myReady = !state.myReady;
-    const btn = document.getElementById("battleActionBtn");
-    if (state.myReady) {
-      btn.className = "btn btn-gold btn-sm";
-      btn.innerText = "❌ BATAL SIAP (Menunggu)";
-    } else {
-      btn.className = "btn btn-green btn-sm";
-      btn.innerText =
-        state.gameMode === "PVP" ? "✅ SIAP DUEL 1V1" : "✅ SIAP BERTARUNG";
+    if (state.myReady && !state.partner.ready) {
+      SFX.readyPing();
     }
+    syncReadyUiAndAlerts();
     renderSeqStrip();
 
     sendPeer({
@@ -114,6 +185,7 @@ function handleReadyOrBattle() {
     });
 
     if (state.myReady && state.partner.ready) {
+      stopReadyAlerts();
       if (state.gameMode === "PVP") {
         sendPeer({
           type: "START_BATTLE",
@@ -568,21 +640,34 @@ function finalizeBattleToPrep(label) {
   state.activeStepIdx = -1;
   state.activeEnemyStepIdx = -1;
   state.battleBanner = "";
+  document.getElementById("screen-arena")?.classList.remove("is-battling");
   const btn = document.getElementById("battleActionBtn");
   if (btn) {
     btn.disabled = false;
     btn.className = "btn btn-green btn-sm";
     btn.innerText = label;
   }
+  syncReadyUiAndAlerts();
   renderSeqStrip();
 }
 
 // =========================================================
-// PVE BATTLE SEQUENCE (VS AI & CO-OP)
+// PVE BATTLE SEQUENCE (LAWAN AI & CO-OP)
 // =========================================================
 async function startBattleSequence() {
   if (state.arenaPhase === "BATTLE") return;
   state.arenaPhase = "BATTLE";
+  stopReadyAlerts();
+  const arenaScreenEl = document.getElementById("screen-arena");
+  if (arenaScreenEl) {
+    arenaScreenEl.classList.add("is-battling");
+    const cBox = arenaScreenEl.querySelector
+      ? arenaScreenEl.querySelector(".canvas-box")
+      : null;
+    if (cBox && typeof cBox.scrollIntoView === "function") {
+      cBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  }
   const myRunId = ++state.battleRunId;
   document.getElementById("battleActionBtn").disabled = true;
   renderArenaButtonsState();
@@ -600,7 +685,7 @@ async function startBattleSequence() {
       if (myRunId !== state.battleRunId) return;
     }
 
-    const aiDiff = AI_DIFFICULTIES[state.aiDifficulty];
+    const aiDiff = getActiveDifficultyConfig();
 
     let round = 1;
     while (round <= 9) {
@@ -753,7 +838,10 @@ async function startBattleSequence() {
       spawnFloatText(550, 195, "KALAH!", "#ef4444");
       await sleep(1150);
       if (myRunId !== state.battleRunId) return;
-      if (!finishedAll) loadStage(state.stageIdx);
+      if (!finishedAll) {
+        loadStage(state.stageIdx);
+        rerollShop(true);
+      }
     }
 
     restoreLineupBaseStats();
@@ -785,11 +873,12 @@ async function startBattleSequence() {
           if (state.arenaPhase === "BATTLE" && state.battleRunId === guardRunId) {
             if (finishedAll) finishToEvaluation();
             else {
+              rerollShop(true);
               finalizeBattleToPrep("✅ SIAP BERTARUNG");
               autoOpenShopOnStagePrep();
             }
           }
-        }, 2200);
+        }, 3500);
       }
       return;
     }
@@ -818,6 +907,17 @@ async function startPvpBattleSequence() {
     return;
   }
   state.arenaPhase = "BATTLE";
+  stopReadyAlerts();
+  const arenaScreenEl = document.getElementById("screen-arena");
+  if (arenaScreenEl) {
+    arenaScreenEl.classList.add("is-battling");
+    const cBox = arenaScreenEl.querySelector
+      ? arenaScreenEl.querySelector(".canvas-box")
+      : null;
+    if (cBox && typeof cBox.scrollIntoView === "function") {
+      cBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  }
   const myRunId = ++state.battleRunId;
   document.getElementById("battleActionBtn").disabled = true;
   renderArenaButtonsState();
@@ -974,6 +1074,10 @@ function buildRandomizedQuiz(studentClass) {
 
 function finishToEvaluation() {
   state.arenaPhase = "PREP";
+  state.myReady = false;
+  state.partner.ready = false;
+  stopReadyAlerts();
+  document.getElementById("screen-arena")?.classList.remove("is-battling");
   state.activeStepIdx = -1;
   state.activeEnemyStepIdx = -1;
   latestReport = null;
@@ -1084,7 +1188,9 @@ function calculateFinalGrade() {
     mode:
       state.gameMode === "SOLO"
         ? `Lawan AI (${AI_DIFFICULTIES[state.aiDifficulty].label})`
-        : `${state.gameMode === "COOP" ? "Ko-op" : "Duel 1v1"} (${AI_DIFFICULTIES[state.aiDifficulty].label})`,
+        : state.gameMode === "COOP"
+          ? "Co-op (5 Tahap)"
+          : "Duel 1v1 (5 Ronde)",
     partner_atau_lawan:
       state.gameMode !== "SOLO" ? state.partner.name : "-",
     commander: state.cmd.name,

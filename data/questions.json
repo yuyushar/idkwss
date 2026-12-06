@@ -1,1 +1,284 @@
-{}
+{
+  "questions": [
+    {
+      "id": "q_seq_1",
+      "type": "PG",
+      "classTag": "X PPLG A",
+      "q": "Dalam analogi meracik teh manis dan urutan tim Pet (#1 ➔ #5), mengapa Patchkit (+Serangan ke Pet berikutnya) harus berada sebelum Fangbyte?",
+      "opts": [
+        "Karena algoritma Sequential menjalankan instruksi satu per satu dari awal (#1) ke akhir (#5), sehingga penguatan aktif sebelum serangan dilakukan",
+        "Karena Fangbyte tidak bisa menyerang jika ditempatkan di slot #1",
+        "Karena Bubble Sort otomatis memindahkan Patchkit ke depan tanpa perlu ditukar"
+      ],
+      "ans": 0
+    },
+    {
+      "id": "q_seq_2",
+      "type": "PG",
+      "classTag": "X PPLG B",
+      "q": "Jika kamu menukar urutan dua instruksi Sequential: (#1 Cetak Total, #2 Hitung Total = Harga + Pajak), apa dampak yang terjadi?",
+      "opts": [
+        "Program otomatis memperbaikinya sendiri",
+        "Terjadi kesalahan logika (keluaran salah) karena mencetak nilai sebelum dihitung — sama seperti Penyerang bertarung sebelum diperkuat",
+        "Tidak ada perbedaan karena semua instruksi berjalan bersamaan"
+      ],
+      "ans": 1
+    },
+    {
+      "id": "q_seq_3",
+      "type": "PG",
+      "classTag": "X PPLG A",
+      "q": "Di permainan, Pet Pamungkas seperti Solar Phoenix dan Astral Simurgh mendapat tambahan Serangan dari jumlah Pet aktif di sebelah kirinya. Di posisi manakah mereka tepat diletakkan?",
+      "opts": [
+        "Di slot #1 paling depan",
+        "Di slot paling akhir setelah Pet Dasar dan Langka di kirinya beraksi",
+        "Di mana saja karena posisi tidak memengaruhi urutan Sequential"
+      ],
+      "ans": 1
+    },
+    {
+      "id": "q_bub_1",
+      "type": "PG",
+      "classTag": "X PPLG B",
+      "q": "Diberikan nilai CS Pet: [65, 20, 40]. Pada algoritma Bubble Sort naik (Kecil ➔ Besar), berapa kali tukar posisi bersebelahan minimal yang dibutuhkan agar terurut?",
+      "opts": [
+        "1 kali tukar",
+        "2 kali tukar (65⇄20, lalu 65⇄40)",
+        "3 kali tukar"
+      ],
+      "ans": 1
+    },
+    {
+      "id": "q_bub_2",
+      "type": "PG",
+      "classTag": "X PPLG A",
+      "q": "Perhatikan kondisi Bubble Sort naik berikut: JIKA CS[i] > CS[i+1] MAKA TUKAR. Jika CS[0] = 30 dan CS[1] = 30, apa yang dilakukan algoritma?",
+      "opts": [
+        "Tetap menukar keduanya agar nilai sama berpindah",
+        "Tidak menukar keduanya karena 30 tidak lebih besar dari 30 (sudah memenuhi ≤)",
+        "Menghapus salah satu data"
+      ],
+      "ans": 1
+    },
+    {
+      "id": "q_bub_3",
+      "type": "PG",
+      "classTag": "X PPLG B",
+      "q": "Dalam 1 putaran penuh Bubble Sort naik pada deretan [80, 45, 70, 20], nilai berapakah yang pasti sudah sampai di posisi paling kanan?",
+      "opts": [
+        "20 (nilai terkecil)",
+        "45 (nilai kedua)",
+        "80 (nilai terbesar bergeser ke ujung kanan)"
+      ],
+      "ans": 2
+    },
+    {
+      "id": "q_trap_1",
+      "type": "PG",
+      "classTag": "UMUM",
+      "q": "[Analisis Jebakan] Seorang siswa mengira Bubble Sort boleh langsung menukar slot #1 dengan slot #4 secara melompat agar cepat selesai. Pernyataan manakah yang benar?",
+      "opts": [
+        "Benar, Bubble Sort selalu menukar data terjauh terlebih dahulu",
+        "Salah, ciri khas Bubble Sort adalah hanya membandingkan dan menukar dua data yang bersebelahan (indeks i dan i+1)",
+        "Benar jika jumlah datanya genap"
+      ],
+      "ans": 1
+    },
+    {
+      "id": "q_trap_2",
+      "type": "PG",
+      "classTag": "UMUM",
+      "q": "Mengapa di permainan, Pet yang terpisah oleh slot kosong atau memiliki CS lebih besar di kiri menjadi TERPUTUS atau MACET?",
+      "opts": [
+        "Karena Sequential menuntut alur rapat tanpa jeda, dan Bubble Sort memastikan urutan CS sah dari Kecil ➔ Besar",
+        "Karena Pet hanya mau menyerang jika jumlahnya ganjil",
+        "Karena Sequential dan Bubble Sort adalah nama musuh di Tahap 1"
+      ],
+      "ans": 0
+    },
+    {
+      "id": "q_tf_1",
+      "type": "TF",
+      "classTag": "X PPLG A",
+      "q": "Pada algoritma Sequential, langkah pada baris ke-3 bisa dijalankan lebih dulu sebelum baris ke-1 jika nilainya lebih besar.",
+      "opts": [
+        "Benar",
+        "Salah"
+      ],
+      "ans": 1
+    },
+    {
+      "id": "q_tf_2",
+      "type": "TF",
+      "classTag": "X PPLG B",
+      "q": "Jika seluruh nilai CS Pet sudah terurut Kecil ➔ Besar (misal 15 ≤ 28 ≤ 42 ≤ 60), maka pada Bubble Sort tidak ada lagi pertukaran posisi yang perlu dilakukan.",
+      "opts": [
+        "Benar",
+        "Salah"
+      ],
+      "ans": 0
+    },
+    {
+      "id": "q_tf_3",
+      "type": "TF",
+      "classTag": "X PPLG A",
+      "q": "Menaruh Pet dengan CS lebih besar di sebelah kiri Pet dengan CS lebih kecil sudah memenuhi syarat Bubble Sort naik.",
+      "opts": [
+        "Benar",
+        "Salah"
+      ],
+      "ans": 1
+    },
+    {
+      "id": "q_tf_4",
+      "type": "TF",
+      "classTag": "X PPLG B",
+      "q": "Pada diagram alur struktur Sequential, setiap proses dihubungkan berurutan satu arah dari Mulai hingga Selesai tanpa melompati langkah.",
+      "opts": [
+        "Benar",
+        "Salah"
+      ],
+      "ans": 0
+    },
+    {
+      "id": "q_seq_4",
+      "type": "PG",
+      "classTag": "X PPLG A",
+      "q": "Jika slot #1 dan #3 berisi Pet tetapi slot #2 dibiarkan kosong, apa yang terjadi pada Pet di slot #3 saat pertarungan?",
+      "opts": [
+        "Pet di slot #3 menjadi TERPUTUS sehingga tidak bisa beraksi karena rantai Sequential tidak rapat",
+        "Pet di slot #3 mendapat tambahan dua kali serangan",
+        "Slot #2 otomatis terisi tanpa perlu menukar posisi"
+      ],
+      "ans": 0
+    },
+    {
+      "id": "q_seq_5",
+      "type": "PG",
+      "classTag": "X PPLG B",
+      "q": "Perhatikan instruksi Sequential: (1) X = 10, (2) X = X + 5, (3) X = X * 2, (4) Cetak X. Berapakah keluaran akhirnya?",
+      "opts": [
+        "20",
+        "30",
+        "25"
+      ],
+      "ans": 1
+    },
+    {
+      "id": "q_seq_6",
+      "type": "PG",
+      "classTag": "X PPLG A",
+      "q": "Pet Pemicu seperti Talon Link dan Storm Talon memicu serangan Pet tepat setelahnya (#i + 1). Jika Pemicu diletakkan di slot paling akhir tanpa Pet di kanannya, apa dampaknya?",
+      "opts": [
+        "Efek pemicu menjadi sia-sia karena tidak ada langkah berikutnya untuk dipicu",
+        "Ia akan memicu slot #1 secara melingkar",
+        "Serangan musuh ikut terpicu"
+      ],
+      "ans": 0
+    },
+    {
+      "id": "q_seq_7",
+      "type": "PG",
+      "classTag": "UMUM",
+      "q": "Manakah urutan komposisi tim 3 Pet yang paling sesuai dengan prinsip algoritma Sequential agar Fangbyte menghasilkan serangan kritis (1.5x)?",
+      "opts": [
+        "#1 Fangbyte ➔ #2 Patchkit ➔ #3 Chrono Owl",
+        "#1 Patchkit ➔ #2 Fangbyte ➔ #3 Chrono Owl",
+        "#1 Chrono Owl ➔ #2 Fangbyte ➔ #3 Patchkit"
+      ],
+      "ans": 1
+    },
+    {
+      "id": "q_bub_4",
+      "type": "PG",
+      "classTag": "X PPLG A",
+      "q": "Pada deretan CS [50, 30, 40, 20], berapakah kondisi deretan setelah menyelesaikan tepat 1 putaran penuh Bubble Sort naik?",
+      "opts": [
+        "[20, 30, 40, 50]",
+        "[30, 40, 20, 50]",
+        "[30, 50, 40, 20]"
+      ],
+      "ans": 1
+    },
+    {
+      "id": "q_bub_5",
+      "type": "PG",
+      "classTag": "X PPLG B",
+      "q": "Jika suatu daftar berjumlah 5 data sudah dalam keadaan terbalik total [90, 70, 50, 30, 10], berapa jumlah maksimal tukar posisi bersebelahan pada Bubble Sort naik?",
+      "opts": [
+        "5 kali tukar",
+        "10 kali tukar",
+        "4 kali tukar"
+      ],
+      "ans": 1
+    },
+    {
+      "id": "q_bub_6",
+      "type": "PG",
+      "classTag": "UMUM",
+      "q": "Mengapa Bubble Sort disebut 'pengurutan gelembung' saat mengurutkan dari Kecil ke Besar?",
+      "opts": [
+        "Karena nilai terbesar perlahan bergeser ke posisi paling kanan pada tiap putaran, seperti gelembung naik ke permukaan",
+        "Karena seluruh data dihapus lalu diisi ulang secara acak",
+        "Karena hanya angka genap yang boleh ditukar"
+      ],
+      "ans": 0
+    },
+    {
+      "id": "q_trap_3",
+      "type": "PG",
+      "classTag": "X PPLG A",
+      "q": "[Analisis Jebakan] Di permainan, kamu ingin membuka Overdrive dengan nilai CS: [12, 48, 35, 70]. Langkah tukar bersebelahan mana yang benar menurut Bubble Sort?",
+      "opts": [
+        "Langsung tukar 48 dan 35 di posisi bersebelahan menjadi [12, 35, 48, 70]",
+        "Tukar 12 dan 70 langsung di ujung ke ujung",
+        "Biarkan saja karena 12 lebih kecil dari 70"
+      ],
+      "ans": 0
+    },
+    {
+      "id": "q_tf_5",
+      "type": "TF",
+      "classTag": "X PPLG A",
+      "q": "Pada struktur algoritma Sequential, urutan penulisan instruksi tidak memengaruhi hasil akhir selama semua baris ditulis lengkap.",
+      "opts": [
+        "Benar",
+        "Salah"
+      ],
+      "ans": 1
+    },
+    {
+      "id": "q_tf_6",
+      "type": "TF",
+      "classTag": "X PPLG B",
+      "q": "Jika pada satu putaran penuh Bubble Sort tidak terjadi satu pun pertukaran posisi, maka seluruh data dipastikan sudah terurut.",
+      "opts": [
+        "Benar",
+        "Salah"
+      ],
+      "ans": 0
+    },
+    {
+      "id": "q_tf_7",
+      "type": "TF",
+      "classTag": "UMUM",
+      "q": "Pada Bubble Sort dengan 4 data, setelah putaran ke-1 selesai, kita tidak perlu lagi membandingkan posisi paling kanan karena sudah pasti berisi nilai terbesar.",
+      "opts": [
+        "Benar",
+        "Salah"
+      ],
+      "ans": 0
+    },
+    {
+      "id": "q_tf_8",
+      "type": "TF",
+      "classTag": "X PPLG B",
+      "q": "Menempatkan Pet Pelindung yang memberi Perisai ke Pet sebelumnya (#i - 1) di slot #1 tetap akan memberi Perisai ke slot #0 yang tidak ada.",
+      "opts": [
+        "Benar",
+        "Salah"
+      ],
+      "ans": 1
+    }
+  ]
+}

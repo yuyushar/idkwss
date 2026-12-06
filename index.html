@@ -17,8 +17,9 @@
     <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
   </head>
   <body>
-    <!-- CUSTOM TOAST NOTIFICATION STACK -->
+    <!-- CUSTOM TOAST NOTIFICATION STACK & CRAFTING INSPECTOR POPOVER -->
     <div id="toastStack" class="toast-stack"></div>
+    <div id="craftPopover" class="craft-popover" aria-hidden="true"></div>
 
     <!-- =========================================================
          HALAMAN 1: MAIN MENU
@@ -48,22 +49,26 @@
               Strategi Dek Pet — Algoritma Sequential &amp; Bubble Sort
             </p>
           </div>
-          <div style="display: flex; gap: 6px">
+          <div style="display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end">
             <button
-              class="btn btn-outline btn-sm mute-toggle-btn"
+              class="btn btn-teal btn-sm"
+              onclick="openModal('sheetsModal')"
+              title="Pengaturan Spreadsheet Guru"
+            >
+              📊 Sheets
+            </button>
+            <button
+              class="btn btn-slate btn-sm mute-toggle-btn"
               onclick="toggleMute()"
               title="Musik &amp; Suara"
             >
               🔊
             </button>
             <button
-              class="btn btn-outline btn-sm"
-              onclick="openModal('sheetsModal')"
-              title="Pengaturan Spreadsheet Guru"
+              class="btn btn-slate btn-sm"
+              onclick="toggleFullScreen()"
+              title="Layar Penuh"
             >
-              📊 Sheets
-            </button>
-            <button class="btn btn-outline btn-sm" onclick="toggleFullScreen()">
               ⛶
             </button>
           </div>
@@ -115,10 +120,10 @@
           </div>
         </div>
 
-        <!-- TINGKAT KESULITAN (Berlaku untuk Lawan AI & Ko-op) -->
+        <!-- TINGKAT KESULITAN (Khusus Mode Lawan AI) -->
         <div style="margin-top: 16px">
           <label style="font-size: 0.78rem; color: var(--muted); display: block"
-            >Tingkat Kesulitan Pertarungan:</label
+            >Tingkat Kesulitan Pertarungan <span style="color: var(--accent)">(Khusus Mode Lawan AI)</span>:</label
           >
           <div class="diff-pill-row">
             <button
@@ -200,12 +205,12 @@
               onclick="enterModeFlow('COOP')"
             >
               <strong style="color: var(--green); font-size: 0.96rem"
-                >🌐 Ruang Bersama (Ko-op / Duel 1v1)</strong
+                >🌐 Ruang Bersama (Co-op / Duel 1v1)</strong
               >
               <p
                 style="font-size: 0.76rem; color: var(--muted); margin-top: 4px"
               >
-                Ko-op satu tim atau Duel 1v1 dengan dek terpisah!
+                Co-op satu tim (5 Tahap seimbang) atau Duel 1v1 dengan dek terpisah!
               </p>
               <span
                 style="
@@ -244,7 +249,7 @@
     </div>
 
     <!-- =========================================================
-         HALAMAN 1B: RUANG BERSAMA (KO-OP & DUEL 1V1)
+         HALAMAN 1B: RUANG BERSAMA (CO-OP & DUEL 1V1)
          ========================================================= -->
     <div id="screen-coop-lobby" class="screen">
       <div class="menu-hero">
@@ -261,11 +266,10 @@
           <div>
             <span
               style="font-size: 0.74rem; color: var(--green); font-weight: 800"
-              >RUANG BERSAMA • KESULITAN AI:
-              <span id="lobbyAiDiffLabel">Normal</span></span
+              >RUANG BERSAMA • <span id="lobbyAiDiffLabel">Co-op 5 Tahap Seimbang</span></span
             >
             <h2 style="font-size: 1.3rem; margin-top: 2px">
-              🔗 Pilih Jenis Ruang: Ko-op atau Duel 1v1
+              🔗 Pilih Jenis Ruang: Co-op atau Duel 1v1
             </h2>
           </div>
           <button class="btn btn-outline btn-sm" onclick="showScreen('menu')">
@@ -281,10 +285,10 @@
             onclick="selectMultiSubMode('COOP')"
           >
             <strong style="color: var(--green); font-size: 0.92rem"
-              >🤝 Ko-op (Dek Gabung)</strong
+              >🤝 Co-op (Dek Gabung)</strong
             >
             <p style="font-size: 0.74rem; color: var(--muted); margin-top: 3px">
-              2 pemain berbagi 1 dek (5 slot Pet) melawan AI sesuai kesulitan Tuan Rumah.
+              2 pemain berbagi 1 dek (5 slot Pet) melawan 5 Tahap AI seimbang (bebas ulang).
             </p>
           </button>
           <button
@@ -392,6 +396,27 @@
           Status: Buat Ruang (P1) atau masukkan Kode Ruang teman lalu tekan Gabung (P2).
         </div>
 
+        <div
+          style="
+            margin-top: 12px;
+            padding: 10px 12px;
+            background: rgba(34, 197, 94, 0.08);
+            border: 1px solid rgba(34, 197, 94, 0.35);
+            border-radius: 9px;
+            font-size: 0.76rem;
+            color: var(--text);
+            line-height: 1.5;
+          "
+        >
+          <strong style="color: var(--green)">📘 Cara Bermain Co-op &amp; Duel 1v1:</strong>
+          <ul style="margin: 4px 0 0 18px; color: var(--muted)">
+            <li><strong>Sambungkan Ruang:</strong> Pemain 1 menekan <em>Buat Kode Ruang</em>, lalu Pemain 2 memasukkan kode tersebut dan menekan <em>Gabung</em>.</li>
+            <li><strong>Mode Co-op:</strong> Koin &amp; 5 slot Pet dibagi bersama! Diskusikan pembelian di Toko Pet serta urutan CS agar tidak macet.</li>
+            <li><strong>Tombol Siap (2/2):</strong> Pertarungan dimulai setelah kedua pemain menekan <em>Siap Bertarung</em> (terlihat status <code>1/2</code> atau <code>2/2</code> disertai suara pengingat).</li>
+            <li><strong>Duel 1v1:</strong> Dek terpisah dan rahasia—susun barisanmu lalu beradu 5 Ronde!</li>
+          </ul>
+        </div>
+
         <div style="margin-top: 16px; text-align: right">
           <button
             class="btn btn-green"
@@ -494,14 +519,17 @@
                   display: flex;
                   justify-content: space-between;
                   align-items: center;
-                  margin-bottom: 8px;
+                  flex-wrap: wrap;
+                  gap: 10px;
+                  margin-bottom: 10px;
                 "
               >
                 <strong style="font-size: 0.9rem; color: var(--gold)"
-                  >📊 Flowchart Sederhana &amp; Animasi Alur</strong
+                  >📊 Diagram Alur &amp; Animasi</strong
                 >
                 <button
                   class="btn btn-green btn-sm"
+                  style="white-space: nowrap; flex-shrink: 0"
                   onclick="playSeqFlowAnim()"
                 >
                   ▶ Putar Animasi Alur
@@ -513,14 +541,14 @@
                 <div id="fc-1" class="fc-node fc-rect">
                   Langkah 1: Siapkan Gelas &amp; Teh<br /><small
                     style="color: var(--muted)"
-                    >(Di Game: Pet #1 Memberi Buff)</small
+                    >(Di Permainan: Pet #1 Memberi Penguatan)</small
                   >
                 </div>
                 <div class="fc-arrow">↓</div>
                 <div id="fc-2" class="fc-node fc-rect">
                   Langkah 2: Tuang Air Panas<br /><small
                     style="color: var(--muted)"
-                    >(Di Game: Pet #2 Menyerang dengan Buff)</small
+                    >(Di Permainan: Pet #2 Menyerang dengan Penguatan)</small
                   >
                 </div>
                 <div class="fc-arrow">↓</div>
@@ -970,56 +998,91 @@
               >100% (0/0)</strong
             ></span
           >
+          <span
+            class="ready-count-pill"
+            id="coopReadyBadge"
+            style="display: none"
+            >⏳ Siap: 0/2</span
+          >
         </div>
         <div class="arena-actions-row">
-          <button
-            class="btn btn-outline btn-sm"
-            id="btnCmdSkill"
-            onclick="openCommanderSkillModal()"
-            title="Lihat Aura &amp; Kemampuan Komandan"
-          >
-            👑 Komandan
-          </button>
-          <button
-            class="btn btn-outline btn-sm"
-            id="btnShop"
-            onclick="openModal('shopModal')"
-          >
-            🛒 Toko Pet
-          </button>
-          <button
-            class="btn btn-purple btn-sm"
-            id="btnRecipe"
-            onclick="openModal('recipeModal')"
-          >
-            🧬 Sintesis
-          </button>
-          <button
-            class="btn btn-outline btn-sm"
-            id="speedBtn"
-            onclick="toggleSpeed()"
-          >
-            ⏩ 1x
-          </button>
-          <button
-            class="btn btn-outline btn-sm mute-toggle-btn"
-            id="muteBtn"
-            onclick="toggleMute()"
-            title="Musik &amp; Suara"
-          >
-            🔊
-          </button>
-          <button class="btn btn-red btn-sm" onclick="confirmExitToMenu()" title="Menu Utama">
-            🏠
-          </button>
-          <button
-            class="btn btn-green btn-sm"
-            id="battleActionBtn"
-            onclick="handleReadyOrBattle()"
-          >
-            ⚔️ MULAI BERTARUNG
-          </button>
+          <div class="arena-main-actions">
+            <button
+              class="btn btn-gold btn-sm"
+              id="btnCmdSkill"
+              onclick="openCommanderSkillModal()"
+              title="Lihat Aura &amp; Kemampuan Komandan"
+            >
+              👑 Komandan
+            </button>
+            <button
+              class="btn btn-blue btn-sm"
+              id="btnShop"
+              onclick="openModal('shopModal')"
+            >
+              🛒 Toko Pet
+            </button>
+            <button
+              class="btn btn-purple btn-sm"
+              id="btnRecipe"
+              onclick="openModal('recipeModal')"
+            >
+              🧬 Sintesis
+            </button>
+            <button
+              class="btn btn-green btn-sm"
+              id="battleActionBtn"
+              onclick="handleReadyOrBattle()"
+            >
+              ⚔️ MULAI BERTARUNG
+            </button>
+          </div>
+          <div class="arena-settings-group">
+            <button
+              class="btn btn-slate btn-sm"
+              id="speedBtn"
+              onclick="toggleSpeed()"
+              title="Kecepatan Pertarungan"
+            >
+              ⏩ 1x
+            </button>
+            <button
+              class="btn btn-slate btn-sm mute-toggle-btn"
+              id="muteBtn"
+              onclick="toggleMute()"
+              title="Musik &amp; Suara"
+            >
+              🔊
+            </button>
+            <button
+              class="btn btn-slate btn-sm"
+              id="btnArenaFullscreen"
+              onclick="toggleFullScreen()"
+              title="Layar Penuh &amp; Putar Landscape di HP"
+            >
+              ⛶
+            </button>
+            <button
+              class="btn btn-red btn-sm"
+              onclick="confirmExitToMenu()"
+              title="Keluar ke Menu Utama"
+            >
+              🏠
+            </button>
+          </div>
         </div>
+      </div>
+
+      <div class="portrait-landscape-bar" id="portraitHintBar">
+        <span>📱 Layar HP lebih lega dalam posisi <strong>Landscape</strong></span>
+        <button
+          type="button"
+          class="btn btn-sm"
+          style="padding: 4px 10px; font-size: 0.72rem; white-space: nowrap"
+          onclick="enterLandscapeFullscreen(true)"
+        >
+          ⛶ Mode Landscape
+        </button>
       </div>
 
       <!-- STATUS OVERDRIVE PASIF -->
@@ -1223,7 +1286,7 @@
               >
             </div>
             <div style="display: flex; gap: 6px">
-              <button class="btn btn-outline btn-sm" onclick="rerollShop(false)">
+              <button class="btn btn-indigo btn-sm" onclick="rerollShop(false)">
                 🎲 Acak Ulang (1💰)
               </button>
               <button

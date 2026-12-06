@@ -43,8 +43,13 @@ function selectMultiSubMode(subMode) {
   document
     .getElementById("subModePvp")
     .classList.toggle("active", subMode === "PVP");
+  const diffInfo = document.getElementById("lobbyAiDiffLabel");
+  if (diffInfo) {
+    diffInfo.innerText =
+      subMode === "COOP" ? "Co-op 5 Tahap Seimbang" : "Duel 1v1 • 5 Ronde";
+  }
   if (state.partner.connected && state.coopRole === "HOST") {
-    sendPeer({ type: "SET_SUBMODE", subMode, aiDifficulty: state.aiDifficulty });
+    sendPeer({ type: "SET_SUBMODE", subMode });
   }
 }
 
@@ -68,7 +73,7 @@ function hostCoopRoom() {
   const codeEl = document.getElementById("hostCodeDisplay");
   codeEl.innerText = `KODE RUANG: ${random4}`;
   statusEl.style.color = "#f59e0b";
-  statusEl.innerText = `⏳ Menyiapkan Ruang ${random4} (${state.multiSubMode === "COOP" ? "Ko-op" : "Duel 1v1"})...`;
+  statusEl.innerText = `⏳ Menyiapkan Ruang ${random4} (${state.multiSubMode === "COOP" ? "Co-op" : "Duel 1v1"})...`;
 
   if (typeof Peer === "undefined") {
     statusEl.innerText = `⚠️ Mode Tab Lokal aktif (Kode: ${random4}). Buka tab lain dan masukkan kode ini.`;
@@ -79,7 +84,7 @@ function hostCoopRoom() {
 
   peer.on("open", () => {
     statusEl.style.color = "#f59e0b";
-    statusEl.innerText = `📡 Ruang ${random4} AKTIF [${state.multiSubMode === "COOP" ? "Ko-op" : "Duel 1v1"}]! Menunggu Pemain 2...`;
+    statusEl.innerText = `📡 Ruang ${random4} AKTIF [${state.multiSubMode === "COOP" ? "Co-op" : "Duel 1v1"}]! Menunggu Pemain 2...`;
   });
 
   peer.on("connection", (incomingConn) => {
@@ -203,7 +208,7 @@ function handleIncomingCoopMessage(msg) {
     const statusEl = document.getElementById("coopConnStatus");
     if (statusEl) {
       statusEl.style.color = "#22c55e";
-      statusEl.innerText = `🟢 TERHUBUNG DENGAN ${state.partner.name} • Mode: ${state.multiSubMode === "COOP" ? "Ko-op" : "Duel 1v1"} (Ruang ${state.roomCode})`;
+      statusEl.innerText = `🟢 TERHUBUNG DENGAN ${state.partner.name} • Mode: ${state.multiSubMode === "COOP" ? "Co-op" : "Duel 1v1"} (Ruang ${state.roomCode})`;
     }
     const nextBtn = document.getElementById("coopNextBtn");
     if (nextBtn) nextBtn.disabled = false;
@@ -233,7 +238,7 @@ function handleIncomingCoopMessage(msg) {
     if (msg.type === "SET_SUBMODE" && state.coopRole === "GUEST") {
     selectMultiSubMode(msg.subMode);
     if (msg.aiDifficulty) state.aiDifficulty = msg.aiDifficulty;
-    notifyToast(`Tuan Rumah memilih mode: ${msg.subMode === "COOP" ? "Ko-op" : "Duel 1v1"}`, "info");
+    notifyToast(`Tuan Rumah memilih mode: ${msg.subMode === "COOP" ? "Co-op" : "Duel 1v1"}`, "info");
   }
 
   if (msg.type === "SYNC_BOARD" && state.gameMode === "COOP") {
@@ -241,8 +246,31 @@ function handleIncomingCoopMessage(msg) {
     if (typeof msg.coins === "number") state.coins = msg.coins;
     state.totalSwaps = msg.totalSwaps;
     state.optimalSwaps = msg.optimalSwaps;
+    if (msg.trackedRecipeId !== undefined) {
+      state.trackedRecipeId = msg.trackedRecipeId;
+    }
+    if (Array.isArray(msg.trackedPetIds)) {
+      state.trackedPetIds = msg.trackedPetIds;
+    }
     updateArenaHud();
     renderSeqStrip();
+    if (document.getElementById("shopModal")?.classList.contains("open")) {
+      renderShop();
+    }
+    if (document.getElementById("recipeModal")?.classList.contains("open")) {
+      renderRecipes();
+    }
+  }
+
+  if (msg.type === "SYNC_TRACKING" && state.gameMode === "COOP") {
+    if (msg.trackedRecipeId !== undefined) {
+      state.trackedRecipeId = msg.trackedRecipeId;
+    }
+    if (Array.isArray(msg.trackedPetIds)) {
+      state.trackedPetIds = msg.trackedPetIds;
+    }
+    renderShop();
+    renderRecipes();
   }
 
   if (msg.type === "SYNC_SPEED") {
@@ -252,6 +280,8 @@ function handleIncomingCoopMessage(msg) {
 
   if (msg.type === "POST_BATTLE_SYNC") {
     state.battleRunId++;
+    state.myReady = false;
+    state.partner.ready = false;
     state.stageIdx = msg.stageIdx;
     state.coins = msg.coins;
     state.battlesWon = msg.battlesWon;
@@ -262,18 +292,27 @@ function handleIncomingCoopMessage(msg) {
     } else {
       loadStage(state.stageIdx);
       rerollShop(true);
+      renderShop();
       finalizeBattleToPrep("✅ SIAP BERTARUNG");
       autoOpenShopOnStagePrep();
     }
   }
 
   if (msg.type === "READY_STATE") {
+    const prevReady = state.partner.ready;
     state.partner.ready = msg.ready;
     if (state.gameMode === "PVP" && msg.lineup) {
       state.pvpEnemyLineup = msg.lineup;
       state.pvpPartnerLineupReady = msg.ready;
     }
+    if (msg.ready && !prevReady && !state.myReady && state.arenaPhase === "PREP") {
+      SFX.readyPing();
+      notifyToast(`🔔 ${state.partner.name} sudah SIAP (1/2)! Menunggu kamu menekan Siap.`, "info");
+    }
+    if (typeof syncReadyUiAndAlerts === "function") syncReadyUiAndAlerts();
+
     if (state.myReady && state.partner.ready && state.arenaPhase === "PREP") {
+      if (typeof stopReadyAlerts === "function") stopReadyAlerts();
       if (state.gameMode === "PVP") {
         startPvpBattleSequence();
       } else {
@@ -337,5 +376,16 @@ function broadcastSharedBoard() {
     coins: state.coins,
     totalSwaps: state.totalSwaps,
     optimalSwaps: state.optimalSwaps,
+    trackedRecipeId: state.trackedRecipeId,
+    trackedPetIds: state.trackedPetIds,
+  });
+}
+
+function broadcastTracking() {
+  if (state.gameMode !== "COOP") return;
+  sendPeer({
+    type: "SYNC_TRACKING",
+    trackedRecipeId: state.trackedRecipeId,
+    trackedPetIds: state.trackedPetIds,
   });
 }

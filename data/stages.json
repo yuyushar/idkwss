@@ -1,1 +1,473 @@
-{}
+{
+  "difficulties": {
+    "normal": {
+      "id": "normal",
+      "label": "Normal",
+      "stageCount": 5,
+      "maxLives": 0,
+      "loseCoinPenalty": 0,
+      "loseBonusCoins": 5,
+      "enemyMult": 1,
+      "stageScaleStep": 0.05,
+      "extraShield": 0,
+      "enemyShieldRegen": 0,
+      "starterCoins": 14,
+      "winCoins": 9,
+      "smartTarget": false,
+      "bossSplash": false,
+      "virusEnrage": false
+    },
+    "hard": {
+      "id": "hard",
+      "label": "Sulit",
+      "stageCount": 6,
+      "maxLives": 4,
+      "loseCoinPenalty": 2,
+      "loseBonusCoins": 3,
+      "enemyMult": 1.35,
+      "stageScaleStep": 0.11,
+      "extraShield": 22,
+      "enemyShieldRegen": 10,
+      "starterCoins": 15,
+      "winCoins": 10,
+      "smartTarget": true,
+      "bossSplash": true,
+      "virusEnrage": false
+    },
+    "nightmare": {
+      "id": "nightmare",
+      "label": "Taktis",
+      "stageCount": 7,
+      "maxLives": 3,
+      "loseCoinPenalty": 4,
+      "loseBonusCoins": 2,
+      "enemyMult": 1.6,
+      "stageScaleStep": 0.14,
+      "extraShield": 35,
+      "enemyShieldRegen": 18,
+      "starterCoins": 16,
+      "winCoins": 11,
+      "smartTarget": true,
+      "bossSplash": true,
+      "virusEnrage": true
+    }
+  },
+  "coopDifficulty": {
+    "id": "coop",
+    "label": "Co-op",
+    "stageCount": 5,
+    "maxLives": 0,
+    "loseCoinPenalty": 0,
+    "loseBonusCoins": 6,
+    "enemyMult": 1.08,
+    "stageScaleStep": 0.07,
+    "extraShield": 8,
+    "enemyShieldRegen": 0,
+    "starterCoins": 16,
+    "winCoins": 11,
+    "smartTarget": false,
+    "bossSplash": false,
+    "virusEnrage": false
+  },
+  "stages": [
+    {
+      "name": "TAHAP 1: Sektor Rusak",
+      "enemies": [
+        {
+          "id": "e1",
+          "name": "Malware_01",
+          "tier": "minion",
+          "sprite": "assets/img/enemies/virus_minion.svg",
+          "hp": 125,
+          "maxHp": 125,
+          "atk": 20,
+          "shield": 0,
+          "color": "#ef4444",
+          "animOffset": 0,
+          "hitFlash": 0,
+          "lunge": 0
+        },
+        {
+          "id": "e2",
+          "name": "Trojan_Bit",
+          "tier": "minion",
+          "sprite": "assets/img/enemies/virus_minion.svg",
+          "hp": 110,
+          "maxHp": 110,
+          "atk": 24,
+          "shield": 0,
+          "color": "#f97316",
+          "animOffset": 1.4,
+          "hitFlash": 0,
+          "lunge": 0
+        }
+      ]
+    },
+    {
+      "name": "TAHAP 2: Perulangan Abadi",
+      "enemies": [
+        {
+          "id": "e1",
+          "name": "Loop_Guard",
+          "tier": "elite",
+          "sprite": "assets/img/enemies/virus_elite.svg",
+          "hp": 190,
+          "maxHp": 190,
+          "atk": 26,
+          "shield": 28,
+          "color": "#ec4899",
+          "animOffset": 0.4,
+          "hitFlash": 0,
+          "lunge": 0
+        },
+        {
+          "id": "e2",
+          "name": "Syntax_Error",
+          "tier": "minion",
+          "sprite": "assets/img/enemies/virus_minion.svg",
+          "hp": 150,
+          "maxHp": 150,
+          "atk": 30,
+          "shield": 0,
+          "color": "#ef4444",
+          "animOffset": 1.8,
+          "hitFlash": 0,
+          "lunge": 0
+        },
+        {
+          "id": "e3",
+          "name": "Thread_Bug",
+          "tier": "minion",
+          "sprite": "assets/img/enemies/virus_minion.svg",
+          "hp": 140,
+          "maxHp": 140,
+          "atk": 28,
+          "shield": 10,
+          "color": "#f97316",
+          "animOffset": 2.5,
+          "hitFlash": 0,
+          "lunge": 0
+        }
+      ]
+    },
+    {
+      "name": "TAHAP 3: Luapan Memori",
+      "enemies": [
+        {
+          "id": "e1",
+          "name": "Stack_Breaker",
+          "tier": "elite",
+          "sprite": "assets/img/enemies/virus_elite.svg",
+          "hp": 240,
+          "maxHp": 240,
+          "atk": 34,
+          "shield": 40,
+          "color": "#a855f7",
+          "animOffset": 0.2,
+          "hitFlash": 0,
+          "lunge": 0
+        },
+        {
+          "id": "e2",
+          "name": "Null_Pointer",
+          "tier": "minion",
+          "sprite": "assets/img/enemies/virus_minion.svg",
+          "hp": 185,
+          "maxHp": 185,
+          "atk": 38,
+          "shield": 15,
+          "color": "#ef4444",
+          "animOffset": 1.5,
+          "hitFlash": 0,
+          "lunge": 0
+        },
+        {
+          "id": "e3",
+          "name": "Race_Bug",
+          "tier": "minion",
+          "sprite": "assets/img/enemies/virus_minion.svg",
+          "hp": 175,
+          "maxHp": 175,
+          "atk": 36,
+          "shield": 10,
+          "color": "#f97316",
+          "animOffset": 2.7,
+          "hitFlash": 0,
+          "lunge": 0
+        }
+      ]
+    },
+    {
+      "name": "TAHAP 4: Tembok Api",
+      "enemies": [
+        {
+          "id": "e1",
+          "name": "Cipher_Warden",
+          "tier": "elite",
+          "sprite": "assets/img/enemies/virus_elite.svg",
+          "hp": 295,
+          "maxHp": 295,
+          "atk": 38,
+          "shield": 60,
+          "color": "#ec4899",
+          "animOffset": 0.3,
+          "hitFlash": 0,
+          "lunge": 0
+        },
+        {
+          "id": "e2",
+          "name": "Worm_Swarm",
+          "tier": "elite",
+          "sprite": "assets/img/enemies/virus_elite.svg",
+          "hp": 235,
+          "maxHp": 235,
+          "atk": 42,
+          "shield": 25,
+          "color": "#e11d48",
+          "animOffset": 1.7,
+          "hitFlash": 0,
+          "lunge": 0
+        },
+        {
+          "id": "e3",
+          "name": "Logic_Bomb",
+          "tier": "minion",
+          "sprite": "assets/img/enemies/virus_minion.svg",
+          "hp": 215,
+          "maxHp": 215,
+          "atk": 45,
+          "shield": 15,
+          "color": "#f97316",
+          "animOffset": 2.9,
+          "hitFlash": 0,
+          "lunge": 0
+        },
+        {
+          "id": "e4",
+          "name": "Packet_Sniffer",
+          "tier": "elite",
+          "sprite": "assets/img/enemies/virus_elite.svg",
+          "hp": 245,
+          "maxHp": 245,
+          "atk": 40,
+          "shield": 30,
+          "color": "#a855f7",
+          "animOffset": 0.9,
+          "hitFlash": 0,
+          "lunge": 0
+        }
+      ]
+    },
+    {
+      "name": "TAHAP 5: Raja Jalan Buntu",
+      "enemies": [
+        {
+          "id": "e1",
+          "name": "DEADLOCK_KING",
+          "tier": "boss",
+          "sprite": "assets/img/enemies/virus_boss.svg",
+          "hp": 390,
+          "maxHp": 390,
+          "atk": 44,
+          "shield": 80,
+          "color": "#dc2626",
+          "animOffset": 0,
+          "hitFlash": 0,
+          "lunge": 0
+        },
+        {
+          "id": "e2",
+          "name": "Memory_Leak",
+          "tier": "elite",
+          "sprite": "assets/img/enemies/virus_elite.svg",
+          "hp": 255,
+          "maxHp": 255,
+          "atk": 46,
+          "shield": 32,
+          "color": "#e11d48",
+          "animOffset": 1.2,
+          "hitFlash": 0,
+          "lunge": 0
+        },
+        {
+          "id": "e3",
+          "name": "SegFault_Prime",
+          "tier": "elite",
+          "sprite": "assets/img/enemies/virus_elite.svg",
+          "hp": 250,
+          "maxHp": 250,
+          "atk": 44,
+          "shield": 32,
+          "color": "#9333ea",
+          "animOffset": 2.5,
+          "hitFlash": 0,
+          "lunge": 0
+        },
+        {
+          "id": "e4",
+          "name": "Kernel_Panic",
+          "tier": "elite",
+          "sprite": "assets/img/enemies/virus_elite.svg",
+          "hp": 240,
+          "maxHp": 240,
+          "atk": 42,
+          "shield": 28,
+          "color": "#f97316",
+          "animOffset": 0.7,
+          "hitFlash": 0,
+          "lunge": 0
+        }
+      ]
+    },
+    {
+      "name": "TAHAP 6: Jurang Nol-Hari",
+      "enemies": [
+        {
+          "id": "e1",
+          "name": "ZERODAY_TITAN",
+          "tier": "boss",
+          "sprite": "assets/img/enemies/virus_boss.svg",
+          "hp": 485,
+          "maxHp": 485,
+          "atk": 51,
+          "shield": 105,
+          "color": "#dc2626",
+          "animOffset": 0,
+          "hitFlash": 0,
+          "lunge": 0
+        },
+        {
+          "id": "e2",
+          "name": "Phantom_Root",
+          "tier": "elite",
+          "sprite": "assets/img/enemies/virus_elite.svg",
+          "hp": 305,
+          "maxHp": 305,
+          "atk": 50,
+          "shield": 42,
+          "color": "#a855f7",
+          "animOffset": 1.4,
+          "hitFlash": 0,
+          "lunge": 0
+        },
+        {
+          "id": "e3",
+          "name": "Corrupt_Daemon",
+          "tier": "elite",
+          "sprite": "assets/img/enemies/virus_elite.svg",
+          "hp": 290,
+          "maxHp": 290,
+          "atk": 48,
+          "shield": 38,
+          "color": "#e11d48",
+          "animOffset": 2.6,
+          "hitFlash": 0,
+          "lunge": 0
+        },
+        {
+          "id": "e4",
+          "name": "Heap_Shatter",
+          "tier": "elite",
+          "sprite": "assets/img/enemies/virus_elite.svg",
+          "hp": 280,
+          "maxHp": 280,
+          "atk": 46,
+          "shield": 38,
+          "color": "#ec4899",
+          "animOffset": 0.8,
+          "hitFlash": 0,
+          "lunge": 0
+        },
+        {
+          "id": "e5",
+          "name": "Stack_Smasher",
+          "tier": "minion",
+          "sprite": "assets/img/enemies/virus_minion.svg",
+          "hp": 258,
+          "maxHp": 258,
+          "atk": 51,
+          "shield": 24,
+          "color": "#f97316",
+          "animOffset": 2.1,
+          "hitFlash": 0,
+          "lunge": 0
+        }
+      ]
+    },
+    {
+      "name": "TAHAP 7: Puncak Singularitas",
+      "enemies": [
+        {
+          "id": "e1",
+          "name": "APEX_SINGULARITY",
+          "tier": "boss",
+          "sprite": "assets/img/enemies/virus_boss.svg",
+          "hp": 608,
+          "maxHp": 608,
+          "atk": 59,
+          "shield": 133,
+          "color": "#dc2626",
+          "animOffset": 0,
+          "hitFlash": 0,
+          "lunge": 0
+        },
+        {
+          "id": "e2",
+          "name": "Omega_Sentinel",
+          "tier": "boss",
+          "sprite": "assets/img/enemies/virus_boss.svg",
+          "hp": 390,
+          "maxHp": 390,
+          "atk": 53,
+          "shield": 70,
+          "color": "#9333ea",
+          "animOffset": 1.3,
+          "hitFlash": 0,
+          "lunge": 0
+        },
+        {
+          "id": "e3",
+          "name": "Chaos_Worm",
+          "tier": "elite",
+          "sprite": "assets/img/enemies/virus_elite.svg",
+          "hp": 342,
+          "maxHp": 342,
+          "atk": 55,
+          "shield": 52,
+          "color": "#e11d48",
+          "animOffset": 2.4,
+          "hitFlash": 0,
+          "lunge": 0
+        },
+        {
+          "id": "e4",
+          "name": "Void_Encryptor",
+          "tier": "elite",
+          "sprite": "assets/img/enemies/virus_elite.svg",
+          "hp": 328,
+          "maxHp": 328,
+          "atk": 51,
+          "shield": 52,
+          "color": "#ec4899",
+          "animOffset": 0.6,
+          "hitFlash": 0,
+          "lunge": 0
+        },
+        {
+          "id": "e5",
+          "name": "Overload_Node",
+          "tier": "elite",
+          "sprite": "assets/img/enemies/virus_elite.svg",
+          "hp": 314,
+          "maxHp": 314,
+          "atk": 57,
+          "shield": 38,
+          "color": "#f97316",
+          "animOffset": 1.9,
+          "hitFlash": 0,
+          "lunge": 0
+        }
+      ]
+    }
+  ]
+}

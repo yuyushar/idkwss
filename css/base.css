@@ -85,6 +85,27 @@ body {
   color: #fff;
 }
 
+.btn-blue {
+  background: var(--accent);
+  color: #040811;
+}
+
+.btn-indigo {
+  background: #6366f1;
+  color: #fff;
+}
+
+.btn-teal {
+  background: #14b8a6;
+  color: #040811;
+}
+
+.btn-slate {
+  background: #334155;
+  color: #f1f5f9;
+  border: 1px solid #475569;
+}
+
 .btn-outline {
   background: var(--panel-2);
   color: var(--text);

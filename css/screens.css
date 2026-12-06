@@ -356,9 +356,65 @@
 
 .arena-actions-row {
   display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.arena-main-actions {
+  display: flex;
   gap: 6px;
   flex-wrap: wrap;
   align-items: center;
+}
+
+.arena-settings-group {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding-left: 8px;
+  border-left: 1px solid var(--border);
+}
+
+.ready-count-pill {
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+}
+
+.ready-count-pill.waiting-me {
+  background: rgba(34, 197, 94, 0.18);
+  border-color: var(--green);
+  color: #86efac;
+  animation: readyPulse 1.3s ease-in-out infinite;
+}
+
+.btn.ready-pulse {
+  animation: readyPulse 1.3s ease-in-out infinite;
+  box-shadow: 0 0 14px rgba(34, 197, 94, 0.45);
+}
+
+@keyframes readyPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+.portrait-landscape-bar {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  border-radius: 8px;
+  padding: 6px 10px;
+  margin-bottom: 6px;
+  font-size: 0.74rem;
+  color: var(--text);
 }
 
 .mode-badge {
@@ -616,14 +672,27 @@ canvas {
     font-size: 0.78rem;
   }
   .arena-actions-row {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+  .arena-main-actions {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 6px;
   }
+  .arena-settings-group {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    padding-left: 0;
+    border-left: none;
+  }
   .arena-actions-row .btn {
     width: 100%;
     min-height: 36px;
-    padding: 6px 8px;
+    padding: 6px 6px;
   }
   #battleActionBtn {
     grid-column: 1 / -1;
@@ -637,12 +706,17 @@ canvas {
   .seq-strip {
     flex-direction: column;
     overflow-x: visible;
-    gap: 6px;
+    gap: 5px;
     padding: 6px 0;
   }
   .seq-slot {
     min-width: 0;
     width: 100%;
+    padding: 7px 9px;
+  }
+  .seq-slot p {
+    min-height: 0 !important;
+    margin-top: 2px !important;
   }
   .swap-zone {
     flex-direction: row;
@@ -668,6 +742,18 @@ canvas {
   .bsort-bar {
     width: 42px;
     font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 850px) and (orientation: portrait) {
+  .portrait-landscape-bar {
+    display: flex;
+  }
+  #screen-arena.is-battling .canvas-box {
+    position: sticky;
+    top: 4px;
+    z-index: 25;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.75);
   }
 }
 

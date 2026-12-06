@@ -104,7 +104,23 @@
   box-shadow: 0 0 14px rgba(245, 158, 11, 0.3);
 }
 
-.shop-item.tracked,
+.shop-item.bought-slot {
+  opacity: 0.45;
+  border: 2px dashed var(--border);
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 155px;
+  gap: 4px;
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.shop-item.bought-slot small {
+  font-weight: 600;
+  font-size: 0.7rem;
+  opacity: 0.85;
+}
 .shop-item.is-tracked,
 .recipe-card.is-tracked {
   outline: 2px solid #fde047;
@@ -198,11 +214,68 @@
   font-size: 0.74rem;
   margin-right: 4px;
   margin-top: 4px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.ing-chip:hover {
+  border-color: var(--accent);
+  background: #132242;
 }
 
 .ing-chip.owned {
   border-color: var(--green);
   color: #86efac;
+}
+
+/* CRAFTING TABLE POPOVER (HOVER DESKTOP + TAP HP) */
+.craft-popover {
+  position: fixed;
+  z-index: 250;
+  width: 300px;
+  max-width: calc(100vw - 20px);
+  background: linear-gradient(155deg, #0d162c, #181a3d);
+  border: 2px solid var(--accent);
+  border-radius: 12px;
+  padding: 11px 12px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.82);
+  color: var(--text);
+  font-size: 0.76rem;
+  line-height: 1.45;
+  display: none;
+  pointer-events: none;
+}
+
+.craft-popover.open {
+  display: block;
+}
+
+.craft-popover.pinned {
+  pointer-events: auto;
+  border-color: var(--gold);
+}
+
+.craft-popover-sec {
+  margin-top: 7px;
+  padding-top: 7px;
+  border-top: 1px solid var(--border);
+}
+
+.craft-popover-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 6px;
+  margin-top: 4px;
+  background: rgba(9, 14, 26, 0.75);
+  border: 1px solid rgba(42, 62, 102, 0.7);
+  border-radius: 6px;
+  font-size: 0.72rem;
+}
+
+.craft-trigger {
+  cursor: help;
 }
 
 @media (max-width: 640px) {
@@ -220,6 +293,9 @@
   }
   .shop-grid {
     grid-template-columns: 1fr;
+  }
+  .shop-item.bought-slot {
+    min-height: 76px;
   }
   .recipe-card-top {
     flex-direction: column;

@@ -1,1 +1,273 @@
-{}
+{
+  "commanders": [
+    {
+      "id": "kaelen",
+      "name": "Kaelen",
+      "title": "Pelopor Plasma",
+      "avatar": "assets/img/cmd_kaelen.jpg",
+      "bodySprite": "assets/img/commanders/cmd_body_kaelen.svg",
+      "color": "#38bdf8",
+      "auraDesc": "+10 Serangan untuk semua Pet & tembakan Plasma di awal ronde.",
+      "aura": {
+        "atkBonus": 10,
+        "shieldBonus": 0,
+        "hpBonus": 0,
+        "csMod": 0,
+        "overdriveBonus": 0,
+        "starterCoins": 0,
+        "slot5Atk": 0
+      },
+      "assistType": "PLASMA",
+      "desc": "Komandan garis depan yang melepaskan tembakan Plasma untuk membantu tim."
+    },
+    {
+      "id": "lyra",
+      "name": "Lyra",
+      "title": "Penjaga Perisai",
+      "avatar": "assets/img/cmd_lyra.jpg",
+      "bodySprite": "assets/img/commanders/cmd_body_lyra.svg",
+      "color": "#22c55e",
+      "auraDesc": "+25 Perisai awal untuk semua Pet & tambah Perisai tiap ronde.",
+      "aura": {
+        "atkBonus": 0,
+        "shieldBonus": 25,
+        "hpBonus": 0,
+        "csMod": 0,
+        "overdriveBonus": 0,
+        "starterCoins": 0,
+        "slot5Atk": 0
+      },
+      "assistType": "AEGIS",
+      "desc": "Komandan pelindung yang melapisi seluruh Pet dengan perisai energi."
+    },
+    {
+      "id": "vex",
+      "name": "Vex",
+      "title": "Ahli Taktik Waktu",
+      "avatar": "assets/img/cmd_vex.jpg",
+      "bodySprite": "assets/img/commanders/cmd_body_vex.svg",
+      "color": "#a855f7",
+      "auraDesc": "-5 CS pada semua Pet & sambaran Waktu saat Overdrive aktif.",
+      "aura": {
+        "atkBonus": 4,
+        "shieldBonus": 0,
+        "hpBonus": 0,
+        "csMod": -5,
+        "overdriveBonus": 0,
+        "starterCoins": 0,
+        "slot5Atk": 0
+      },
+      "assistType": "CHRONO",
+      "desc": "Ahli taktik kecepatan yang menyambar Virus ketika urutan CS tepat."
+    },
+    {
+      "id": "sora",
+      "name": "Sora",
+      "title": "Teknomansi Lonjakan",
+      "avatar": "assets/img/cmd_sora.jpg",
+      "bodySprite": "assets/img/commanders/cmd_body_sora.svg",
+      "color": "#f59e0b",
+      "auraDesc": "+4 Koin awal & +15% bonus Serangan saat Overdrive aktif.",
+      "aura": {
+        "atkBonus": 0,
+        "shieldBonus": 0,
+        "hpBonus": 0,
+        "csMod": 0,
+        "overdriveBonus": 0.15,
+        "starterCoins": 4,
+        "slot5Atk": 0
+      },
+      "assistType": "OVERCLOCK",
+      "desc": "Komandan kaya modal yang memperkuat daya ledak Overdrive seluruh Pet."
+    },
+    {
+      "id": "nyx",
+      "name": "Nyx",
+      "title": "Pemburu Bayangan",
+      "avatar": "assets/img/cmd_nyx.jpg",
+      "bodySprite": "assets/img/commanders/cmd_body_nyx.svg",
+      "color": "#fb7185",
+      "auraDesc": "+22 Serangan untuk Pet posisi terakhir & Tebasan Bayangan.",
+      "aura": {
+        "atkBonus": 0,
+        "shieldBonus": 0,
+        "hpBonus": 0,
+        "csMod": 0,
+        "overdriveBonus": 0,
+        "starterCoins": 0,
+        "slot5Atk": 22
+      },
+      "assistType": "SHADOW",
+      "desc": "Komandan presisi yang menggandakan kekuatan Pet pamungkas di ujung barisan."
+    },
+    {
+      "id": "orion",
+      "name": "Orion",
+      "title": "Arsitek Inti",
+      "avatar": "assets/img/cmd_orion.jpg",
+      "bodySprite": "assets/img/commanders/cmd_body_orion.svg",
+      "color": "#06b6d4",
+      "auraDesc": "+30 HP Maksimal untuk semua Pet & +12 Perisai tiap ronde.",
+      "aura": {
+        "atkBonus": 0,
+        "shieldBonus": 12,
+        "hpBonus": 30,
+        "csMod": 0,
+        "overdriveBonus": 0,
+        "starterCoins": 0,
+        "slot5Atk": 0
+      },
+      "assistType": "KERNEL",
+      "desc": "Arsitek tim yang menjaga daya tahan seluruh Pet agar tangguh di tahap akhir."
+    }
+  ],
+  "recipes": [
+    {
+      "id": "IRON_BASTION",
+      "rarity": "RARE",
+      "recommendedFor": null,
+      "ingredients": [
+        "SHIELD",
+        "PATCH"
+      ]
+    },
+    {
+      "id": "STORM_TALON",
+      "rarity": "RARE",
+      "recommendedFor": null,
+      "ingredients": [
+        "HOOK",
+        "STRIKE"
+      ]
+    },
+    {
+      "id": "PLASMA_FENRIR",
+      "rarity": "RARE",
+      "recommendedFor": "kaelen",
+      "ingredients": [
+        "PATCH",
+        "STRIKE"
+      ]
+    },
+    {
+      "id": "AEGIS_LEVIATHAN",
+      "rarity": "RARE",
+      "recommendedFor": "lyra",
+      "ingredients": [
+        "SHIELD",
+        "HOOK"
+      ]
+    },
+    {
+      "id": "CHRONO_LYNX",
+      "rarity": "RARE",
+      "recommendedFor": "vex",
+      "ingredients": [
+        "HOOK",
+        "PULSE"
+      ]
+    },
+    {
+      "id": "CHRONO_WYRM",
+      "rarity": "EPIC",
+      "recommendedFor": null,
+      "ingredients": [
+        "STORM_TALON",
+        "PULSE"
+      ]
+    },
+    {
+      "id": "SOLAR_PHOENIX",
+      "rarity": "EPIC",
+      "recommendedFor": "sora",
+      "ingredients": [
+        "PLASMA_FENRIR",
+        "PULSE"
+      ]
+    },
+    {
+      "id": "SHADOW_HYDRA",
+      "rarity": "EPIC",
+      "recommendedFor": "nyx",
+      "ingredients": [
+        "CHRONO_LYNX",
+        "STRIKE"
+      ]
+    },
+    {
+      "id": "KERNEL_DRAKE",
+      "rarity": "EPIC",
+      "recommendedFor": "orion",
+      "ingredients": [
+        "AEGIS_LEVIATHAN",
+        "PATCH"
+      ]
+    },
+    {
+      "id": "CELESTIAL_KITSUNE",
+      "rarity": "LEGENDARY",
+      "recommendedFor": "orion",
+      "ingredients": [
+        "KERNEL_DRAKE",
+        "PATCH"
+      ]
+    },
+    {
+      "id": "ASTRAL_COLOSSUS",
+      "rarity": "LEGENDARY",
+      "recommendedFor": "lyra",
+      "ingredients": [
+        "AEGIS_LEVIATHAN",
+        "IRON_BASTION"
+      ]
+    },
+    {
+      "id": "CRIMSON_BEHEMOTH",
+      "rarity": "LEGENDARY",
+      "recommendedFor": "kaelen",
+      "ingredients": [
+        "SHADOW_HYDRA",
+        "STRIKE"
+      ]
+    },
+    {
+      "id": "TEMPEST_ROC",
+      "rarity": "LEGENDARY",
+      "recommendedFor": "vex",
+      "ingredients": [
+        "CHRONO_LYNX",
+        "STORM_TALON"
+      ]
+    },
+    {
+      "id": "ASTRAL_SIMURGH",
+      "rarity": "LEGENDARY",
+      "recommendedFor": "sora",
+      "ingredients": [
+        "SOLAR_PHOENIX",
+        "PULSE"
+      ]
+    },
+    {
+      "id": "CHRONO_BAHAMUT",
+      "rarity": "LEGENDARY",
+      "recommendedFor": null,
+      "ingredients": [
+        "CHRONO_WYRM",
+        "IRON_BASTION"
+      ]
+    },
+    {
+      "id": "APEX_AETHELION",
+      "rarity": "LEGENDARY",
+      "recommendedFor": null,
+      "ingredients": [
+        "PATCH",
+        "SHIELD",
+        "STRIKE",
+        "HOOK",
+        "PULSE"
+      ]
+    }
+  ]
+}

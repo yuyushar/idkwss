@@ -48,11 +48,48 @@ function showScreen(screenId) {
   }
 }
 
+async function enterLandscapeFullscreen(showWarn = false) {
+  try {
+    if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+      await document.documentElement.requestFullscreen();
+    }
+    if (
+      typeof screen !== "undefined" &&
+      screen.orientation &&
+      typeof screen.orientation.lock === "function"
+    ) {
+      await screen.orientation.lock("landscape");
+    }
+  } catch {
+    if (showWarn) {
+      notifyToast("Putar HP ke posisi mendatar (Landscape) bila kunci layar dibatasi browser.", "info");
+    }
+  }
+}
+
 function toggleFullScreen() {
   if (!document.fullscreenElement) {
-    document.documentElement.requestFullscreen().catch(() => {});
+    const isMobile =
+      typeof navigator !== "undefined" &&
+      (navigator.maxTouchPoints > 0 || window.innerWidth <= 950);
+    if (isMobile) {
+      enterLandscapeFullscreen(true);
+    } else if (document.documentElement.requestFullscreen) {
+      document.documentElement.requestFullscreen().catch(() => {});
+    }
   } else {
-    document.exitFullscreen().catch(() => {});
+    if (
+      typeof screen !== "undefined" &&
+      screen.orientation &&
+      typeof screen.orientation.unlock === "function"
+    ) {
+      try {
+        screen.orientation.unlock();
+      } catch {}
+    }
+    if (document.exitFullscreen) {
+      document.exitFullscreen().catch(() => {});
+    }
   }
 }
 
@@ -65,6 +102,7 @@ function openModal(id) {
 
 function closeModal(id) {
   document.getElementById(id).classList.remove("open");
+  if (typeof hideCraftPopover === "function") hideCraftPopover(true);
 }
 
 function openCommanderSkillModal() {
@@ -102,7 +140,7 @@ function openCommanderSkillModal() {
       state.partner.cmd,
       state.gameMode === "PVP"
         ? `KOMANDAN LAWAN (${state.partner.name})`
-        : `KOMANDAN REKAN KO-OP (${state.partner.name})`,
+        : `KOMANDAN REKAN CO-OP (${state.partner.name})`,
     );
   }
   document.getElementById("cmdSkillModalBody").innerHTML = html;
@@ -150,7 +188,10 @@ function enterModeFlow(mode) {
     if (nextBtn) nextBtn.disabled = !state.partner.connected;
     const diffInfo = document.getElementById("lobbyAiDiffLabel");
     if (diffInfo) {
-      diffInfo.innerText = AI_DIFFICULTIES[state.aiDifficulty].label;
+      diffInfo.innerText =
+        state.multiSubMode === "COOP"
+          ? "Co-op 5 Tahap Seimbang"
+          : "Duel 1v1 • 5 Ronde";
     }
     showScreen("coop-lobby");
   }
@@ -553,15 +594,17 @@ function enterArena() {
   const sigRec = RECIPES.find((r) => r.recommendedFor === state.cmd.id);
   state.trackedRecipeId = sigRec ? sigRec.id : RECIPES[0].id;
 
-  const diff = AI_DIFFICULTIES[state.aiDifficulty];
+  const diff =
+    typeof getActiveDifficultyConfig === "function"
+      ? getActiveDifficultyConfig()
+      : AI_DIFFICULTIES[state.aiDifficulty];
   state.livesLeft = state.gameMode === "SOLO" ? diff.maxLives : 0;
 
   let baseCoins = diff.starterCoins;
-  if (state.gameMode === "COOP") baseCoins = 14;
-  else if (state.gameMode === "PVP") baseCoins = 16;
+  if (state.gameMode === "PVP") baseCoins = 16;
   state.coins = baseCoins + (state.cmd.aura.starterCoins || 0);
 
-  // 2 Starter Pet Basic dengan CS terbalik (32 > 14) agar player langsung belajar unjam & Overdrive
+  // 2 Starter Pet Dasar dengan CS terbalik (32 > 14) agar langsung belajar mengurutkan & Overdrive
   const pPatch = PET_CATALOG.find((p) => p.id === "PATCH");
   const pStrike = PET_CATALOG.find((p) => p.id === "STRIKE");
   state.lineup = [
@@ -584,11 +627,11 @@ function enterArena() {
     loadStage(0);
     actionBtn.innerText = "⚔️ MULAI BERTARUNG";
   } else if (state.gameMode === "COOP") {
-    modeBadge.innerText = `🤝 Ko-op #${state.roomCode}`;
+    modeBadge.innerText = `🤝 Co-op #${state.roomCode}`;
     modeBadge.style.borderColor = "var(--green)";
     modeBadge.style.color = "var(--green)";
     loadStage(0);
-    actionBtn.innerText = "✅ SIAP BERTARUNG";
+    actionBtn.innerText = "✅ SIAP BERTARUNG (0/2)";
     sendPeer({ type: "HELLO", name: state.studentName, cmd: state.cmd });
     if (state.coopRole === "HOST") broadcastSharedBoard();
   } else if (state.gameMode === "PVP") {
@@ -596,7 +639,7 @@ function enterArena() {
     modeBadge.style.borderColor = "var(--red)";
     modeBadge.style.color = "#fca5a5";
     loadPvpRoundHud();
-    actionBtn.innerText = "✅ SIAP DUEL 1V1";
+    actionBtn.innerText = "✅ SIAP DUEL 1V1 (0/2)";
     sendPeer({ type: "HELLO", name: state.studentName, cmd: state.cmd });
   }
 
@@ -604,7 +647,15 @@ function enterArena() {
     `${state.studentName} (${state.cmd.name})`;
   rerollShop(true);
   renderSeqStrip();
+  if (typeof syncReadyUiAndAlerts === "function") syncReadyUiAndAlerts();
   showScreen("arena");
+
+  if (
+    typeof navigator !== "undefined" &&
+    (navigator.maxTouchPoints > 0 || window.innerWidth <= 950)
+  ) {
+    enterLandscapeFullscreen(false);
+  }
   setTimeout(() => autoOpenShopOnStagePrep(), 220);
 }
 
@@ -632,6 +683,9 @@ function confirmExitToMenu() {
       state.activeStepIdx = -1;
       state.battleBanner = "";
       state.myReady = false;
+      state.partner.ready = false;
+      if (typeof stopReadyAlerts === "function") stopReadyAlerts();
+      document.getElementById("screen-arena")?.classList.remove("is-battling");
       showScreen("menu");
     },
   );
@@ -642,5 +696,8 @@ function returnToMenuAfterEval() {
   state.battleRunId++;
   state.arenaPhase = "PREP";
   state.myReady = false;
+  state.partner.ready = false;
+  if (typeof stopReadyAlerts === "function") stopReadyAlerts();
+  document.getElementById("screen-arena")?.classList.remove("is-battling");
   showScreen("menu");
 }

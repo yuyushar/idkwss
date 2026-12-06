@@ -234,6 +234,10 @@ const SFX = (() => {
     },
     jam: () => tone(160, 0.14, "square", 0.04, 110),
     hit: () => tone(190, 0.09, "sawtooth", 0.055, 80),
+    readyPing: () => {
+      tone(784, 0.08, "triangle", 0.05);
+      tone(1046, 0.14, "sine", 0.055, null, 90);
+    },
     victory: () => {
       [523, 659, 784, 1046].forEach((f, i) =>
         tone(f, 0.14, "triangle", 0.07, null, i * 95),
