@@ -394,6 +394,34 @@ const RECIPES = [
   { id: "APEX_AETHELION", rarity: "LEGENDARY", recommendedFor: null, ingredients: ["PATCH", "SHIELD", "STRIKE", "HOOK", "PULSE"] },
 ];
 
+// Rentang CS selaras Peran Sequential di tiap tingkat kelangkaan
+// Pendukung (kiri) -> Penyerang/Pemicu (tengah) -> Pelindung/Pamungkas (kanan)
+function getPetCsRange(tpl) {
+  const rar = RARITY_CONFIG[tpl.rarity] || RARITY_CONFIG.BASIC;
+  if (tpl.rarity === "BASIC") {
+    if (tpl.id === "PATCH") return [10, 15];
+    if (tpl.id === "STRIKE") return [16, 21];
+    if (tpl.id === "HOOK") return [22, 26];
+    if (tpl.id === "SHIELD") return [27, 30];
+    if (tpl.id === "PULSE") return [31, 35];
+  } else if (tpl.rarity === "RARE") {
+    if (tpl.id === "IRON_BASTION" || tpl.id === "AEGIS_LEVIATHAN") return [36, 44];
+    if (tpl.id === "PLASMA_FENRIR") return [45, 52];
+    if (tpl.id === "STORM_TALON" || tpl.id === "CHRONO_LYNX") return [53, 62];
+  } else if (tpl.rarity === "EPIC") {
+    if (tpl.id === "KERNEL_DRAKE") return [63, 69];
+    if (tpl.id === "SHADOW_HYDRA") return [70, 76];
+    if (tpl.id === "SOLAR_PHOENIX" || tpl.id === "CHRONO_WYRM") return [77, 84];
+  } else if (tpl.rarity === "LEGENDARY") {
+    if (tpl.id === "CELESTIAL_KITSUNE") return [85, 90];
+    if (tpl.id === "ASTRAL_COLOSSUS") return [91, 95];
+    if (tpl.id === "TEMPEST_ROC") return [96, 99];
+    if (tpl.id === "CRIMSON_BEHEMOTH") return [100, 103];
+    return [104, 110];
+  }
+  return [rar.csMin, rar.csMax];
+}
+
 // Rate Shop per Stage (Legendary bisa muncul dengan peluang kecil, kecuali Ultimate 5-Basic)
 function getStageRarityWeights(stageIdx) {
   if (stageIdx <= 0) return { BASIC: 0.84, RARE: 0.15, EPIC: 0.0, LEGENDARY: 0.01 };

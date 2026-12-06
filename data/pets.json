@@ -37,7 +37,11 @@
       "atk": 16,
       "color": "#34d399",
       "sprite": "assets/img/pets/pet_patch.svg",
-      "desc": "Beri +24 Serangan ke Pet urutan berikutnya (#i + 1)."
+      "desc": "Beri +24 Serangan ke Pet urutan berikutnya (#i + 1).",
+      "csRange": [
+        10,
+        15
+      ]
     },
     {
       "id": "SHIELD",
@@ -50,7 +54,11 @@
       "atk": 14,
       "color": "#60a5fa",
       "sprite": "assets/img/pets/pet_shield.svg",
-      "desc": "Beri +28 Perisai ke diri sendiri & Pet sebelumnya (#i - 1)."
+      "desc": "Beri +28 Perisai ke diri sendiri & Pet sebelumnya (#i - 1).",
+      "csRange": [
+        27,
+        30
+      ]
     },
     {
       "id": "STRIKE",
@@ -63,7 +71,11 @@
       "atk": 34,
       "color": "#f87171",
       "sprite": "assets/img/pets/pet_strike.svg",
-      "desc": "Gigitan 34 Serangan. Jika sudah diperkuat, Serangan menjadi 1.5x Kritis!"
+      "desc": "Gigitan 34 Serangan. Jika sudah diperkuat, Serangan menjadi 1.5x Kritis!",
+      "csRange": [
+        16,
+        21
+      ]
     },
     {
       "id": "HOOK",
@@ -76,7 +88,11 @@
       "atk": 24,
       "color": "#c084fc",
       "sprite": "assets/img/pets/pet_hook.svg",
-      "desc": "Serang 24 & picu serangan Pet berikutnya (#i + 1)."
+      "desc": "Serang 24 & picu serangan Pet berikutnya (#i + 1).",
+      "csRange": [
+        22,
+        26
+      ]
     },
     {
       "id": "PULSE",
@@ -89,7 +105,11 @@
       "atk": 22,
       "color": "#fbbf24",
       "sprite": "assets/img/pets/pet_pulse.svg",
-      "desc": "Serangan 22, ditambah +18 untuk tiap Pet aktif di sebelah kirinya."
+      "desc": "Serangan 22, ditambah +18 untuk tiap Pet aktif di sebelah kirinya.",
+      "csRange": [
+        31,
+        35
+      ]
     },
     {
       "id": "IRON_BASTION",
@@ -102,7 +122,11 @@
       "atk": 30,
       "color": "#60a5fa",
       "sprite": "assets/img/pets/pet_shield.svg",
-      "desc": "Serang 30 + beri +32 Perisai & +10 Serangan ke seluruh tim."
+      "desc": "Serang 30 + beri +32 Perisai & +10 Serangan ke seluruh tim.",
+      "csRange": [
+        36,
+        44
+      ]
     },
     {
       "id": "STORM_TALON",
@@ -115,7 +139,11 @@
       "atk": 48,
       "color": "#c084fc",
       "sprite": "assets/img/pets/pet_hook.svg",
-      "desc": "Serang 48 & picu serangan Pet berikutnya (#i + 1)."
+      "desc": "Serang 48 & picu serangan Pet berikutnya (#i + 1).",
+      "csRange": [
+        53,
+        62
+      ]
     },
     {
       "id": "PLASMA_FENRIR",
@@ -128,7 +156,11 @@
       "atk": 58,
       "color": "#fb7185",
       "sprite": "assets/img/pets/pet_plasma.svg",
-      "desc": "Serang 58 & beri +16 Serangan ke seluruh tim."
+      "desc": "Serang 58 & beri +16 Serangan ke seluruh tim.",
+      "csRange": [
+        45,
+        52
+      ]
     },
     {
       "id": "AEGIS_LEVIATHAN",
@@ -141,7 +173,11 @@
       "atk": 36,
       "color": "#38bdf8",
       "sprite": "assets/img/pets/pet_aegis.svg",
-      "desc": "Beri +45 Perisai seluruh tim & picu serangan Pet (#i + 1)."
+      "desc": "Beri +45 Perisai seluruh tim & picu serangan Pet (#i + 1).",
+      "csRange": [
+        36,
+        44
+      ]
     },
     {
       "id": "CHRONO_LYNX",
@@ -154,7 +190,11 @@
       "atk": 40,
       "color": "#a855f7",
       "sprite": "assets/img/pets/pet_lynx.svg",
-      "desc": "Serang 2x (40 Serangan per hantaman) dengan presisi tinggi."
+      "desc": "Serang 2x (40 Serangan per hantaman) dengan presisi tinggi.",
+      "csRange": [
+        53,
+        62
+      ]
     },
     {
       "id": "SOLAR_PHOENIX",
@@ -167,7 +207,11 @@
       "atk": 56,
       "color": "#c084fc",
       "sprite": "assets/img/pets/pet_flux.svg",
-      "desc": "Serangan 56, ditambah +30 untuk tiap Pet aktif di sebelah kirinya."
+      "desc": "Serangan 56, ditambah +30 untuk tiap Pet aktif di sebelah kirinya.",
+      "csRange": [
+        77,
+        84
+      ]
     },
     {
       "id": "SHADOW_HYDRA",
@@ -180,7 +224,11 @@
       "atk": 58,
       "color": "#fb7185",
       "sprite": "assets/img/pets/pet_hydra.svg",
-      "desc": "Menggigit 2x (58 Serangan per hantaman) ke musuh terdepan."
+      "desc": "Menggigit 2x (58 Serangan per hantaman) ke musuh terdepan.",
+      "csRange": [
+        70,
+        76
+      ]
     },
     {
       "id": "CHRONO_WYRM",
@@ -193,7 +241,11 @@
       "atk": 74,
       "color": "#a855f7",
       "sprite": "assets/img/pets/pet_omega.svg",
-      "desc": "Serang SEMUA musuh (74 Area) +35 Perisai tim. Overdrive = 2x!"
+      "desc": "Serang SEMUA musuh (74 Area) +35 Perisai tim. Overdrive = 2x!",
+      "csRange": [
+        77,
+        84
+      ]
     },
     {
       "id": "KERNEL_DRAKE",
@@ -206,7 +258,11 @@
       "atk": 62,
       "color": "#06b6d4",
       "sprite": "assets/img/pets/pet_omega.svg",
-      "desc": "Beri +45 Perisai & +18 Serangan tim, serang 62 & picu #i + 1."
+      "desc": "Beri +45 Perisai & +18 Serangan tim, serang 62 & picu #i + 1.",
+      "csRange": [
+        63,
+        69
+      ]
     },
     {
       "id": "CELESTIAL_KITSUNE",
@@ -219,7 +275,11 @@
       "atk": 55,
       "color": "#34d399",
       "sprite": "assets/img/pets/pet_kitsune.svg",
-      "desc": "[Pendukung Legendaris] Beri +32 Serangan tim & +45 ke (#i+1), plus serang 55."
+      "desc": "[Pendukung Legendaris] Beri +32 Serangan tim & +45 ke (#i+1), plus serang 55.",
+      "csRange": [
+        85,
+        90
+      ]
     },
     {
       "id": "ASTRAL_COLOSSUS",
@@ -232,7 +292,11 @@
       "atk": 55,
       "color": "#38bdf8",
       "sprite": "assets/img/pets/pet_colossus.svg",
-      "desc": "[Pelindung Legendaris] Beri +75 Perisai ke seluruh tim & serang 55."
+      "desc": "[Pelindung Legendaris] Beri +75 Perisai ke seluruh tim & serang 55.",
+      "csRange": [
+        91,
+        95
+      ]
     },
     {
       "id": "CRIMSON_BEHEMOTH",
@@ -245,7 +309,11 @@
       "atk": 110,
       "color": "#f87171",
       "sprite": "assets/img/pets/pet_behemoth.svg",
-      "desc": "[Penyerang Legendaris] Tebasan 110 (2.0x Kritis jika sudah diperkuat!)."
+      "desc": "[Penyerang Legendaris] Tebasan 110 (2.0x Kritis jika sudah diperkuat!).",
+      "csRange": [
+        100,
+        103
+      ]
     },
     {
       "id": "TEMPEST_ROC",
@@ -258,7 +326,11 @@
       "atk": 74,
       "color": "#c084fc",
       "sprite": "assets/img/pets/pet_roc.svg",
-      "desc": "[Pemicu Legendaris] Serang 74 & picu 2 Pet berikutnya (#i+1 & #i+2)!"
+      "desc": "[Pemicu Legendaris] Serang 74 & picu 2 Pet berikutnya (#i+1 & #i+2)!",
+      "csRange": [
+        96,
+        99
+      ]
     },
     {
       "id": "ASTRAL_SIMURGH",
@@ -271,7 +343,11 @@
       "atk": 82,
       "color": "#fbbf24",
       "sprite": "assets/img/pets/pet_simurgh.svg",
-      "desc": "[Pamungkas Legendaris] Serangan 82 + tambahan +45 per Pet di sebelah kirinya!"
+      "desc": "[Pamungkas Legendaris] Serangan 82 + tambahan +45 per Pet di sebelah kirinya!",
+      "csRange": [
+        104,
+        110
+      ]
     },
     {
       "id": "CHRONO_BAHAMUT",
@@ -284,7 +360,11 @@
       "atk": 105,
       "color": "#f59e0b",
       "sprite": "assets/img/pets/pet_bahamut.svg",
-      "desc": "[Area Legendaris] Serang SEMUA musuh (105) +50 Perisai & +22 Serangan tim!"
+      "desc": "[Area Legendaris] Serang SEMUA musuh (105) +50 Perisai & +22 Serangan tim!",
+      "csRange": [
+        104,
+        110
+      ]
     },
     {
       "id": "APEX_AETHELION",
@@ -297,7 +377,11 @@
       "atk": 160,
       "color": "#fde047",
       "sprite": "assets/img/pets/pet_aethelion.svg",
-      "desc": "[SINTESIS 5-DASAR] +120 Perisai + Serang SEMUA musuh 160 x2 (2x lagi saat Overdrive)!"
+      "desc": "[SINTESIS 5-DASAR] +120 Perisai + Serang SEMUA musuh 160 x2 (2x lagi saat Overdrive)!",
+      "csRange": [
+        104,
+        110
+      ]
     }
   ]
 }

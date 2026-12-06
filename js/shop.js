@@ -325,6 +325,10 @@ function renderShop() {
       const isManualTracked = state.trackedPetIds.includes(item.id);
       const isTracked = isTrackedTarget || isDirectIng || isSubIng || isManualTracked;
       const rar = RARITY_CONFIG[item.rarity] || RARITY_CONFIG.BASIC;
+      const [cMin, cMax] =
+        typeof getPetCsRange === "function"
+          ? getPetCsRange(item)
+          : [rar.csMin, rar.csMax];
       const rarCls = `rarity-${(item.rarity || "BASIC").toLowerCase()}`;
       const ownedCount = getOwnedPetCount(item.id);
 
@@ -345,7 +349,7 @@ function renderShop() {
                 <img src="${item.sprite}" alt="${item.name}" class="pet-thumb" />
                 <div>
                   <strong style="color:${item.color}; display:block; font-size:0.88rem;">${item.name}</strong>
-                  <span style="font-size:0.66rem; font-weight:800; color:${rar.color};">${rar.label} • CS ${rar.csMin}-${rar.csMax}</span>
+                  <span style="font-size:0.66rem; font-weight:800; color:${rar.color};">${rar.label} • CS ${cMin}-${cMax}</span>
                 </div>
               </div>
               <span style="color:var(--gold); font-weight:800;">💰 ${item.cost}</span>
@@ -450,6 +454,10 @@ function renderRecipeCard(
         ? state.partner.cmd
         : null;
   const rar = RARITY_CONFIG[rec.rarity] || RARITY_CONFIG.RARE;
+  const [cMin, cMax] =
+    typeof getPetCsRange === "function"
+      ? getPetCsRange(resultPet)
+      : [rar.csMin, rar.csMax];
 
   const rarCls = `rarity-${(rec.rarity || "RARE").toLowerCase()}`;
   const cardClasses = ["recipe-card", rarCls];
@@ -467,7 +475,7 @@ function renderRecipeCard(
           <img src="${resultPet.sprite}" alt="${resultPet.name}" class="pet-thumb" />
           <div style="min-width:0;">
             <strong style="font-size:0.95rem; color:${resultPet.color};">${resultPet.name}</strong>
-            <span style="font-size:0.68rem; font-weight:800; color:${rar.color}; background:#090e1a; padding:2px 7px; border-radius:5px; margin-left:4px; display:inline-block;">${rar.label} • ${resultPet.role} (CS ${rar.csMin}-${rar.csMax})</span>
+            <span style="font-size:0.68rem; font-weight:800; color:${rar.color}; background:#090e1a; padding:2px 7px; border-radius:5px; margin-left:4px; display:inline-block;">${rar.label} • ${resultPet.role} (CS ${cMin}-${cMax})</span>
             ${
               showRecBadge && ownerCmd
                 ? `<span style="font-size:0.68rem; background:rgba(56,189,248,0.16); border:1px solid ${ownerCmd.color}; color:${ownerCmd.color}; padding:2px 7px; border-radius:5px; margin-left:4px; display:inline-block;">★ Rekomendasi ${ownerCmd.name}</span>`
@@ -663,6 +671,56 @@ function renderArenaButtonsState() {
   if (btnRecipe) btnRecipe.disabled = locked;
 }
 
+function getSequentialComboBadge(lineup, idx, isDisc, isJam) {
+  if (isDisc || isJam) return "";
+  const u = lineup[idx];
+  if (!u) return "";
+
+  const leftActive = lineup
+    .slice(0, idx)
+    .filter((a) => a !== null);
+  const nextPet = lineup[idx + 1] || null;
+  const prevPet = idx > 0 ? lineup[idx - 1] : null;
+  const hasBufferLeft = leftActive.some((a) =>
+    ["PATCH", "IRON_BASTION", "PLASMA_FENRIR", "KERNEL_DRAKE", "CELESTIAL_KITSUNE", "CHRONO_BAHAMUT"].includes(
+      a.rawId,
+    ),
+  );
+
+  if (u.rawId === "PATCH") {
+    return nextPet
+      ? `<span class="seq-combo-pill ok">🔗 +24 SRG ➔ #${idx + 2}</span>`
+      : `<span class="seq-combo-pill warn">⚠ Butuh Pet #${idx + 2}</span>`;
+  }
+  if (u.rawId === "CELESTIAL_KITSUNE") {
+    return nextPet
+      ? `<span class="seq-combo-pill ok">🔗 +77 SRG ➔ #${idx + 2}</span>`
+      : `<span class="seq-combo-pill ok">🔗 +32 SRG Tim</span>`;
+  }
+  if (u.rawId === "SHIELD") {
+    return prevPet
+      ? `<span class="seq-combo-pill ok">🔗 Perisai ➔ #${idx}</span>`
+      : `<span class="seq-combo-pill warn">⚠ Butuh Pet Kiri</span>`;
+  }
+  if (u.rawId === "STRIKE" || u.rawId === "CRIMSON_BEHEMOTH") {
+    return hasBufferLeft
+      ? `<span class="seq-combo-pill ok">🔗 Kritis Siap!</span>`
+      : "";
+  }
+  if (["HOOK", "STORM_TALON", "AEGIS_LEVIATHAN", "KERNEL_DRAKE", "TEMPEST_ROC"].includes(u.rawId)) {
+    return nextPet
+      ? `<span class="seq-combo-pill ok">🔗 Picu ➔ #${idx + 2}</span>`
+      : `<span class="seq-combo-pill warn">⚠ Butuh Pet #${idx + 2}</span>`;
+  }
+  if (["PULSE", "SOLAR_PHOENIX", "ASTRAL_SIMURGH"].includes(u.rawId)) {
+    const perLeft = u.rawId === "ASTRAL_SIMURGH" ? 45 : u.rawId === "SOLAR_PHOENIX" ? 30 : 18;
+    return leftActive.length > 0
+      ? `<span class="seq-combo-pill ok">🔗 +${leftActive.length * perLeft} SRG (${leftActive.length} kiri)</span>`
+      : `<span class="seq-combo-pill warn">⚠ Lebih kuat di kanan</span>`;
+  }
+  return "";
+}
+
 function renderSeqStrip() {
   const strip = document.getElementById("seqStrip");
   const locked = state.arenaPhase === "BATTLE" || state.myReady;
@@ -708,7 +766,7 @@ function renderSeqStrip() {
                 ? `<span style="font-size:0.64rem; color:#fca5a5; font-weight:800;">⛔ TERPUTUS</span>`
                 : isJam
                   ? `<span style="font-size:0.64rem; color:#fca5a5; font-weight:800;">⚠ MACET</span>`
-                  : ""
+                  : getSequentialComboBadge(state.lineup, i, isDisc, isJam)
             }
           </div>
         </div>

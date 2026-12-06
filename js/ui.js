@@ -416,9 +416,9 @@ const TUTORIAL_STEPS = [
   },
   {
     zoneId: "tutUiStrip",
-    title: "Alur 2: Barisan Rapat & Urutkan CS",
-    materiLink: "Konsep: Sequential & Bubble Sort",
-    desc: "Susun Pet rapat mulai dari #1 tanpa slot kosong (Pet di belakang slot kosong menjadi TERPUTUS). Urutkan CS Kecil ➔ Besar memakai tombol ⇄ agar Pet tidak MACET.",
+    title: "Alur 2: Bubble Sort CS ➔ Kombo Sequential Aktif!",
+    materiLink: "Konsep: Bubble Sort Selaras Alur Sequential",
+    desc: "Susun Pet rapat dari #1 tanpa slot kosong lalu urutkan CS Kecil ➔ Besar memakai tombol ⇄. Nilai CS tiap peran sudah selaras (Pendukung kecil di kiri, Penyerang/Pemicu di tengah, Pamungkas besar di kanan), sehingga saat CS terurut Bubble Sort, kombo Sequential langsung aktif!",
   },
   {
     zoneId: "tutUiOverdrive",
@@ -535,11 +535,17 @@ function pickCommander(id) {
 // MASUK ARENA & INSTANSI PET (CS DIBATASI SESUAI KELANGKAAN)
 // =========================================================
 function createPetInstance(tpl, forcedCs = null) {
-  const rar = RARITY_CONFIG[tpl.rarity] || RARITY_CONFIG.BASIC;
+  const [csMin, csMax] =
+    typeof getPetCsRange === "function"
+      ? getPetCsRange(tpl)
+      : [
+          (RARITY_CONFIG[tpl.rarity] || RARITY_CONFIG.BASIC).csMin,
+          (RARITY_CONFIG[tpl.rarity] || RARITY_CONFIG.BASIC).csMax,
+        ];
   const rawCs =
     forcedCs !== null
       ? forcedCs
-      : Math.floor(Math.random() * (rar.csMax - rar.csMin + 1)) + rar.csMin;
+      : Math.floor(Math.random() * (csMax - csMin + 1)) + csMin;
 
   const csMod = state.cmd.aura.csMod || 0;
   const finalCs = Math.max(5, rawCs + csMod);
@@ -604,12 +610,13 @@ function enterArena() {
   if (state.gameMode === "PVP") baseCoins = 16;
   state.coins = baseCoins + (state.cmd.aura.starterCoins || 0);
 
-  // 2 Starter Pet Dasar dengan CS terbalik (32 > 14) agar langsung belajar mengurutkan & Overdrive
+  // 2 Starter Pet Dasar dengan posisi awal terbalik (#1 Fangbyte CS 20 > #2 Patchkit CS 12)
+  // Begitu ditukar 1x (Bubble Sort), urutan menjadi #1 Patchkit -> #2 Fangbyte (Kombo Sequential langsung aktif!)
   const pPatch = PET_CATALOG.find((p) => p.id === "PATCH");
   const pStrike = PET_CATALOG.find((p) => p.id === "STRIKE");
   state.lineup = [
-    createPetInstance(pPatch, 32),
-    createPetInstance(pStrike, 14),
+    createPetInstance(pStrike, 20),
+    createPetInstance(pPatch, 12),
     null,
     null,
     null,
