@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <radialGradient id="novaGlow" cx="50%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="60%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#dc2626" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="novaGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="54" r="46" fill="url(#novaGlow)" opacity="0.55"/>
+  <!-- Blazing Solar Wings -->
+  <path d="M48 56 L8 22 L20 56 L12 72 L46 72 Z" fill="url(#novaGold)" stroke="#fef08a" stroke-width="2"/>
+  <path d="M72 56 L112 22 L100 56 L108 72 L74 72 Z" fill="url(#novaGold)" stroke="#fef08a" stroke-width="2"/>
+  <!-- Armored Valiant Torso -->
+  <path d="M44 44 L76 44 L70 92 L50 92 Z" fill="#7c2d12" stroke="#fde047" stroke-width="2.5"/>
+  <polygon points="60,50 70,62 60,76 50,62" fill="#38bdf8" stroke="#fef08a" stroke-width="2"/>
+  <!-- Crowned Dragon Helm -->
+  <polygon points="46,42 40,22 52,32 60,14 68,32 80,22 74,42" fill="url(#novaGold)" stroke="#fef08a" stroke-width="2"/>
+  <rect x="50" y="34" width="20" height="6" rx="2" fill="#0f172a"/>
+  <circle cx="55" cy="37" r="2.2" fill="#fef08a"/>
+  <circle cx="65" cy="37" r="2.2" fill="#fef08a"/>
+</svg>

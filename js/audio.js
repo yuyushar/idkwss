@@ -15,7 +15,7 @@ const AudioCore = (() => {
       const AC = window.AudioContext || window.webkitAudioContext;
       ctx = new AC();
       bgmGain = ctx.createGain();
-      bgmGain.gain.setValueAtTime(state.soundMuted ? 0 : 0.18, ctx.currentTime);
+      bgmGain.gain.setValueAtTime(state.soundMuted ? 0 : 0.52, ctx.currentTime);
       bgmGain.connect(ctx.destination);
     }
     if (ctx && ctx.state === "suspended") {
@@ -70,11 +70,11 @@ const AudioCore = (() => {
     if (state.soundMuted) return;
     if (currentMood === "ambient") {
       const chord = AMBIENT_CHORDS[stepIdx % AMBIENT_CHORDS.length];
-      chord.forEach((f) => playBgmNote(f, 3.6, "sine", 0.06, 750, 0.8));
+      chord.forEach((f) => playBgmNote(f, 3.6, "sine", 0.11, 880, 0.7));
       const chime = chord[Math.floor(Math.random() * chord.length)] * 2;
       setTimeout(() => {
         if (currentMood === "ambient" && !state.soundMuted) {
-          playBgmNote(chime, 1.8, "triangle", 0.025, 1300, 0.12);
+          playBgmNote(chime, 1.8, "triangle", 0.055, 1450, 0.12);
         }
       }, 1100);
       stepIdx++;
@@ -83,12 +83,12 @@ const AudioCore = (() => {
       const beat = stepIdx % 4;
       const pat = FOCUS_PATTERN[bar];
       if (beat === 0 || beat === 2) {
-        playBgmNote(pat.bass, 0.75, "triangle", 0.085, 520, 0.03);
+        playBgmNote(pat.bass, 0.75, "triangle", 0.145, 620, 0.03);
       }
       const note = pat.arp[beat];
-      playBgmNote(note, 0.55, "sine", 0.055, 1400, 0.02);
+      playBgmNote(note, 0.55, "sine", 0.1, 1550, 0.02);
       if (beat === 3) {
-        playBgmNote(pat.arp[1] * 2, 0.35, "sine", 0.028, 1600, 0.02);
+        playBgmNote(pat.arp[1] * 2, 0.35, "sine", 0.06, 1750, 0.02);
       }
       stepIdx++;
     }
@@ -134,7 +134,7 @@ const AudioCore = (() => {
   function setMuted(muted) {
     ensureCtx();
     if (bgmGain && ctx) {
-      bgmGain.gain.setTargetAtTime(muted ? 0 : 0.18, ctx.currentTime, 0.08);
+      bgmGain.gain.setTargetAtTime(muted ? 0 : 0.52, ctx.currentTime, 0.08);
     }
     if (muted) {
       if (bgmTimer) {
@@ -172,7 +172,8 @@ const SFX = (() => {
     if (slideTo) {
       osc.frequency.exponentialRampToValueAtTime(slideTo, start + dur);
     }
-    gain.gain.setValueAtTime(vol, start);
+    const boostedVol = Math.min(0.38, vol * 2.6);
+    gain.gain.setValueAtTime(boostedVol, start);
     gain.gain.exponentialRampToValueAtTime(0.001, start + dur);
     osc.connect(gain);
     gain.connect(c.destination);

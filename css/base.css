@@ -28,6 +28,14 @@ body {
   overflow-x: hidden;
 }
 
+@media (min-width: 769px), (min-width: 640px) and (orientation: landscape) {
+  body.arena-no-scroll {
+    height: 100dvh;
+    max-height: 100dvh;
+    overflow: hidden;
+  }
+}
+
 .screen {
   display: none;
   flex: 1;
@@ -169,7 +177,7 @@ select:focus {
 
 .eval-intro-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 10px;
   margin-bottom: 20px;
   text-align: left;
@@ -204,34 +212,39 @@ code {
   font-family: monospace;
 }
 
-/* CUSTOM ART-STYLED TOAST NOTIFICATIONS */
+/* CUSTOM ART-STYLED TOAST NOTIFICATIONS (TOP-CENTER CLICK-THROUGH PILL) */
 .toast-stack {
   position: fixed;
-  top: 16px;
-  right: 16px;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
   z-index: 200;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  max-width: 360px;
+  align-items: center;
+  gap: 6px;
+  max-width: min(92vw, 460px);
   pointer-events: none;
 }
 
 .cyber-toast {
-  pointer-events: auto;
-  background: linear-gradient(135deg, #0f172a, #172542);
-  border: 2px solid var(--accent);
-  border-left-width: 6px;
-  border-radius: 10px;
-  padding: 11px 14px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+  pointer-events: none;
+  background: rgba(12, 20, 38, 0.92);
+  backdrop-filter: blur(6px);
+  border: 1.5px solid var(--accent);
+  border-left-width: 5px;
+  border-radius: 999px;
+  padding: 6px 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
   color: var(--text);
-  font-size: 0.83rem;
+  font-size: 0.78rem;
+  font-weight: 600;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  animation: toastIn 0.2s ease-out;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+  animation: toastIn 0.18s ease-out;
 }
 
 .cyber-toast.warn {
@@ -249,10 +262,10 @@ code {
 @keyframes toastIn {
   from {
     opacity: 0;
-    transform: translateX(22px);
+    transform: translateY(-10px);
   }
   to {
     opacity: 1;
-    transform: translateX(0);
+    transform: translateY(0);
   }
 }

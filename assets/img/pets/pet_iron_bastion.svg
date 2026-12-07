@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="ironDome" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e2e8f0"/>
+      <stop offset="55%" stop-color="#64748b"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="60" cy="108" rx="40" ry="6" fill="rgba(56,189,248,0.3)"/>
+  <!-- Steel Legs -->
+  <rect x="26" y="84" width="14" height="20" rx="4" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="44" y="86" width="14" height="20" rx="4" fill="#475569" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="64" y="86" width="14" height="20" rx="4" fill="#475569" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="80" y="84" width="14" height="20" rx="4" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+  <!-- Spikes on Fortress Shell -->
+  <polygon points="38,38 30,22 48,34" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.5"/>
+  <polygon points="60,30 60,12 68,30 52,30" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.5"/>
+  <polygon points="82,38 90,22 72,34" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.5"/>
+  <!-- Heavy Steel Dome -->
+  <path d="M18,82 Q22,30 60,28 Q98,30 102,82 Z" fill="url(#ironDome)" stroke="#e2e8f0" stroke-width="2.5"/>
+  <polygon points="60,36 78,52 72,74 48,74 42,52" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
+  <rect x="16" y="77" width="88" height="11" rx="4" fill="#1e3a8a" stroke="#7dd3fc" stroke-width="2"/>
+  <!-- Armored Head with Cyber Visor -->
+  <rect x="86" y="52" width="28" height="22" rx="8" fill="#475569" stroke="#e2e8f0" stroke-width="2"/>
+  <rect x="96" y="58" width="15" height="6" rx="2" fill="#38bdf8"/>
+</svg>

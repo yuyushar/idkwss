@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="pwCore" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#67e8f9"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="60" cy="102" rx="30" ry="7" fill="#020617" opacity="0.5"/>
+  <!-- Energy wings -->
+  <path d="M42 56 L14 34 L24 62 L44 68 Z" fill="#0ea5e9" stroke="#bae6fd" stroke-width="2"/>
+  <path d="M78 56 L106 34 L96 62 L76 68 Z" fill="#0ea5e9" stroke="#bae6fd" stroke-width="2"/>
+  <!-- Body -->
+  <ellipse cx="60" cy="64" rx="22" ry="26" fill="url(#pwCore)" stroke="#bae6fd" stroke-width="2.2"/>
+  <!-- Glowing + Cross / Pulse Seal -->
+  <rect x="56" y="58" width="8" height="20" rx="2" fill="#34d399"/>
+  <rect x="50" y="64" width="20" height="8" rx="2" fill="#34d399"/>
+  <!-- Owl Head & Halo -->
+  <circle cx="60" cy="24" r="14" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5 3"/>
+  <circle cx="60" cy="38" r="16" fill="#0284c7" stroke="#bae6fd" stroke-width="2"/>
+  <circle cx="53" cy="37" r="4.5" fill="#e0f2fe"/>
+  <circle cx="67" cy="37" r="4.5" fill="#e0f2fe"/>
+  <circle cx="53" cy="37" r="2" fill="#0f172a"/>
+  <circle cx="67" cy="37" r="2" fill="#0f172a"/>
+  <polygon points="60,41 56,47 64,47" fill="#fbbf24"/>
+</svg>

@@ -1,24 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
   <defs>
-    <radialGradient id="phxG" cx="50%" cy="45%" r="50%">
-      <stop offset="0%" stop-color="#f5d0fe"/>
-      <stop offset="100%" stop-color="#7c3aed"/>
+    <radialGradient id="sunHalo" cx="50%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#fef08a" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#ea580c" stop-opacity="0"/>
     </radialGradient>
+    <linearGradient id="solarBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="50%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#dc2626"/>
+    </linearGradient>
   </defs>
-  <ellipse cx="60" cy="108" rx="32" ry="6" fill="rgba(0,0,0,0.45)"/>
-  <!-- Phoenix Wings -->
-  <path d="M44,56 Q6,18 12,64 Q26,58 40,68 Z" fill="#8b5cf6" stroke="#ede9fe" stroke-width="2"/>
-  <path d="M76,56 Q114,18 108,64 Q94,58 80,68 Z" fill="#8b5cf6" stroke="#ede9fe" stroke-width="2"/>
-  <!-- Flowing Tail Plumage -->
-  <polygon points="50,82 36,106 60,96 84,106 70,82" fill="#a855f7" stroke="#fde047" stroke-width="1.5"/>
-  <!-- Talons -->
-  <path d="M50,84 L47,103 M47,103 L42,106 M47,103 L52,106" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
-  <path d="M70,84 L73,103 M73,103 L68,106 M73,103 L78,106" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
-  <!-- Phoenix Body & Crested Head -->
-  <ellipse cx="60" cy="64" rx="18" ry="23" fill="url(#phxG)" stroke="#f5f3ff" stroke-width="2"/>
-  <polygon points="60,10 68,26 60,22 52,26" fill="#fbbf24"/>
-  <circle cx="60" cy="36" r="14" fill="#a855f7" stroke="#f5f3ff" stroke-width="2"/>
-  <polygon points="60,36 74,40 60,46" fill="#fbbf24"/>
-  <circle cx="55" cy="34" r="3" fill="#fef08a"/>
-  <circle cx="65" cy="34" r="3" fill="#fef08a"/>
+  <circle cx="60" cy="52" r="46" fill="url(#sunHalo)"/>
+  <ellipse cx="60" cy="109" rx="32" ry="5.5" fill="rgba(234,88,12,0.4)"/>
+  <!-- Blazing Flame Wings -->
+  <path d="M44,58 L6,18 L18,46 L6,56 L26,64 L16,74 L42,72 Z" fill="#ea580c" stroke="#fef08a" stroke-width="2"/>
+  <path d="M76,58 L114,18 L102,46 L114,56 L94,64 L104,74 L78,72 Z" fill="#ea580c" stroke="#fef08a" stroke-width="2"/>
+  <path d="M40,56 L18,30 L26,56 Z" fill="#fde047"/>
+  <path d="M80,56 L102,30 L94,56 Z" fill="#fde047"/>
+  <!-- Fiery Phoenix Tail Plumes -->
+  <path d="M52,82 L36,108 L52,96 L60,112 L68,96 L84,108 L68,82 Z" fill="#dc2626" stroke="#fde047" stroke-width="1.8"/>
+  <!-- Golden Talons -->
+  <path d="M51,84 L48,101 M70,84 L73,101" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>
+  <!-- Solar Body & Flame Crown -->
+  <ellipse cx="60" cy="64" rx="17" ry="22" fill="url(#solarBody)" stroke="#fef9c3" stroke-width="2"/>
+  <polygon points="60,6 67,24 76,16 69,30 51,30 44,16 53,24" fill="#fde047" stroke="#ea580c" stroke-width="1.4"/>
+  <circle cx="60" cy="38" r="14" fill="#f97316" stroke="#fef9c3" stroke-width="2"/>
+  <polygon points="60,38 75,42 60,47" fill="#fef08a"/>
+  <circle cx="55" cy="35" r="3" fill="#fff"/>
+  <circle cx="66" cy="35" r="3" fill="#fff"/>
+  <circle cx="55" cy="35" r="1.4" fill="#dc2626"/>
+  <circle cx="66" cy="35" r="1.4" fill="#dc2626"/>
 </svg>

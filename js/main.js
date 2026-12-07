@@ -2,7 +2,6 @@
 // APPLICATION BOOTSTRAP
 // =========================================================
 
-document.getElementById("sheetsUrlInput").value = state.sheetsUrl;
 requestAnimationFrame(renderLoop);
 
 const nameInputEl = document.getElementById("inputStudentName");

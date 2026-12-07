@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="rapBody" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0369a1"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="60" cy="102" rx="32" ry="7" fill="#020617" opacity="0.5"/>
+  <!-- Tail lightning -->
+  <path d="M22 68 L42 62 L38 72 L16 82 Z" fill="#0ea5e9" stroke="#7dd3fc" stroke-width="1.5"/>
+  <!-- Sleek raptor torso -->
+  <path d="M36 60 Q52 44 74 52 L68 82 L42 78 Z" fill="url(#rapBody)" stroke="#7dd3fc" stroke-width="2"/>
+  <!-- Electric crest & neck -->
+  <path d="M62 52 L82 28 L98 34 L86 48 L72 58 Z" fill="#0284c7" stroke="#bae6fd" stroke-width="2"/>
+  <path d="M66 36 L76 20 L80 34 Z" fill="#fde047"/>
+  <path d="M56 44 L66 28 L70 42 Z" fill="#38bdf8"/>
+  <!-- Visor eye -->
+  <polygon points="82,35 93,37 89,41 80,39" fill="#fde047"/>
+  <!-- Claws -->
+  <path d="M72 64 L88 68 L82 74" fill="none" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/>
+  <path d="M46 78 L42 96 M56 80 L58 96" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+  <!-- Lightning bolt accent -->
+  <polygon points="56,54 48,66 56,66 50,76 64,62 56,62" fill="#fde047"/>
+</svg>

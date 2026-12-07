@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="kDrake" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#a5f3fc"/>
+      <stop offset="55%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="60" cy="108" rx="36" ry="6" fill="rgba(6,182,212,0.35)"/>
+  <!-- Cyber Crystal Wings -->
+  <polygon points="44,58 6,24 18,64 42,70" fill="#0891b2" stroke="#a5f3fc" stroke-width="2"/>
+  <polygon points="76,58 114,24 102,64 78,70" fill="#0891b2" stroke="#a5f3fc" stroke-width="2"/>
+  <polygon points="40,56 18,36 24,58" fill="#34d399" opacity="0.8"/>
+  <polygon points="80,56 102,36 96,58" fill="#34d399" opacity="0.8"/>
+  <!-- Tail with Crystal Tip -->
+  <path d="M38,80 Q14,88 18,100 Q28,94 42,88 Z" fill="#0e7490" stroke="#67e8f9" stroke-width="1.5"/>
+  <!-- Legs -->
+  <rect x="42" y="84" width="10" height="20" rx="4" fill="#0e7490" stroke="#a5f3fc" stroke-width="1.5"/>
+  <rect x="68" y="84" width="10" height="20" rx="4" fill="#0e7490" stroke="#a5f3fc" stroke-width="1.5"/>
+  <!-- Wyvern Body & Core Crystal -->
+  <ellipse cx="60" cy="68" rx="20" ry="20" fill="url(#kDrake)" stroke="#ecfeff" stroke-width="2"/>
+  <polygon points="60,55 69,68 60,81 51,68" fill="#34d399" stroke="#ecfeff" stroke-width="2"/>
+  <!-- Regal Horned Head -->
+  <polygon points="46,24 38,8 54,20" fill="#67e8f9"/>
+  <polygon points="74,24 82,8 66,20" fill="#67e8f9"/>
+  <polygon points="60,12 66,24 54,24" fill="#34d399"/>
+  <polygon points="44,36 60,22 76,36 72,52 48,52" fill="url(#kDrake)" stroke="#ecfeff" stroke-width="2"/>
+  <circle cx="53" cy="38" r="3.2" fill="#fef08a"/>
+  <circle cx="67" cy="38" r="3.2" fill="#fef08a"/>
+</svg>

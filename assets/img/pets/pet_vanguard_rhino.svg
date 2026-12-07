@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="rhinoBody" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <linearGradient id="rhinoArmor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e2e8f0"/>
+      <stop offset="100%" stop-color="#64748b"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="60" cy="102" rx="34" ry="8" fill="#020617" opacity="0.55"/>
+  <!-- Armored body -->
+  <rect x="24" y="48" width="60" height="36" rx="14" fill="url(#rhinoBody)" stroke="#7dd3fc" stroke-width="2.5"/>
+  <!-- Shoulder shield plates -->
+  <path d="M36 46 L68 42 L74 66 L32 68 Z" fill="url(#rhinoArmor)" stroke="#38bdf8" stroke-width="2"/>
+  <rect x="30" y="78" width="12" height="16" rx="4" fill="#1e40af" stroke="#7dd3fc" stroke-width="1.5"/>
+  <rect x="64" y="78" width="12" height="16" rx="4" fill="#1e40af" stroke="#7dd3fc" stroke-width="1.5"/>
+  <!-- Head & Cyber Horn -->
+  <path d="M68 44 L98 52 L96 74 L68 74 Z" fill="url(#rhinoArmor)" stroke="#bae6fd" stroke-width="2"/>
+  <path d="M90 52 L110 28 L100 58 Z" fill="#38bdf8" stroke="#e0f2fe" stroke-width="2"/>
+  <path d="M78 46 L86 33 L88 49 Z" fill="#7dd3fc"/>
+  <!-- Visor -->
+  <rect x="78" y="54" width="14" height="6" rx="2" fill="#020617"/>
+  <rect x="81" y="55.5" width="9" height="3" rx="1" fill="#38bdf8"/>
+  <!-- Shield emblem -->
+  <polygon points="51,50 61,55 59,65 51,69 43,65 41,55" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="1.5"/>
+</svg>

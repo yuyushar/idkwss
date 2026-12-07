@@ -1,31 +1,5 @@
 {
-  "rarityConfig": {
-    "BASIC": {
-      "label": "DASAR",
-      "color": "#94a3b8",
-      "csMin": 10,
-      "csMax": 35
-    },
-    "RARE": {
-      "label": "LANGKA",
-      "color": "#38bdf8",
-      "csMin": 36,
-      "csMax": 62
-    },
-    "EPIC": {
-      "label": "EPIK",
-      "color": "#a855f7",
-      "csMin": 63,
-      "csMax": 84
-    },
-    "LEGENDARY": {
-      "label": "LEGENDARIS",
-      "color": "#f59e0b",
-      "csMin": 85,
-      "csMax": 110
-    }
-  },
-  "pets": [
+  "PET_CATALOG": [
     {
       "id": "PATCH",
       "name": "Patchkit",
@@ -37,11 +11,7 @@
       "atk": 16,
       "color": "#34d399",
       "sprite": "assets/img/pets/pet_patch.svg",
-      "desc": "Beri +24 Serangan ke Pet urutan berikutnya (#i + 1).",
-      "csRange": [
-        10,
-        15
-      ]
+      "desc": "Beri +24 Serangan ke Pet pada Aksi berikutnya."
     },
     {
       "id": "SHIELD",
@@ -54,11 +24,7 @@
       "atk": 14,
       "color": "#60a5fa",
       "sprite": "assets/img/pets/pet_shield.svg",
-      "desc": "Beri +28 Perisai ke diri sendiri & Pet sebelumnya (#i - 1).",
-      "csRange": [
-        27,
-        30
-      ]
+      "desc": "Beri +28 Perisai ke diri sendiri & Pet pada Aksi sebelumnya."
     },
     {
       "id": "STRIKE",
@@ -71,11 +37,7 @@
       "atk": 34,
       "color": "#f87171",
       "sprite": "assets/img/pets/pet_strike.svg",
-      "desc": "Gigitan 34 Serangan. Jika sudah diperkuat, Serangan menjadi 1.5x Kritis!",
-      "csRange": [
-        16,
-        21
-      ]
+      "desc": "Gigitan 34 Serangan. Jika sudah diperkuat di Aksi sebelumnya, menjadi 1.5x Kritis!"
     },
     {
       "id": "HOOK",
@@ -88,11 +50,7 @@
       "atk": 24,
       "color": "#c084fc",
       "sprite": "assets/img/pets/pet_hook.svg",
-      "desc": "Serang 24 & picu serangan Pet berikutnya (#i + 1).",
-      "csRange": [
-        22,
-        26
-      ]
+      "desc": "Serang 24 & picu serangan Pet pada Aksi berikutnya."
     },
     {
       "id": "PULSE",
@@ -105,11 +63,7 @@
       "atk": 22,
       "color": "#fbbf24",
       "sprite": "assets/img/pets/pet_pulse.svg",
-      "desc": "Serangan 22, ditambah +18 untuk tiap Pet aktif di sebelah kirinya.",
-      "csRange": [
-        31,
-        35
-      ]
+      "desc": "Serangan 22, ditambah +18 untuk tiap Aksi aktif sebelum giliran ini."
     },
     {
       "id": "IRON_BASTION",
@@ -121,12 +75,8 @@
       "hp": 230,
       "atk": 30,
       "color": "#60a5fa",
-      "sprite": "assets/img/pets/pet_shield.svg",
-      "desc": "Serang 30 + beri +32 Perisai & +10 Serangan ke seluruh tim.",
-      "csRange": [
-        36,
-        44
-      ]
+      "sprite": "assets/img/pets/pet_iron_bastion.svg",
+      "desc": "Serang 30 + beri +32 Perisai & +10 Serangan ke seluruh tim."
     },
     {
       "id": "STORM_TALON",
@@ -137,13 +87,9 @@
       "cost": 5,
       "hp": 185,
       "atk": 48,
-      "color": "#c084fc",
-      "sprite": "assets/img/pets/pet_hook.svg",
-      "desc": "Serang 48 & picu serangan Pet berikutnya (#i + 1).",
-      "csRange": [
-        53,
-        62
-      ]
+      "color": "#60a5fa",
+      "sprite": "assets/img/pets/pet_storm_talon.svg",
+      "desc": "Serang 48 & picu serangan Pet pada Aksi berikutnya."
     },
     {
       "id": "PLASMA_FENRIR",
@@ -156,11 +102,7 @@
       "atk": 58,
       "color": "#fb7185",
       "sprite": "assets/img/pets/pet_plasma.svg",
-      "desc": "Serang 58 & beri +16 Serangan ke seluruh tim.",
-      "csRange": [
-        45,
-        52
-      ]
+      "desc": "Serang 58 & beri +16 Serangan ke seluruh tim."
     },
     {
       "id": "AEGIS_LEVIATHAN",
@@ -173,11 +115,7 @@
       "atk": 36,
       "color": "#38bdf8",
       "sprite": "assets/img/pets/pet_aegis.svg",
-      "desc": "Beri +45 Perisai seluruh tim & picu serangan Pet (#i + 1).",
-      "csRange": [
-        36,
-        44
-      ]
+      "desc": "Beri +45 Perisai seluruh tim & picu serangan Aksi berikutnya."
     },
     {
       "id": "CHRONO_LYNX",
@@ -190,11 +128,46 @@
       "atk": 40,
       "color": "#a855f7",
       "sprite": "assets/img/pets/pet_lynx.svg",
-      "desc": "Serang 2x (40 Serangan per hantaman) dengan presisi tinggi.",
-      "csRange": [
-        53,
-        62
-      ]
+      "desc": "Serang 2x (40 Serangan per hantaman) dengan presisi tinggi."
+    },
+    {
+      "id": "VANGUARD_RHINO",
+      "name": "Vanguard Rhino",
+      "species": "Badak Baja",
+      "rarity": "RARE",
+      "role": "Pelindung",
+      "cost": 5,
+      "hp": 255,
+      "atk": 38,
+      "color": "#38bdf8",
+      "sprite": "assets/img/pets/pet_vanguard_rhino.svg",
+      "desc": "Beri +50 Perisai ke diri & Aksi sebelumnya, lalu serang 38."
+    },
+    {
+      "id": "VOLTAIC_RAPTOR",
+      "name": "Voltaic Raptor",
+      "species": "Raptor Kilat",
+      "rarity": "RARE",
+      "role": "Penyerang",
+      "cost": 6,
+      "hp": 190,
+      "atk": 48,
+      "color": "#38bdf8",
+      "sprite": "assets/img/pets/pet_voltaic_raptor.svg",
+      "desc": "Serang 48 (+18 per Aksi sebelum ini) & beri +14 Serangan ke Aksi berikutnya."
+    },
+    {
+      "id": "PULSE_WEAVER",
+      "name": "Pulse Weaver",
+      "species": "Burung Hantu Penenun",
+      "rarity": "RARE",
+      "role": "Pendukung",
+      "cost": 5,
+      "hp": 205,
+      "atk": 34,
+      "color": "#34d399",
+      "sprite": "assets/img/pets/pet_pulse_weaver.svg",
+      "desc": "Beri +35 Serangan & +30 Perisai ke Aksi berikutnya, lalu serang 34."
     },
     {
       "id": "SOLAR_PHOENIX",
@@ -205,13 +178,9 @@
       "cost": 8,
       "hp": 255,
       "atk": 56,
-      "color": "#c084fc",
+      "color": "#fb923c",
       "sprite": "assets/img/pets/pet_flux.svg",
-      "desc": "Serangan 56, ditambah +30 untuk tiap Pet aktif di sebelah kirinya.",
-      "csRange": [
-        77,
-        84
-      ]
+      "desc": "Serangan 56, ditambah +30 untuk tiap Aksi aktif sebelum giliran ini."
     },
     {
       "id": "SHADOW_HYDRA",
@@ -224,11 +193,7 @@
       "atk": 58,
       "color": "#fb7185",
       "sprite": "assets/img/pets/pet_hydra.svg",
-      "desc": "Menggigit 2x (58 Serangan per hantaman) ke musuh terdepan.",
-      "csRange": [
-        70,
-        76
-      ]
+      "desc": "Menggigit 2x (58 Serangan per hantaman) ke musuh terdepan."
     },
     {
       "id": "CHRONO_WYRM",
@@ -239,13 +204,9 @@
       "cost": 9,
       "hp": 310,
       "atk": 74,
-      "color": "#a855f7",
+      "color": "#f59e0b",
       "sprite": "assets/img/pets/pet_omega.svg",
-      "desc": "Serang SEMUA musuh (74 Area) +35 Perisai tim. Overdrive = 2x!",
-      "csRange": [
-        77,
-        84
-      ]
+      "desc": "Serang SEMUA musuh (74 Area) +35 Perisai tim. Overdrive = 2x!"
     },
     {
       "id": "KERNEL_DRAKE",
@@ -256,13 +217,35 @@
       "cost": 9,
       "hp": 295,
       "atk": 62,
-      "color": "#06b6d4",
-      "sprite": "assets/img/pets/pet_omega.svg",
-      "desc": "Beri +45 Perisai & +18 Serangan tim, serang 62 & picu #i + 1.",
-      "csRange": [
-        63,
-        69
-      ]
+      "color": "#22d3ee",
+      "sprite": "assets/img/pets/pet_kernel_drake.svg",
+      "desc": "Beri +45 Perisai & +18 Serangan tim, serang 62 & picu Aksi berikutnya."
+    },
+    {
+      "id": "OBSIDIAN_JUGGERNAUT",
+      "name": "Obsidian Juggernaut",
+      "species": "Golem Obsidian",
+      "rarity": "EPIC",
+      "role": "Pelindung",
+      "cost": 9,
+      "hp": 335,
+      "atk": 64,
+      "color": "#a855f7",
+      "sprite": "assets/img/pets/pet_obsidian_juggernaut.svg",
+      "desc": "Beri +65 Perisai seluruh tim, serang SEMUA musuh (45 Area) & hantam 64!"
+    },
+    {
+      "id": "ARCANE_SERAPH",
+      "name": "Arcane Seraph",
+      "species": "Seraph Energi",
+      "rarity": "EPIC",
+      "role": "Pendukung",
+      "cost": 9,
+      "hp": 275,
+      "atk": 58,
+      "color": "#c084fc",
+      "sprite": "assets/img/pets/pet_arcane_seraph.svg",
+      "desc": "Beri +26 Serangan tim, +45 ke Aksi berikutnya, serang 58 & picu Aksi berikutnya!"
     },
     {
       "id": "CELESTIAL_KITSUNE",
@@ -275,11 +258,7 @@
       "atk": 55,
       "color": "#34d399",
       "sprite": "assets/img/pets/pet_kitsune.svg",
-      "desc": "[Pendukung Legendaris] Beri +32 Serangan tim & +45 ke (#i+1), plus serang 55.",
-      "csRange": [
-        85,
-        90
-      ]
+      "desc": "[Pendukung Legendaris] Beri +32 Serangan tim & +45 ke Aksi berikutnya, plus serang 55."
     },
     {
       "id": "ASTRAL_COLOSSUS",
@@ -292,11 +271,7 @@
       "atk": 55,
       "color": "#38bdf8",
       "sprite": "assets/img/pets/pet_colossus.svg",
-      "desc": "[Pelindung Legendaris] Beri +75 Perisai ke seluruh tim & serang 55.",
-      "csRange": [
-        91,
-        95
-      ]
+      "desc": "[Pelindung Legendaris] Beri +75 Perisai ke seluruh tim & serang 55."
     },
     {
       "id": "CRIMSON_BEHEMOTH",
@@ -309,11 +284,7 @@
       "atk": 110,
       "color": "#f87171",
       "sprite": "assets/img/pets/pet_behemoth.svg",
-      "desc": "[Penyerang Legendaris] Tebasan 110 (2.0x Kritis jika sudah diperkuat!).",
-      "csRange": [
-        100,
-        103
-      ]
+      "desc": "[Penyerang Legendaris] Tebasan 110 (2.0x Kritis jika diperkuat Aksi sebelumnya!)."
     },
     {
       "id": "TEMPEST_ROC",
@@ -326,11 +297,7 @@
       "atk": 74,
       "color": "#c084fc",
       "sprite": "assets/img/pets/pet_roc.svg",
-      "desc": "[Pemicu Legendaris] Serang 74 & picu 2 Pet berikutnya (#i+1 & #i+2)!",
-      "csRange": [
-        96,
-        99
-      ]
+      "desc": "[Pemicu Legendaris] Serang 74 & picu 2 Aksi berikutnya beruntun!"
     },
     {
       "id": "ASTRAL_SIMURGH",
@@ -343,11 +310,46 @@
       "atk": 82,
       "color": "#fbbf24",
       "sprite": "assets/img/pets/pet_simurgh.svg",
-      "desc": "[Pamungkas Legendaris] Serangan 82 + tambahan +45 per Pet di sebelah kirinya!",
-      "csRange": [
-        104,
-        110
-      ]
+      "desc": "[Pamungkas Legendaris] Serangan 82 + tambahan +45 per Aksi sebelum giliran ini!"
+    },
+    {
+      "id": "ECLIPSE_PANTHER",
+      "name": "★ Eclipse Panther",
+      "species": "Macan Gerhana",
+      "rarity": "LEGENDARY",
+      "role": "Penyerang",
+      "cost": 13,
+      "hp": 345,
+      "atk": 88,
+      "color": "#f59e0b",
+      "sprite": "assets/img/pets/pet_eclipse_panther.svg",
+      "desc": "[Penyerang Legendaris] Tebas 2x (88/hit, 2.0x Kritis jika diperkuat) +35 Perisai tim!"
+    },
+    {
+      "id": "NOVA_VALIANT",
+      "name": "★ Nova Valiant",
+      "species": "Kesatria Bintang",
+      "rarity": "LEGENDARY",
+      "role": "Pamungkas",
+      "cost": 14,
+      "hp": 380,
+      "atk": 95,
+      "color": "#fb923c",
+      "sprite": "assets/img/pets/pet_nova_valiant.svg",
+      "desc": "[Pamungkas Legendaris] +65 Perisai & +28 Serangan tim, ledakan SEMUA musuh (95 + 35/Aksi sblm)!"
+    },
+    {
+      "id": "SOVEREIGN_AEGIS",
+      "name": "★ Sovereign Aegis",
+      "species": "Pelindung Agung",
+      "rarity": "LEGENDARY",
+      "role": "Pelindung",
+      "cost": 14,
+      "hp": 460,
+      "atk": 78,
+      "color": "#f59e0b",
+      "sprite": "assets/img/pets/pet_sovereign_aegis.svg",
+      "desc": "[Pelindung Legendaris] +95 Perisai & +30 Serangan tim, serang 78 & picu 2 Aksi berikutnya!"
     },
     {
       "id": "CHRONO_BAHAMUT",
@@ -360,11 +362,7 @@
       "atk": 105,
       "color": "#f59e0b",
       "sprite": "assets/img/pets/pet_bahamut.svg",
-      "desc": "[Area Legendaris] Serang SEMUA musuh (105) +50 Perisai & +22 Serangan tim!",
-      "csRange": [
-        104,
-        110
-      ]
+      "desc": "[Area Legendaris] Serang SEMUA musuh (105) +50 Perisai & +22 Serangan tim!"
     },
     {
       "id": "APEX_AETHELION",
@@ -377,10 +375,227 @@
       "atk": 160,
       "color": "#fde047",
       "sprite": "assets/img/pets/pet_aethelion.svg",
-      "desc": "[SINTESIS 5-DASAR] +120 Perisai + Serang SEMUA musuh 160 x2 (2x lagi saat Overdrive)!",
-      "csRange": [
-        104,
-        110
+      "desc": "[SINTESIS 5-DASAR] +120 Perisai + Serang SEMUA musuh 160 x2 (2x lagi saat Overdrive)!"
+    }
+  ],
+  "RECIPES": [
+    {
+      "id": "IRON_BASTION",
+      "rarity": "RARE",
+      "recommendedFor": null,
+      "ingredients": [
+        "SHIELD",
+        "PATCH"
+      ]
+    },
+    {
+      "id": "STORM_TALON",
+      "rarity": "RARE",
+      "recommendedFor": null,
+      "ingredients": [
+        "HOOK",
+        "STRIKE"
+      ]
+    },
+    {
+      "id": "VANGUARD_RHINO",
+      "rarity": "RARE",
+      "recommendedFor": null,
+      "ingredients": [
+        "SHIELD",
+        "STRIKE"
+      ]
+    },
+    {
+      "id": "PULSE_WEAVER",
+      "rarity": "RARE",
+      "recommendedFor": null,
+      "ingredients": [
+        "PATCH",
+        "PULSE"
+      ]
+    },
+    {
+      "id": "PLASMA_FENRIR",
+      "rarity": "RARE",
+      "recommendedFor": "kaelen",
+      "ingredients": [
+        "PATCH",
+        "STRIKE"
+      ]
+    },
+    {
+      "id": "AEGIS_LEVIATHAN",
+      "rarity": "RARE",
+      "recommendedFor": "lyra",
+      "ingredients": [
+        "SHIELD",
+        "HOOK"
+      ]
+    },
+    {
+      "id": "CHRONO_LYNX",
+      "rarity": "RARE",
+      "recommendedFor": "vex",
+      "ingredients": [
+        "HOOK",
+        "PULSE"
+      ]
+    },
+    {
+      "id": "VOLTAIC_RAPTOR",
+      "rarity": "RARE",
+      "recommendedFor": "nyx",
+      "ingredients": [
+        "STRIKE",
+        "PULSE"
+      ]
+    },
+    {
+      "id": "CHRONO_WYRM",
+      "rarity": "EPIC",
+      "recommendedFor": null,
+      "ingredients": [
+        "STORM_TALON",
+        "PULSE"
+      ]
+    },
+    {
+      "id": "SOLAR_PHOENIX",
+      "rarity": "EPIC",
+      "recommendedFor": "sora",
+      "ingredients": [
+        "PLASMA_FENRIR",
+        "PULSE"
+      ]
+    },
+    {
+      "id": "SHADOW_HYDRA",
+      "rarity": "EPIC",
+      "recommendedFor": "nyx",
+      "ingredients": [
+        "CHRONO_LYNX",
+        "STRIKE"
+      ]
+    },
+    {
+      "id": "KERNEL_DRAKE",
+      "rarity": "EPIC",
+      "recommendedFor": "orion",
+      "ingredients": [
+        "AEGIS_LEVIATHAN",
+        "PATCH"
+      ]
+    },
+    {
+      "id": "OBSIDIAN_JUGGERNAUT",
+      "rarity": "EPIC",
+      "recommendedFor": "lyra",
+      "ingredients": [
+        "VANGUARD_RHINO",
+        "SHIELD"
+      ]
+    },
+    {
+      "id": "ARCANE_SERAPH",
+      "rarity": "EPIC",
+      "recommendedFor": "vex",
+      "ingredients": [
+        "PULSE_WEAVER",
+        "HOOK"
+      ]
+    },
+    {
+      "id": "CELESTIAL_KITSUNE",
+      "rarity": "LEGENDARY",
+      "recommendedFor": "orion",
+      "ingredients": [
+        "KERNEL_DRAKE",
+        "PATCH"
+      ]
+    },
+    {
+      "id": "ASTRAL_COLOSSUS",
+      "rarity": "LEGENDARY",
+      "recommendedFor": "lyra",
+      "ingredients": [
+        "AEGIS_LEVIATHAN",
+        "IRON_BASTION"
+      ]
+    },
+    {
+      "id": "CRIMSON_BEHEMOTH",
+      "rarity": "LEGENDARY",
+      "recommendedFor": "kaelen",
+      "ingredients": [
+        "SHADOW_HYDRA",
+        "STRIKE"
+      ]
+    },
+    {
+      "id": "TEMPEST_ROC",
+      "rarity": "LEGENDARY",
+      "recommendedFor": "vex",
+      "ingredients": [
+        "CHRONO_LYNX",
+        "STORM_TALON"
+      ]
+    },
+    {
+      "id": "ASTRAL_SIMURGH",
+      "rarity": "LEGENDARY",
+      "recommendedFor": "sora",
+      "ingredients": [
+        "SOLAR_PHOENIX",
+        "PULSE"
+      ]
+    },
+    {
+      "id": "ECLIPSE_PANTHER",
+      "rarity": "LEGENDARY",
+      "recommendedFor": "nyx",
+      "ingredients": [
+        "SHADOW_HYDRA",
+        "VOLTAIC_RAPTOR"
+      ]
+    },
+    {
+      "id": "CHRONO_BAHAMUT",
+      "rarity": "LEGENDARY",
+      "recommendedFor": null,
+      "ingredients": [
+        "CHRONO_WYRM",
+        "IRON_BASTION"
+      ]
+    },
+    {
+      "id": "NOVA_VALIANT",
+      "rarity": "LEGENDARY",
+      "recommendedFor": null,
+      "ingredients": [
+        "SOLAR_PHOENIX",
+        "OBSIDIAN_JUGGERNAUT"
+      ]
+    },
+    {
+      "id": "SOVEREIGN_AEGIS",
+      "rarity": "LEGENDARY",
+      "recommendedFor": null,
+      "ingredients": [
+        "KERNEL_DRAKE",
+        "ARCANE_SERAPH"
+      ]
+    },
+    {
+      "id": "APEX_AETHELION",
+      "rarity": "LEGENDARY",
+      "recommendedFor": null,
+      "ingredients": [
+        "PATCH",
+        "SHIELD",
+        "STRIKE",
+        "HOOK",
+        "PULSE"
       ]
     }
   ]

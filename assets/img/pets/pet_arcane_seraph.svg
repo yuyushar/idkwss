@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="serWing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c084fc"/>
+      <stop offset="100%" stop-color="#6b21a8"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="60" cy="103" rx="30" ry="7" fill="#020617" opacity="0.5"/>
+  <!-- Double Seraph Wings -->
+  <path d="M46 50 L10 22 L18 52 L44 62 Z" fill="url(#serWing)" stroke="#e9d5ff" stroke-width="2"/>
+  <path d="M44 64 L16 64 L26 84 L48 76 Z" fill="#7e22ce" stroke="#d8b4fe" stroke-width="1.5"/>
+  <path d="M74 50 L110 22 L102 52 L76 62 Z" fill="url(#serWing)" stroke="#e9d5ff" stroke-width="2"/>
+  <path d="M76 64 L104 64 L94 84 L72 76 Z" fill="#7e22ce" stroke="#d8b4fe" stroke-width="1.5"/>
+  <!-- Halo -->
+  <ellipse cx="60" cy="18" rx="16" ry="5" fill="none" stroke="#fde047" stroke-width="2.5"/>
+  <!-- Body -->
+  <path d="M46 44 L74 44 L68 86 L52 86 Z" fill="#312e81" stroke="#c084fc" stroke-width="2"/>
+  <circle cx="60" cy="60" r="8" fill="#38bdf8" stroke="#f8fafc" stroke-width="1.5"/>
+  <!-- Head -->
+  <circle cx="60" cy="34" r="13" fill="#581c87" stroke="#e9d5ff" stroke-width="2"/>
+  <path d="M53 33 L58 35 L53 37 Z" fill="#67e8f9"/>
+  <path d="M67 33 L62 35 L67 37 Z" fill="#67e8f9"/>
+</svg>

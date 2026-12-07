@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="sovShield" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="60" cy="104" rx="38" ry="7" fill="#020617" opacity="0.55"/>
+  <!-- Twin Guardian Shield Wings -->
+  <path d="M38 40 L12 36 L14 78 L38 88 Z" fill="#0284c7" stroke="#fde047" stroke-width="2.5"/>
+  <path d="M82 40 L108 36 L106 78 L82 88 Z" fill="#0284c7" stroke="#fde047" stroke-width="2.5"/>
+  <!-- Sovereign Crest Body -->
+  <path d="M36 30 L84 30 L84 68 Q60 98 36 68 Z" fill="url(#sovShield)" stroke="#fef08a" stroke-width="3"/>
+  <!-- Inner Core Dragon -->
+  <polygon points="60,40 72,56 60,72 48,56" fill="#0f172a" stroke="#7dd3fc" stroke-width="2"/>
+  <circle cx="60" cy="56" r="6" fill="#38bdf8"/>
+  <!-- Royal Crown -->
+  <polygon points="44,30 48,14 56,24 60,10 64,24 72,14 76,30" fill="#fde047" stroke="#fff" stroke-width="1.5"/>
+</svg>

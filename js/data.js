@@ -80,11 +80,15 @@ const COMMANDERS = [
 
 // Batas CS berdasarkan 4 tingkat kelangkaan
 const RARITY_CONFIG = {
-  BASIC: { label: "DASAR", color: "#94a3b8", csMin: 10, csMax: 35 },
+  BASIC: { label: "DASAR", color: "#cbd5e1", csMin: 10, csMax: 35 },
   RARE: { label: "LANGKA", color: "#38bdf8", csMin: 36, csMax: 62 },
   EPIC: { label: "EPIK", color: "#a855f7", csMin: 63, csMax: 84 },
   LEGENDARY: { label: "LEGENDARIS", color: "#f59e0b", csMin: 85, csMax: 110 },
 };
+
+function getRarityColor(rarity) {
+  return (RARITY_CONFIG[rarity] || RARITY_CONFIG.BASIC).color;
+}
 
 const PET_CATALOG = [
   // === DASAR (CS 10 - 35) ===
@@ -99,7 +103,7 @@ const PET_CATALOG = [
     atk: 16,
     color: "#34d399",
     sprite: "assets/img/pets/pet_patch.svg",
-    desc: "Beri +24 Serangan ke Pet urutan berikutnya (#i + 1).",
+    desc: "Beri +24 Serangan ke Pet pada Aksi berikutnya.",
   },
   {
     id: "SHIELD",
@@ -112,7 +116,7 @@ const PET_CATALOG = [
     atk: 14,
     color: "#60a5fa",
     sprite: "assets/img/pets/pet_shield.svg",
-    desc: "Beri +28 Perisai ke diri sendiri & Pet sebelumnya (#i - 1).",
+    desc: "Beri +28 Perisai ke diri sendiri & Pet pada Aksi sebelumnya.",
   },
   {
     id: "STRIKE",
@@ -125,7 +129,7 @@ const PET_CATALOG = [
     atk: 34,
     color: "#f87171",
     sprite: "assets/img/pets/pet_strike.svg",
-    desc: "Gigitan 34 Serangan. Jika sudah diperkuat, Serangan menjadi 1.5x Kritis!",
+    desc: "Gigitan 34 Serangan. Jika sudah diperkuat di Aksi sebelumnya, menjadi 1.5x Kritis!",
   },
   {
     id: "HOOK",
@@ -138,7 +142,7 @@ const PET_CATALOG = [
     atk: 24,
     color: "#c084fc",
     sprite: "assets/img/pets/pet_hook.svg",
-    desc: "Serang 24 & picu serangan Pet berikutnya (#i + 1).",
+    desc: "Serang 24 & picu serangan Pet pada Aksi berikutnya.",
   },
   {
     id: "PULSE",
@@ -151,7 +155,7 @@ const PET_CATALOG = [
     atk: 22,
     color: "#fbbf24",
     sprite: "assets/img/pets/pet_pulse.svg",
-    desc: "Serangan 22, ditambah +18 untuk tiap Pet aktif di sebelah kirinya.",
+    desc: "Serangan 22, ditambah +18 untuk tiap Aksi aktif sebelum giliran ini.",
   },
 
   // === LANGKA (CS 36 - 62) ===
@@ -165,7 +169,7 @@ const PET_CATALOG = [
     hp: 230,
     atk: 30,
     color: "#60a5fa",
-    sprite: "assets/img/pets/pet_shield.svg",
+    sprite: "assets/img/pets/pet_iron_bastion.svg",
     desc: "Serang 30 + beri +32 Perisai & +10 Serangan ke seluruh tim.",
   },
   {
@@ -177,9 +181,9 @@ const PET_CATALOG = [
     cost: 5,
     hp: 185,
     atk: 48,
-    color: "#c084fc",
-    sprite: "assets/img/pets/pet_hook.svg",
-    desc: "Serang 48 & picu serangan Pet berikutnya (#i + 1).",
+    color: "#60a5fa",
+    sprite: "assets/img/pets/pet_storm_talon.svg",
+    desc: "Serang 48 & picu serangan Pet pada Aksi berikutnya.",
   },
   {
     id: "PLASMA_FENRIR",
@@ -205,7 +209,7 @@ const PET_CATALOG = [
     atk: 36,
     color: "#38bdf8",
     sprite: "assets/img/pets/pet_aegis.svg",
-    desc: "Beri +45 Perisai seluruh tim & picu serangan Pet (#i + 1).",
+    desc: "Beri +45 Perisai seluruh tim & picu serangan Aksi berikutnya.",
   },
   {
     id: "CHRONO_LYNX",
@@ -220,6 +224,45 @@ const PET_CATALOG = [
     sprite: "assets/img/pets/pet_lynx.svg",
     desc: "Serang 2x (40 Serangan per hantaman) dengan presisi tinggi.",
   },
+  {
+    id: "VANGUARD_RHINO",
+    name: "Vanguard Rhino",
+    species: "Badak Baja",
+    rarity: "RARE",
+    role: "Pelindung",
+    cost: 5,
+    hp: 255,
+    atk: 38,
+    color: "#38bdf8",
+    sprite: "assets/img/pets/pet_vanguard_rhino.svg",
+    desc: "Beri +50 Perisai ke diri & Aksi sebelumnya, lalu serang 38.",
+  },
+  {
+    id: "VOLTAIC_RAPTOR",
+    name: "Voltaic Raptor",
+    species: "Raptor Kilat",
+    rarity: "RARE",
+    role: "Penyerang",
+    cost: 6,
+    hp: 190,
+    atk: 48,
+    color: "#38bdf8",
+    sprite: "assets/img/pets/pet_voltaic_raptor.svg",
+    desc: "Serang 48 (+18 per Aksi sebelum ini) & beri +14 Serangan ke Aksi berikutnya.",
+  },
+  {
+    id: "PULSE_WEAVER",
+    name: "Pulse Weaver",
+    species: "Burung Hantu Penenun",
+    rarity: "RARE",
+    role: "Pendukung",
+    cost: 5,
+    hp: 205,
+    atk: 34,
+    color: "#34d399",
+    sprite: "assets/img/pets/pet_pulse_weaver.svg",
+    desc: "Beri +35 Serangan & +30 Perisai ke Aksi berikutnya, lalu serang 34.",
+  },
 
   // === EPIK (CS 63 - 84) ===
   {
@@ -231,9 +274,9 @@ const PET_CATALOG = [
     cost: 8,
     hp: 255,
     atk: 56,
-    color: "#c084fc",
+    color: "#fb923c",
     sprite: "assets/img/pets/pet_flux.svg",
-    desc: "Serangan 56, ditambah +30 untuk tiap Pet aktif di sebelah kirinya.",
+    desc: "Serangan 56, ditambah +30 untuk tiap Aksi aktif sebelum giliran ini.",
   },
   {
     id: "SHADOW_HYDRA",
@@ -257,7 +300,7 @@ const PET_CATALOG = [
     cost: 9,
     hp: 310,
     atk: 74,
-    color: "#a855f7",
+    color: "#f59e0b",
     sprite: "assets/img/pets/pet_omega.svg",
     desc: "Serang SEMUA musuh (74 Area) +35 Perisai tim. Overdrive = 2x!",
   },
@@ -270,9 +313,35 @@ const PET_CATALOG = [
     cost: 9,
     hp: 295,
     atk: 62,
-    color: "#06b6d4",
-    sprite: "assets/img/pets/pet_omega.svg",
-    desc: "Beri +45 Perisai & +18 Serangan tim, serang 62 & picu #i + 1.",
+    color: "#22d3ee",
+    sprite: "assets/img/pets/pet_kernel_drake.svg",
+    desc: "Beri +45 Perisai & +18 Serangan tim, serang 62 & picu Aksi berikutnya.",
+  },
+  {
+    id: "OBSIDIAN_JUGGERNAUT",
+    name: "Obsidian Juggernaut",
+    species: "Golem Obsidian",
+    rarity: "EPIC",
+    role: "Pelindung",
+    cost: 9,
+    hp: 335,
+    atk: 64,
+    color: "#a855f7",
+    sprite: "assets/img/pets/pet_obsidian_juggernaut.svg",
+    desc: "Beri +65 Perisai seluruh tim, serang SEMUA musuh (45 Area) & hantam 64!",
+  },
+  {
+    id: "ARCANE_SERAPH",
+    name: "Arcane Seraph",
+    species: "Seraph Energi",
+    rarity: "EPIC",
+    role: "Pendukung",
+    cost: 9,
+    hp: 275,
+    atk: 58,
+    color: "#c084fc",
+    sprite: "assets/img/pets/pet_arcane_seraph.svg",
+    desc: "Beri +26 Serangan tim, +45 ke Aksi berikutnya, serang 58 & picu Aksi berikutnya!",
   },
 
   // === LEGENDARIS (CS 85 - 110) ===
@@ -287,7 +356,7 @@ const PET_CATALOG = [
     atk: 55,
     color: "#34d399",
     sprite: "assets/img/pets/pet_kitsune.svg",
-    desc: "[Pendukung Legendaris] Beri +32 Serangan tim & +45 ke (#i+1), plus serang 55.",
+    desc: "[Pendukung Legendaris] Beri +32 Serangan tim & +45 ke Aksi berikutnya, plus serang 55.",
   },
   {
     id: "ASTRAL_COLOSSUS",
@@ -313,7 +382,7 @@ const PET_CATALOG = [
     atk: 110,
     color: "#f87171",
     sprite: "assets/img/pets/pet_behemoth.svg",
-    desc: "[Penyerang Legendaris] Tebasan 110 (2.0x Kritis jika sudah diperkuat!).",
+    desc: "[Penyerang Legendaris] Tebasan 110 (2.0x Kritis jika diperkuat Aksi sebelumnya!).",
   },
   {
     id: "TEMPEST_ROC",
@@ -326,7 +395,7 @@ const PET_CATALOG = [
     atk: 74,
     color: "#c084fc",
     sprite: "assets/img/pets/pet_roc.svg",
-    desc: "[Pemicu Legendaris] Serang 74 & picu 2 Pet berikutnya (#i+1 & #i+2)!",
+    desc: "[Pemicu Legendaris] Serang 74 & picu 2 Aksi berikutnya beruntun!",
   },
   {
     id: "ASTRAL_SIMURGH",
@@ -339,7 +408,46 @@ const PET_CATALOG = [
     atk: 82,
     color: "#fbbf24",
     sprite: "assets/img/pets/pet_simurgh.svg",
-    desc: "[Pamungkas Legendaris] Serangan 82 + tambahan +45 per Pet di sebelah kirinya!",
+    desc: "[Pamungkas Legendaris] Serangan 82 + tambahan +45 per Aksi sebelum giliran ini!",
+  },
+  {
+    id: "ECLIPSE_PANTHER",
+    name: "★ Eclipse Panther",
+    species: "Macan Gerhana",
+    rarity: "LEGENDARY",
+    role: "Penyerang",
+    cost: 13,
+    hp: 345,
+    atk: 88,
+    color: "#f59e0b",
+    sprite: "assets/img/pets/pet_eclipse_panther.svg",
+    desc: "[Penyerang Legendaris] Tebas 2x (88/hit, 2.0x Kritis jika diperkuat) +35 Perisai tim!",
+  },
+  {
+    id: "NOVA_VALIANT",
+    name: "★ Nova Valiant",
+    species: "Kesatria Bintang",
+    rarity: "LEGENDARY",
+    role: "Pamungkas",
+    cost: 14,
+    hp: 380,
+    atk: 95,
+    color: "#fb923c",
+    sprite: "assets/img/pets/pet_nova_valiant.svg",
+    desc: "[Pamungkas Legendaris] +65 Perisai & +28 Serangan tim, ledakan SEMUA musuh (95 + 35/Aksi sblm)!",
+  },
+  {
+    id: "SOVEREIGN_AEGIS",
+    name: "★ Sovereign Aegis",
+    species: "Pelindung Agung",
+    rarity: "LEGENDARY",
+    role: "Pelindung",
+    cost: 14,
+    hp: 460,
+    atk: 78,
+    color: "#f59e0b",
+    sprite: "assets/img/pets/pet_sovereign_aegis.svg",
+    desc: "[Pelindung Legendaris] +95 Perisai & +30 Serangan tim, serang 78 & picu 2 Aksi berikutnya!",
   },
   {
     id: "CHRONO_BAHAMUT",
@@ -374,51 +482,38 @@ const RECIPES = [
   // === TAHAP 1: BASIC + BASIC -> RARE ===
   { id: "IRON_BASTION", rarity: "RARE", recommendedFor: null, ingredients: ["SHIELD", "PATCH"] },
   { id: "STORM_TALON", rarity: "RARE", recommendedFor: null, ingredients: ["HOOK", "STRIKE"] },
+  { id: "VANGUARD_RHINO", rarity: "RARE", recommendedFor: null, ingredients: ["SHIELD", "STRIKE"] },
+  { id: "PULSE_WEAVER", rarity: "RARE", recommendedFor: null, ingredients: ["PATCH", "PULSE"] },
   { id: "PLASMA_FENRIR", rarity: "RARE", recommendedFor: "kaelen", ingredients: ["PATCH", "STRIKE"] },
   { id: "AEGIS_LEVIATHAN", rarity: "RARE", recommendedFor: "lyra", ingredients: ["SHIELD", "HOOK"] },
   { id: "CHRONO_LYNX", rarity: "RARE", recommendedFor: "vex", ingredients: ["HOOK", "PULSE"] },
+  { id: "VOLTAIC_RAPTOR", rarity: "RARE", recommendedFor: "nyx", ingredients: ["STRIKE", "PULSE"] },
 
   // === TAHAP 2: RARE + BASIC -> EPIC ===
   { id: "CHRONO_WYRM", rarity: "EPIC", recommendedFor: null, ingredients: ["STORM_TALON", "PULSE"] },
   { id: "SOLAR_PHOENIX", rarity: "EPIC", recommendedFor: "sora", ingredients: ["PLASMA_FENRIR", "PULSE"] },
   { id: "SHADOW_HYDRA", rarity: "EPIC", recommendedFor: "nyx", ingredients: ["CHRONO_LYNX", "STRIKE"] },
   { id: "KERNEL_DRAKE", rarity: "EPIC", recommendedFor: "orion", ingredients: ["AEGIS_LEVIATHAN", "PATCH"] },
+  { id: "OBSIDIAN_JUGGERNAUT", rarity: "EPIC", recommendedFor: "lyra", ingredients: ["VANGUARD_RHINO", "SHIELD"] },
+  { id: "ARCANE_SERAPH", rarity: "EPIC", recommendedFor: "vex", ingredients: ["PULSE_WEAVER", "HOOK"] },
 
-  // === TAHAP 3: LEGENDARY TIAP ROLE + GLOBAL + ULTIMATE 5-BASIC ===
+  // === TAHAP 3: LEGENDARY TIAP ROLE + DUAL-EPIC + ULTIMATE 5-BASIC ===
   { id: "CELESTIAL_KITSUNE", rarity: "LEGENDARY", recommendedFor: "orion", ingredients: ["KERNEL_DRAKE", "PATCH"] },
   { id: "ASTRAL_COLOSSUS", rarity: "LEGENDARY", recommendedFor: "lyra", ingredients: ["AEGIS_LEVIATHAN", "IRON_BASTION"] },
   { id: "CRIMSON_BEHEMOTH", rarity: "LEGENDARY", recommendedFor: "kaelen", ingredients: ["SHADOW_HYDRA", "STRIKE"] },
   { id: "TEMPEST_ROC", rarity: "LEGENDARY", recommendedFor: "vex", ingredients: ["CHRONO_LYNX", "STORM_TALON"] },
   { id: "ASTRAL_SIMURGH", rarity: "LEGENDARY", recommendedFor: "sora", ingredients: ["SOLAR_PHOENIX", "PULSE"] },
+  { id: "ECLIPSE_PANTHER", rarity: "LEGENDARY", recommendedFor: "nyx", ingredients: ["SHADOW_HYDRA", "VOLTAIC_RAPTOR"] },
   { id: "CHRONO_BAHAMUT", rarity: "LEGENDARY", recommendedFor: null, ingredients: ["CHRONO_WYRM", "IRON_BASTION"] },
+  { id: "NOVA_VALIANT", rarity: "LEGENDARY", recommendedFor: null, ingredients: ["SOLAR_PHOENIX", "OBSIDIAN_JUGGERNAUT"] },
+  { id: "SOVEREIGN_AEGIS", rarity: "LEGENDARY", recommendedFor: null, ingredients: ["KERNEL_DRAKE", "ARCANE_SERAPH"] },
   { id: "APEX_AETHELION", rarity: "LEGENDARY", recommendedFor: null, ingredients: ["PATCH", "SHIELD", "STRIKE", "HOOK", "PULSE"] },
 ];
 
-// Rentang CS selaras Peran Sequential di tiap tingkat kelangkaan
-// Pendukung (kiri) -> Penyerang/Pemicu (tengah) -> Pelindung/Pamungkas (kanan)
+// Rentang CS berdasarkan tingkat kelangkaan agar Bubble Sort tetap menantang
+// sementara urutan Sequential diatur terpisah melalui Aksi #1 -> #5
 function getPetCsRange(tpl) {
   const rar = RARITY_CONFIG[tpl.rarity] || RARITY_CONFIG.BASIC;
-  if (tpl.rarity === "BASIC") {
-    if (tpl.id === "PATCH") return [10, 15];
-    if (tpl.id === "STRIKE") return [16, 21];
-    if (tpl.id === "HOOK") return [22, 26];
-    if (tpl.id === "SHIELD") return [27, 30];
-    if (tpl.id === "PULSE") return [31, 35];
-  } else if (tpl.rarity === "RARE") {
-    if (tpl.id === "IRON_BASTION" || tpl.id === "AEGIS_LEVIATHAN") return [36, 44];
-    if (tpl.id === "PLASMA_FENRIR") return [45, 52];
-    if (tpl.id === "STORM_TALON" || tpl.id === "CHRONO_LYNX") return [53, 62];
-  } else if (tpl.rarity === "EPIC") {
-    if (tpl.id === "KERNEL_DRAKE") return [63, 69];
-    if (tpl.id === "SHADOW_HYDRA") return [70, 76];
-    if (tpl.id === "SOLAR_PHOENIX" || tpl.id === "CHRONO_WYRM") return [77, 84];
-  } else if (tpl.rarity === "LEGENDARY") {
-    if (tpl.id === "CELESTIAL_KITSUNE") return [85, 90];
-    if (tpl.id === "ASTRAL_COLOSSUS") return [91, 95];
-    if (tpl.id === "TEMPEST_ROC") return [96, 99];
-    if (tpl.id === "CRIMSON_BEHEMOTH") return [100, 103];
-    return [104, 110];
-  }
   return [rar.csMin, rar.csMax];
 }
 
@@ -597,11 +692,11 @@ const QUIZ_DATABASE = [
     id: "q_seq_3",
     type: "PG",
     classTag: "X PPLG A",
-    q: "Di permainan, Pet Pamungkas seperti Solar Phoenix dan Astral Simurgh mendapat tambahan Serangan dari jumlah Pet aktif di sebelah kirinya. Di posisi manakah mereka tepat diletakkan?",
+    q: "Di permainan, Pet Pamungkas seperti Solar Phoenix dan Astral Simurgh mendapat tambahan Serangan dari jumlah Aksi aktif sebelum gilirannya. Pada Aksi ke berapakah mereka tepat dijalankan?",
     opts: [
-      "Di slot #1 paling depan",
-      "Di slot paling akhir setelah Pet Dasar dan Langka di kirinya beraksi",
-      "Di mana saja karena posisi tidak memengaruhi urutan Sequential",
+      "Di Aksi #1 paling awal",
+      "Di Aksi paling akhir setelah Aksi Pet sebelumnya selesai berjalan",
+      "Di mana saja karena urutan Aksi tidak memengaruhi efek Sequential",
     ],
     ans: 1,
   },
@@ -725,10 +820,10 @@ const QUIZ_DATABASE = [
     id: "q_seq_6",
     type: "PG",
     classTag: "X PPLG A",
-    q: "Pet Pemicu seperti Talon Link dan Storm Talon memicu serangan Pet tepat setelahnya (#i + 1). Jika Pemicu diletakkan di slot paling akhir tanpa Pet di kanannya, apa dampaknya?",
+    q: "Pet Pemicu seperti Talon Link dan Storm Talon memicu serangan Aksi berikutnya. Jika Pemicu dijadwalkan pada Aksi paling akhir tanpa Aksi setelahnya, apa dampaknya?",
     opts: [
-      "Efek pemicu menjadi sia-sia karena tidak ada langkah berikutnya untuk dipicu",
-      "Ia akan memicu slot #1 secara melingkar",
+      "Efek pemicu menjadi sia-sia karena tidak ada Aksi berikutnya untuk dipicu",
+      "Ia akan memicu Aksi #1 secara melingkar",
       "Serangan musuh ikut terpicu",
     ],
     ans: 0,
@@ -737,11 +832,11 @@ const QUIZ_DATABASE = [
     id: "q_seq_7",
     type: "PG",
     classTag: "UMUM",
-    q: "Manakah urutan komposisi tim 3 Pet yang paling sesuai dengan prinsip algoritma Sequential agar Fangbyte menghasilkan serangan kritis (1.5x)?",
+    q: "Manakah urutan Aksi Sequential 3 Pet yang tepat agar Fangbyte menghasilkan serangan kritis (1.5x)?",
     opts: [
-      "#1 Fangbyte ➔ #2 Patchkit ➔ #3 Chrono Owl",
-      "#1 Patchkit ➔ #2 Fangbyte ➔ #3 Chrono Owl",
-      "#1 Chrono Owl ➔ #2 Fangbyte ➔ #3 Patchkit",
+      "Aksi #1 Fangbyte ➔ Aksi #2 Patchkit ➔ Aksi #3 Chrono Owl",
+      "Aksi #1 Patchkit ➔ Aksi #2 Fangbyte ➔ Aksi #3 Chrono Owl",
+      "Aksi #1 Chrono Owl ➔ Aksi #2 Fangbyte ➔ Aksi #3 Patchkit",
     ],
     ans: 1,
   },
@@ -821,7 +916,7 @@ const QUIZ_DATABASE = [
     id: "q_tf_8",
     type: "TF",
     classTag: "X PPLG B",
-    q: "Menempatkan Pet Pelindung yang memberi Perisai ke Pet sebelumnya (#i - 1) di slot #1 tetap akan memberi Perisai ke slot #0 yang tidak ada.",
+    q: "Menjadwalkan Pet Pelindung Bastion Shell (+Perisai ke Aksi sebelumnya) di Aksi #1 tetap akan memberi Perisai ke Aksi #0 yang tidak ada.",
     opts: ["Benar", "Salah"],
     ans: 1,
   },
