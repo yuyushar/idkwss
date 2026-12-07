@@ -700,7 +700,6 @@ function syncBubbleCursor(reset = false) {
       idx: 0,
       swappedInPass: false,
       endOfPass: false,
-      finalized: false,
       gapSkipIdx: 0,
     };
   }
@@ -711,7 +710,6 @@ function syncBubbleCursor(reset = false) {
       idx: 0,
       swappedInPass: false,
       endOfPass: false,
-      finalized: false,
       gapSkipIdx: 0,
     };
     return;
@@ -723,7 +721,7 @@ function syncBubbleCursor(reset = false) {
   for (let i = 0; i < state.lineup.length; i++) {
     if (state.lineup[i]) lastFilledIdx = i;
   }
-  if (!state.bubCursor.endOfPass && !state.bubCursor.finalized) {
+  if (!state.bubCursor.endOfPass) {
     if (typeof state.bubCursor.idx !== "number" || state.bubCursor.idx < 0) {
       state.bubCursor.idx = 0;
     }
@@ -742,12 +740,8 @@ function getActiveBubbleCursorState(lineup) {
     idx: 0,
     swappedInPass: false,
     endOfPass: false,
-    finalized: false,
     gapSkipIdx: 0,
   };
-  if (cur.finalized) {
-    return { mode: "FINAL", idx: -1, pass: cur.pass || 1 };
-  }
   if (cur.endOfPass) {
     return { mode: "END_OF_PASS", idx: -1, pass: cur.pass || 1 };
   }
@@ -871,12 +865,12 @@ function bubbleCursorAction(leftIdx, choice = "swap") {
     return;
   }
   const cur = getActiveBubbleCursorState(state.lineup);
-  if (cur.mode === "DONE" || cur.mode === "FINAL") {
-    notifyToast("Formasi sudah Final! Klik 'Ubah Lagi' jika ingin mengedit posisi.", "info");
+  if (cur.mode === "DONE") {
+    notifyToast("Rekrut minimal 2 Pet untuk menukar posisi.", "info");
     return;
   }
   if (cur.mode === "END_OF_PASS") {
-    notifyToast("Sudah sampai ujung! Pilih Lanjut Iterasi atau Final.", "info");
+    notifyToast("Sudah sampai ujung! Klik Lanjut Iterasi atau langsung Siap/Bertarung.", "info");
     return;
   }
   if (leftIdx !== cur.idx) {
@@ -908,10 +902,9 @@ function bubbleCursorAction(leftIdx, choice = "swap") {
       const reachedEnd = nextSkip >= lastFilled;
       state.bubCursor = {
         pass: cur.pass || 1,
-        idx: reachedEnd ? nextSkip : nextSkip,
+        idx: nextSkip,
         swappedInPass: state.bubCursor?.swappedInPass || false,
         endOfPass: reachedEnd,
-        finalized: false,
         gapSkipIdx: nextSkip,
       };
     }
@@ -946,17 +939,15 @@ function bubbleCursorAction(leftIdx, choice = "swap") {
         idx: nextIdx,
         swappedInPass: swappedAny,
         endOfPass: true,
-        finalized: false,
         gapSkipIdx: state.bubCursor?.gapSkipIdx || 0,
       };
-      notifyToast(`🫧 Ujung Iterasi #${cur.pass} tercapai! Pilih Lanjut Iterasi atau Final.`, "info");
+      notifyToast(`🫧 Ujung Iterasi #${cur.pass} tercapai! Klik Lanjut Iterasi atau langsung Bertarung.`, "info");
     } else {
       state.bubCursor = {
         pass: cur.pass,
         idx: nextIdx,
         swappedInPass: swappedAny,
         endOfPass: false,
-        finalized: false,
         gapSkipIdx: state.bubCursor?.gapSkipIdx || 0,
       };
     }
@@ -978,45 +969,12 @@ function continueBubbleIteration() {
     idx: 0,
     swappedInPass: false,
     endOfPass: false,
-    finalized: false,
     gapSkipIdx: 0,
   };
   SFX.click();
   notifyToast(`🔁 Lanjut Iterasi #${nextPass} dari Slot #1!`, "info");
   renderSeqStrip();
   broadcastSharedBoard();
-}
-
-function finalizeBubbleIteration() {
-  if (state.arenaPhase === "BATTLE" || state.myReady) {
-    notifyToast("Tidak bisa mengunci saat Siap atau Bertarung!", "warn");
-    return;
-  }
-  state.bubCursor = {
-    pass: state.bubCursor?.pass || 1,
-    idx: -1,
-    swappedInPass: false,
-    endOfPass: false,
-    finalized: true,
-    gapSkipIdx: 0,
-  };
-  if (checkBubbleSorted()) {
-    SFX.overdrive();
-    notifyToast("🔥 Formasi Final! CS urut — Overdrive AKTIF!", "ok");
-  } else {
-    SFX.click();
-    notifyToast("✅ Formasi Final dikunci sesuai pilihanmu!", "ok");
-  }
-  renderSeqStrip();
-  broadcastSharedBoard();
-}
-
-function reopenBubbleIteration() {
-  if (state.arenaPhase === "BATTLE" || state.myReady) {
-    notifyToast("Tidak bisa mengedit saat Siap atau Bertarung!", "warn");
-    return;
-  }
-  continueBubbleIteration();
 }
 
 function swapSlots(leftIdx, choice = "swap") {
@@ -1145,19 +1103,20 @@ function renderSeqStrip() {
 
       const isDisc = disconnected[i];
       const isJam = jammed[i];
+      const inCombatReveal = state.arenaPhase === "BATTLE";
       const refund =
         u.rarity === "LEGENDARY" ? 7 : u.rarity === "EPIC" ? 4 : u.rarity === "RARE" ? 2 : 1;
 
       const statusBadgeHtml = isDisc
         ? `<span class="slot-status-alert">⛔ TERPUTUS</span>`
-        : isJam
+        : inCombatReveal && isJam
           ? `<span class="slot-status-alert">⚠ MACET</span>`
-          : getSequentialComboBadge(state.lineup, i, isDisc, isJam);
+          : getSequentialComboBadge(state.lineup, i, isDisc, false);
 
       const orderVal = u.execOrder || 1;
 
       html += `
-        <div class="seq-slot ${cls}" style="${isDisc || isJam ? "border-color:var(--red);" : ""}">
+        <div class="seq-slot ${cls}" style="${isDisc || (inCombatReveal && isJam) ? "border-color:var(--red);" : ""}">
           <div class="slot-head-row">
             <span class="order-tag">Slot #${i + 1}</span>
             <span class="slot-rarity-tag" style="color:${rar.color};">${rar.label}</span>
@@ -1203,13 +1162,7 @@ function renderSeqStrip() {
       const rightU = state.lineup[i + 1];
       let cmpHtml = `<span class="cmp-pill">➔</span>`;
       if (leftU && rightU && !disconnected[i] && !disconnected[i + 1]) {
-        if (leftU.cs > rightU.cs) {
-          cmpHtml = `<span class="cmp-pill cmp-bad">${leftU.cs} &gt; ${rightU.cs}</span>`;
-        } else if (leftU.cs === rightU.cs) {
-          cmpHtml = `<span class="cmp-pill cmp-tie">${leftU.cs} = ${rightU.cs}</span>`;
-        } else {
-          cmpHtml = `<span class="cmp-pill cmp-ok">${leftU.cs} ≤ ${rightU.cs}</span>`;
-        }
+        cmpHtml = `<span class="cmp-pill">${leftU.cs} | ${rightU.cs}</span>`;
       } else if (!leftU && rightU) {
         cmpHtml = `<span class="cmp-pill cmp-bad">PUTUS</span>`;
       }
@@ -1226,10 +1179,10 @@ function renderSeqStrip() {
           <button type="button" class="swap-btn choice-btn active-swap" ${canClick ? "" : "disabled"} title="${cursor.mode === "GAP" ? "Geser Pet ke kiri menutup celah" : "Tukar posisi Pet kiri & kanan"}" onclick="bubbleCursorAction(${i}, 'swap')">${swapLabel}</button>
           <button type="button" class="swap-btn choice-btn active-keep" ${canClick ? "" : "disabled"} title="Pertahankan posisi sekarang & lanjut kanan" onclick="bubbleCursorAction(${i}, 'stay')">${stayLabel}</button>
         `;
-      } else if (cursor.mode === "FINAL" || cursor.mode === "DONE") {
-        buttonsHtml = `<button type="button" class="swap-btn done" disabled title="Iterasi sudah Final">✓</button>`;
+      } else if (cursor.mode === "DONE") {
+        buttonsHtml = `<button type="button" class="swap-btn done" disabled title="Rekrut min. 2 Pet">✓</button>`;
       } else if (cursor.mode === "END_OF_PASS") {
-        buttonsHtml = `<button type="button" class="swap-btn done" disabled title="Pilih Lanjut Iterasi atau Final di atas">⏭</button>`;
+        buttonsHtml = `<button type="button" class="swap-btn done" disabled title="Ujung iterasi tercapai">⏭</button>`;
       } else {
         buttonsHtml = `<button type="button" class="swap-btn" disabled title="Kursor belum di pasangan ini">🔒</button>`;
       }
@@ -1258,30 +1211,35 @@ function renderSeqStrip() {
         .join(" ➔ ")
     : "-";
 
-  if (sorted) {
-    banner.classList.add("sorted");
-    od.style.color = "#22c55e";
-    od.innerText = "🔥 OVERDRIVE AKTIF (+35% SRG & +40 Perisai)";
+  const inCombat = state.arenaPhase === "BATTLE";
+  if (inCombat) {
+    if (sorted) {
+      banner.classList.add("sorted");
+      od.style.color = "#22c55e";
+      od.innerText = "🔥 OVERDRIVE AKTIF (+35% SRG & +40 Perisai)";
+    } else {
+      banner.classList.remove("sorted");
+      od.style.color = "#f59e0b";
+      od.innerText = "❄️ OVERDRIVE: NONAKTIF";
+    }
   } else {
     banner.classList.remove("sorted");
-    od.style.color = "#f59e0b";
-    od.innerText = "❄️ OVERDRIVE: NONAKTIF";
+    od.style.color = "var(--accent)";
+    od.innerText = "🧪 OVERDRIVE: DIUJI SAAT TARUNG";
   }
 
   if (cursor.mode === "END_OF_PASS") {
-    msg.innerHTML = `🫧 <strong>Ujung Iterasi #${cursor.pass}!</strong> (${sorted ? "✅ CS sudah urut" : "Formasi bebas / CS belum urut"}) <span class="hint-actions"><button type="button" class="btn btn-blue hint-iter-btn" ${locked ? "disabled" : ""} onclick="continueBubbleIteration()">🔁 Lanjut Iterasi</button><button type="button" class="btn btn-green hint-iter-btn" ${locked ? "disabled" : ""} onclick="finalizeBubbleIteration()">✅ Final</button></span>`;
-  } else if (cursor.mode === "FINAL") {
-    msg.innerHTML = `✅ <strong>Iterasi Final</strong> • 🔗 Aksi: ${chainHtml} <span style="color:var(--muted);">(${seqInfo.score}%)</span> <span class="hint-actions"><button type="button" class="btn btn-slate hint-iter-btn" ${locked ? "disabled" : ""} onclick="reopenBubbleIteration()">✏️ Ubah Lagi</button></span>`;
+    msg.innerHTML = `🫧 <strong>Ujung Iterasi #${cursor.pass}!</strong> <span class="hint-actions"><button type="button" class="btn btn-blue hint-iter-btn" ${locked ? "disabled" : ""} onclick="continueBubbleIteration()">🔁 Lanjut Iterasi</button></span> <span style="color:var(--muted);">atau langsung klik Siap / Bertarung • 🔗 ${chainHtml}</span>`;
   } else if (cursor.mode === "GAP") {
-    msg.innerHTML = `⛔ <strong>Celah Slot #${cursor.idx + 1}:</strong> Pilih <code>⇄ Geser</code> (rapatkan) atau <code>➔ Tetap</code> • 🔗 Aksi: ${chainHtml}`;
+    msg.innerHTML = `⛔ <strong>Celah Slot #${cursor.idx + 1}:</strong> Pilih <code>⇄ Geser</code> atau <code>➔ Tetap</code> • 🔗 ${chainHtml}`;
   } else if (cursor.mode === "PASS") {
     const lPet = state.lineup[cursor.idx];
     const rPet = state.lineup[cursor.idx + 1];
     const cmpTxt =
-      lPet && rPet ? `<code>${lPet.cs} vs ${rPet.cs}</code>` : "";
-    msg.innerHTML = `🫧 <strong>Iterasi #${cursor.pass}</strong> Cek <code>Slot #${cursor.idx + 1}</code> &amp; <code>#${cursor.idx + 2}</code> (${cmpTxt}) — Bebas pilih <code>⇄ Tukar</code> atau <code>➔ Tetap</code> • 🔗 ${chainHtml}`;
+      lPet && rPet ? `<code>CS ${lPet.cs} | ${rPet.cs}</code>` : "";
+    msg.innerHTML = `🫧 <strong>Iterasi #${cursor.pass}</strong> Cek <code>Slot #${cursor.idx + 1}</code> &amp; <code>#${cursor.idx + 2}</code> (${cmpTxt}) — Pilih <code>⇄ Tukar</code> / <code>➔ Tetap</code> • 🔗 ${chainHtml}`;
   } else {
-    msg.innerHTML = `🫧 Rekrut min. 2 Pet lalu atur posisi &amp; <strong>Aksi #1 ➔ #5</strong> • 🔗 Aksi: ${chainHtml}`;
+    msg.innerHTML = `🫧 Rekrut min. 2 Pet lalu atur posisi &amp; <strong>Aksi #1 ➔ #5</strong> • 🔗 ${chainHtml}`;
   }
   renderArenaButtonsState();
   updateArenaHud();
@@ -1289,12 +1247,7 @@ function renderSeqStrip() {
 
 function updateArenaHud() {
   document.getElementById("hudCoins").innerText = state.coins;
-  const pct =
-    state.totalSwaps > 0
-      ? Math.round((state.optimalSwaps / state.totalSwaps) * 100)
-      : 100;
-  document.getElementById("hudSwaps").innerText =
-    `${pct}% (${state.optimalSwaps}/${state.totalSwaps})`;
+  document.getElementById("hudSwaps").innerText = `${state.totalSwaps}x langkah`;
 
   const hudSeqEl = document.getElementById("hudSeqScore");
   if (hudSeqEl) {

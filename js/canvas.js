@@ -516,11 +516,7 @@ function renderLoop() {
       const pet = state.lineup[i];
       const pos = getAllyBattlePos(i);
       if (pet) {
-        const badge = disconnected[i]
-          ? "⛔ TERPUTUS"
-          : jammed[i]
-            ? "⚠ MACET"
-            : "";
+        const badge = disconnected[i] ? "⛔ TERPUTUS" : "";
         const petRarColor = getRarityColor(pet.rarity);
         drawUnitSprite(
           pos.x,

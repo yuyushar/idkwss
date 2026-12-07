@@ -54,11 +54,15 @@ function showScreen(screenId) {
 }
 
 async function enterLandscapeFullscreen(showWarn = false) {
+  const isMobile =
+    typeof navigator !== "undefined" &&
+    (navigator.maxTouchPoints > 0 || window.innerWidth <= 950);
   try {
     if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
       await document.documentElement.requestFullscreen();
     }
     if (
+      isMobile &&
       typeof screen !== "undefined" &&
       screen.orientation &&
       typeof screen.orientation.lock === "function"
@@ -67,7 +71,12 @@ async function enterLandscapeFullscreen(showWarn = false) {
     }
   } catch {
     if (showWarn) {
-      notifyToast("Putar HP ke posisi mendatar (Landscape) bila kunci layar dibatasi browser.", "info");
+      notifyToast(
+        isMobile
+          ? "Putar HP ke posisi mendatar (Landscape) bila kunci layar dibatasi browser."
+          : "Klik tombol ⛶ bila browser membatasi mode Layar Penuh otomatis.",
+        "info",
+      );
     }
   }
 }
@@ -617,7 +626,7 @@ function enterArena() {
   state.pvpPartnerLineupReady = false;
   state.totalSwaps = 0;
   state.optimalSwaps = 0;
-  state.bubCursor = { pass: 1, idx: 0, swappedInPass: false, endOfPass: false, finalized: false, gapSkipIdx: 0 };
+  state.bubCursor = { pass: 1, idx: 0, swappedInPass: false, endOfPass: false, gapSkipIdx: 0 };
   state.seqBattleScoreSum = 0;
   state.seqBattleCount = 0;
   state.seqComboHits = 0;
@@ -689,12 +698,7 @@ function enterArena() {
   if (typeof syncReadyUiAndAlerts === "function") syncReadyUiAndAlerts();
   showScreen("arena");
 
-  if (
-    typeof navigator !== "undefined" &&
-    (navigator.maxTouchPoints > 0 || window.innerWidth <= 950)
-  ) {
-    enterLandscapeFullscreen(false);
-  }
+  enterLandscapeFullscreen(false);
   setTimeout(() => autoOpenShopOnStagePrep(), 220);
 }
 

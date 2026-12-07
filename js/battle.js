@@ -977,6 +977,7 @@ async function startBattleSequence() {
   const myRunId = ++state.battleRunId;
   document.getElementById("battleActionBtn").disabled = true;
   renderArenaButtonsState();
+  if (typeof renderSeqStrip === "function") renderSeqStrip();
 
   try {
     const leadCmd = getActiveLeadCommander();
@@ -1251,6 +1252,7 @@ async function startPvpBattleSequence() {
   const myRunId = ++state.battleRunId;
   document.getElementById("battleActionBtn").disabled = true;
   renderArenaButtonsState();
+  if (typeof renderSeqStrip === "function") renderSeqStrip();
 
   try {
     const amHost = state.coopRole === "HOST";
