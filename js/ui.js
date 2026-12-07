@@ -57,9 +57,15 @@ async function enterLandscapeFullscreen(showWarn = false) {
   const isMobile =
     typeof navigator !== "undefined" &&
     (navigator.maxTouchPoints > 0 || window.innerWidth <= 950);
+  const el = document.documentElement;
+  const reqFs =
+    el.requestFullscreen ||
+    el.webkitRequestFullscreen ||
+    el.mozRequestFullScreen ||
+    el.msRequestFullscreen;
   try {
-    if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
-      await document.documentElement.requestFullscreen();
+    if (!document.fullscreenElement && reqFs) {
+      await reqFs.call(el);
     }
     if (
       isMobile &&
@@ -611,6 +617,7 @@ function createPetInstance(tpl, forcedCs = null, forcedExecOrder = null) {
 
 function enterArena() {
   SFX.click();
+  enterLandscapeFullscreen(false);
   state.battleRunId++;
   state.arenaPhase = "PREP";
   state.activeStepIdx = -1;
@@ -698,7 +705,6 @@ function enterArena() {
   if (typeof syncReadyUiAndAlerts === "function") syncReadyUiAndAlerts();
   showScreen("arena");
 
-  enterLandscapeFullscreen(false);
   setTimeout(() => autoOpenShopOnStagePrep(), 220);
 }
 
