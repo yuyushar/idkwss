@@ -9,9 +9,9 @@
     <title>CASCADE//SWAP: Aethel Protocol</title>
 
     <!-- Stylesheets -->
-    <link rel="stylesheet" href="css/base.css?v=20261207b" />
-    <link rel="stylesheet" href="css/screens.css?v=20261207b" />
-    <link rel="stylesheet" href="css/modals.css?v=20261207b" />
+    <link rel="stylesheet" href="css/base.css?v=20261207g" />
+    <link rel="stylesheet" href="css/screens.css?v=20261207g" />
+    <link rel="stylesheet" href="css/modals.css?v=20261207g" />
 
     <!-- PeerJS untuk Koneksi Real-Time P2P (Co-op & PvP Room) dengan fallback CDN -->
     <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
@@ -530,6 +530,11 @@
                 &nbsp;&nbsp;3. Hasilkan keluaran akhir (Output)<br />
                 SELESAI
               </div>
+
+              <div class="analogy-box" style="border-color: rgba(56, 189, 248, 0.45); margin-top: 8px">
+                <strong style="color: var(--accent)">🎮 Penerapan di Game:</strong><br />
+                Gunakan tombol <strong>◀ Aksi #1–#5 ▶</strong> di setiap kartu Pet untuk menentukan urutan jalan saat bertarung. Taruh Pet <em>Pendukung/Pemicu</em> di Aksi lebih awal agar <em>buff</em> aktif sebelum <em>Penyerang</em>!
+              </div>
             </div>
 
             <div>
@@ -639,6 +644,11 @@
                 &nbsp;&nbsp;AKHIR JIKA<br />
                 HINGGA tidak ada lagi yang perlu ditukar
               </div>
+
+              <div class="analogy-box" style="border-color: rgba(56, 189, 248, 0.45); margin-top: 8px">
+                <strong style="color: var(--accent)">🎮 Penerapan di Game:</strong><br />
+                Bandingkan nilai <strong>CS</strong> kiri &amp; kanan dari kiri ke kanan menggunakan <strong>⇄ Tukar</strong> atau <strong>➔ Tetap</strong>. Di ujung kanan, tekan <strong>🔁 Lanjut Iterasi</strong> di jalur slot bila ingin menyisir lagi, atau langsung klik <strong>Bertarung / Siap</strong>!
+              </div>
             </div>
 
             <div>
@@ -739,7 +749,7 @@
         </div>
 
         <div class="grid-2">
-          <!-- TIRUAN TAMPILAN ARENA -->
+          <!-- TIRUAN TAMPILAN ARENA (SESUAI UI TERBARU) -->
           <div class="tut-ui-replica">
             <!-- 1. BILAH ATAS -->
             <div id="tutUiTopbar" class="tut-zone">
@@ -752,14 +762,17 @@
                   gap: 6px;
                 "
               >
-                <span style="font-size: 0.74rem; color: var(--muted)"
-                  >💰 14 Koin • 🔄 Efisiensi: 100%</span
+                <span style="font-size: 0.72rem; color: var(--muted)"
+                  >💰 <strong style="color:var(--gold)">14</strong> • 🫧 Urut: <strong style="color:var(--accent)">0x langkah</strong> • 🔗 Sequential: <strong style="color:var(--green)">100%</strong></span
                 >
-                <div style="display: flex; gap: 4px; flex-wrap: wrap">
-                  <span class="tut-mini-pill" style="border-color: var(--accent)"
+                <div style="display: flex; gap: 4px; flex-wrap: wrap; align-items: center">
+                  <span class="tut-mini-pill" style="background: var(--gold); color: #040811"
+                    >👑 Komandan</span
+                  >
+                  <span class="tut-mini-pill" style="background: var(--accent); color: #040811"
                     >🛒 Toko Pet</span
                   >
-                  <span class="tut-mini-pill" style="border-color: var(--purple)"
+                  <span class="tut-mini-pill" style="background: var(--purple); color: #fff"
                     >🧬 Sintesis</span
                   >
                   <span
@@ -767,27 +780,29 @@
                     style="background: var(--green); color: #040811"
                     >⚔️ MULAI BERTARUNG</span
                   >
+                  <span class="tut-mini-pill" style="color: var(--muted)">⏩ 🔊 ⛶ 🏠</span>
                 </div>
               </div>
             </div>
 
-            <!-- 2. BAR OVERDRIVE -->
+            <!-- 2. BAR STATUS UJI & OVERDRIVE -->
             <div id="tutUiOverdrive" class="tut-zone">
               <div
                 style="
                   display: flex;
                   justify-content: space-between;
                   align-items: center;
+                  flex-wrap: wrap;
                   gap: 6px;
                 "
               >
-                <span style="font-size: 0.72rem"
-                  >✅ Urutan CS Terpenuhi • Rantai #1 ➔ #5</span
+                <span style="font-size: 0.71rem"
+                  >🫧 <strong>Iterasi #1</strong> Cek Slot #1 &amp; #2 (<code>CS 20 | 12</code>) — Pilih ⇄ Tukar / ➔ Tetap</span
                 >
                 <span
                   class="tut-mini-pill"
-                  style="color: var(--green); border-color: var(--green)"
-                  >🔥 OVERDRIVE AKTIF</span
+                  style="color: var(--accent); border-color: var(--accent)"
+                  >🧪 OVERDRIVE: DIUJI SAAT TARUNG</span
                 >
               </div>
             </div>
@@ -805,18 +820,21 @@
               >
                 <div style="text-align: center; font-size: 0.7rem">
                   <div style="font-size: 1.4rem">🧑‍💻</div>
-                  <strong style="color: var(--gold)">Komandan</strong><br /><span
+                  <strong style="color: var(--accent)">Komandan</strong><br /><span
                     style="color: var(--muted)"
-                    >(Pantau &amp; Aura)</span
+                    >(Aura &amp; Biru/Merah PvP)</span
                   >
                 </div>
                 <div style="text-align: center; font-size: 0.7rem">
                   <div style="font-size: 1.3rem">🦊 ➔ 🐺 ➔ 🦉</div>
-                  <strong style="color: var(--accent)">Tim Pet (#1–#5)</strong>
+                  <strong style="color: var(--accent)">Tim Pet (Aksi #1–#5)</strong><br /><span
+                    style="color: var(--muted)"
+                    >Urutan jalan Sequential</span
+                  >
                 </div>
                 <div style="text-align: center; font-size: 0.7rem">
                   <div style="font-size: 1.3rem">👾 👾</div>
-                  <strong style="color: var(--red)">Target Virus</strong>
+                  <strong style="color: var(--red)">Virus / Lawan</strong>
                 </div>
               </div>
             </div>
@@ -826,7 +844,7 @@
               <div
                 style="
                   display: flex;
-                  align-items: center;
+                  align-items: stretch;
                   justify-content: space-between;
                   gap: 6px;
                 "
@@ -837,21 +855,19 @@
                     background: #090e1a;
                     padding: 6px;
                     border-radius: 6px;
-                    border: 1px solid var(--red);
-                    font-size: 0.72rem;
+                    border: 1.5px solid #64748b;
+                    font-size: 0.7rem;
                   "
                 >
-                  <strong>Slot #1 Fangbyte</strong> (Dasar)<br /><span
-                    style="color: #e9d5ff"
-                    >CS: 20</span
-                  >
-                  • <span style="color: #fde047">Aksi #1</span>
+                  <div><strong style="color:#cbd5e1">Slot #1 Fangbyte</strong> • <span style="color: #e9d5ff">CS:20</span></div>
+                  <div style="color: #fde047; margin-top: 2px">◀ Aksi #1 ▶</div>
+                  <div style="color: var(--muted); font-size:0.65rem; margin-top: 2px">Lepas (+1💰) | ℹ️</div>
                 </div>
-                <div style="text-align: center">
-                  <span class="cmp-pill cmp-bad">P1: 20 &gt; 12</span><br />
-                  <span class="tut-mini-pill" style="border-color: var(--gold); color: #fde047"
-                    >⇄</span
-                  >
+                <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; background:rgba(245,158,11,0.12); border:1px solid rgba(245,158,11,0.55); border-radius:6px; padding:4px 5px">
+                  <span style="font-size:0.56rem; font-weight:900; color:var(--gold)">Iterasi 1</span>
+                  <span class="cmp-pill">20 | 12</span>
+                  <span class="tut-mini-pill" style="border-color: var(--gold); color: #fde047; padding:1px 5px; font-size:0.64rem">⇄ Tukar</span>
+                  <span class="tut-mini-pill" style="border-color: var(--green); color: #86efac; padding:1px 5px; font-size:0.64rem">➔ Tetap</span>
                 </div>
                 <div
                   style="
@@ -859,16 +875,17 @@
                     background: #090e1a;
                     padding: 6px;
                     border-radius: 6px;
-                    border: 1px solid var(--red);
-                    font-size: 0.72rem;
+                    border: 1.5px solid #64748b;
+                    font-size: 0.7rem;
                   "
                 >
-                  <strong>Slot #2 Patchkit</strong> (Dasar)<br /><span
-                    style="color: #e9d5ff"
-                    >CS: 12</span
-                  >
-                  • <span style="color: #fde047">Aksi #2</span>
+                  <div><strong style="color:#cbd5e1">Slot #2 Patchkit</strong> • <span style="color: #e9d5ff">CS:12</span></div>
+                  <div style="color: #fde047; margin-top: 2px">◀ Aksi #2 ▶</div>
+                  <div style="color: var(--muted); font-size:0.65rem; margin-top: 2px">Lepas (+1💰) | ℹ️</div>
                 </div>
+              </div>
+              <div style="text-align:center; margin-top:5px; font-size:0.66rem; color:var(--accent)">
+                💡 Sampai ujung kanan jalur slot, muncul tombol <strong>🔁 Lanjut Iterasi</strong> jika ingin menyisir ulang!
               </div>
             </div>
           </div>
@@ -1475,14 +1492,14 @@
     </div>
 
     <!-- Scripts (ordered, compatible with file:// and http://) -->
-    <script src="js/data.js?v=20261207f"></script>
-    <script src="js/state.js?v=20261207f"></script>
-    <script src="js/audio.js?v=20261207f"></script>
-    <script src="js/coop.js?v=20261207f"></script>
-    <script src="js/ui.js?v=20261207f"></script>
-    <script src="js/shop.js?v=20261207f"></script>
-    <script src="js/battle.js?v=20261207f"></script>
-    <script src="js/canvas.js?v=20261207f"></script>
-    <script src="js/main.js?v=20261207f"></script>
+    <script src="js/data.js?v=20261207g"></script>
+    <script src="js/state.js?v=20261207g"></script>
+    <script src="js/audio.js?v=20261207g"></script>
+    <script src="js/coop.js?v=20261207g"></script>
+    <script src="js/ui.js?v=20261207g"></script>
+    <script src="js/shop.js?v=20261207g"></script>
+    <script src="js/battle.js?v=20261207g"></script>
+    <script src="js/canvas.js?v=20261207g"></script>
+    <script src="js/main.js?v=20261207g"></script>
   </body>
 </html>

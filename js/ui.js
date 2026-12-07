@@ -440,27 +440,27 @@ function playBubbleSortAnim() {
 const TUTORIAL_STEPS = [
   {
     zoneId: "tutUiTopbar",
-    title: "Alur 1: Rekrut & Sintesis Pet",
-    materiLink: "Persiapan Dek & Bahan",
-    desc: "Pilih 'Toko Pet' untuk merekrut Pet, atau 'Sintesis' untuk menggabungkan Pet (Dasar ➔ Langka ➔ Epik ➔ Legendaris). Kumpulkan kelima Pet Dasar sekaligus untuk membangkitkan Apex Aethelion!",
+    title: "Alur 1: Toko Pet, Sintesis & Kontrol Arena",
+    materiLink: "Belanja, Evolusi & Pengelolaan Koin",
+    desc: "Gunakan 🛒 Toko Pet untuk merekrut Pet (harga seragam: Dasar 3, Langka 5, Epik 8, Legendaris 12 Koin; acak manual 1 Koin, gratis tiap ganti tahap) dan 🧬 Sintesis untuk menggabungkan bahan di tim secara gratis. Cek pasif Komandan lewat 👑 Komandan. Menang memberi +12–14 Koin & kalah tetap dapat kompensasi (+8 dasar). Saat siap, tekan ⚔️ MULAI BERTARUNG / ✅ SIAP kapan saja!",
   },
   {
     zoneId: "tutUiStrip",
-    title: "Alur 2: Bubble Sort Kiri➔Kanan + Urutan Aksi Sequential!",
-    materiLink: "Konsep: Bubble Sort (CS) & Sequential (Aksi)",
-    desc: "1) Jalankan Bubble Sort menggunakan kursor dari kiri ke kanan (⇄ Tukar jika CS kiri > kanan, atau ➔ Lanjut jika ≤) untuk membuka Overdrive. 2) Atur urutan eksekusi Sequential (Aksi #1 ➔ #5) memakai ◀ / ▶ di tiap kartu agar Pendukung & Pemicu berjalan sebelum Penyerang!",
+    title: "Alur 2: Bubble Sort (⇄ Tukar / ➔ Tetap) + Aksi Sequential",
+    materiLink: "Konsep Inti: Bubble Sort (CS) & Sequential (Aksi)",
+    desc: "1) Di jalur bawah, kamu bebas memilih ⇄ Tukar atau ➔ Tetap dari kiri ke kanan (aturan Bubble Sort naik: tukar jika CS kiri > CS kanan). Sampai ujung kanan, klik 🔁 Lanjut Iterasi di jalur slot bila ingin menyisir lagi dari Slot #1. 2) Atur urutan eksekusi Sequential (◀ Aksi #1–#5 ▶) agar Pendukung & Pemicu berjalan sebelum Penyerang!",
   },
   {
     zoneId: "tutUiOverdrive",
-    title: "Alur 3: Status Overdrive & Penilaian Akhir",
-    materiLink: "Evaluasi di Akhir Permainan",
-    desc: "Saat seluruh Pet rapat dan CS terurut, Overdrive (+35% Serangan & +40 Perisai) aktif otomatis! Setelah seluruh Tahap selesai, kamu menjawab 7 soal Evaluasi (Kuis 55%, Bubble Sort 15%, Sequential 10%, Arena 20%).",
+    title: "Alur 3: Mode Uji Netral & Overdrive",
+    materiLink: "Pengujian Mandiri & Penilaian Akhir",
+    desc: "Selama persiapan, perbandingan (CS 20 | 12) dan langkah (0x langkah) ditampilkan netral tanpa bocoran benar/salah. Hasilnya langsung diuji saat bertarung: jika seluruh Pet rapat dan CS urut Kecil ➔ Besar, 🔥 Overdrive (+35% Serangan & +40 Perisai) aktif! Di akhir sesi, ada 7 soal Evaluasi (Kuis 55%, Bubble Sort 15%, Sequential 10%, Arena 20%).",
   },
   {
     zoneId: "tutUiCanvas",
-    title: "Alur 4: Komandan Memantau, Aksi Berjalan #1 ➔ #5",
-    materiLink: "Eksekusi Arena Pertarungan",
-    desc: "Di sisi kiri arena, Komandan memantau dan memberi Aura (di Duel 1v1, outline Biru = Kamu, Merah = Lawan). Pet bertindak berurutan mengikuti Aksi #1 ➔ #5 yang kamu susun!",
+    title: "Alur 4: Jalannya Pertarungan & Mode Bermain",
+    materiLink: "Lawan AI • Co-op • Duel 1v1",
+    desc: "Di kiri arena, Komandan memberi Aura & bantuan (di Duel 1v1: garis Biru = Kamu, Merah = Lawan). Pet beraksi berurutan sesuai Aksi #1 ➔ #5. Pilih 3 mode seru: Lawan AI (Normal 5 / Sulit 6 / Taktis 7 tahap), Co-op (1 dek & koin bersama mengikuti kesulitan), atau Duel 1v1 (9 Ronde, pertama raih 5 menang).",
   },
 ];
 

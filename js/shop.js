@@ -1085,6 +1085,11 @@ function renderSeqStrip() {
   const { disconnected, jammed } = getSlotStatusMap(state.lineup);
   const cursor = getActiveBubbleCursorState(state.lineup);
   const totalActive = ordered.length;
+  let lastFilledIdx = 0;
+  for (let k = 0; k < state.lineup.length; k++) {
+    if (state.lineup[k]) lastFilledIdx = k;
+  }
+  const endPassZoneIdx = Math.max(0, lastFilledIdx - 1);
   let html = "";
 
   for (let i = 0; i < 5; i++) {
@@ -1169,6 +1174,8 @@ function renderSeqStrip() {
 
       const isCursorPair =
         (cursor.mode === "PASS" || cursor.mode === "GAP") && i === cursor.idx;
+      const isEndPassZone =
+        cursor.mode === "END_OF_PASS" && i === endPassZoneIdx;
       const canClick = !locked && isCursorPair;
       let buttonsHtml = "";
 
@@ -1179,17 +1186,32 @@ function renderSeqStrip() {
           <button type="button" class="swap-btn choice-btn active-swap" ${canClick ? "" : "disabled"} title="${cursor.mode === "GAP" ? "Geser Pet ke kiri menutup celah" : "Tukar posisi Pet kiri & kanan"}" onclick="bubbleCursorAction(${i}, 'swap')">${swapLabel}</button>
           <button type="button" class="swap-btn choice-btn active-keep" ${canClick ? "" : "disabled"} title="Pertahankan posisi sekarang & lanjut kanan" onclick="bubbleCursorAction(${i}, 'stay')">${stayLabel}</button>
         `;
+      } else if (isEndPassZone) {
+        buttonsHtml = `
+          <button type="button" class="swap-btn choice-btn iter-continue-btn" ${locked ? "disabled" : ""} title="Ulangi iterasi pengecekan dari Slot #1" onclick="continueBubbleIteration()">🔁 Lanjut<br/>Iterasi</button>
+        `;
       } else if (cursor.mode === "DONE") {
         buttonsHtml = `<button type="button" class="swap-btn done" disabled title="Rekrut min. 2 Pet">✓</button>`;
       } else if (cursor.mode === "END_OF_PASS") {
-        buttonsHtml = `<button type="button" class="swap-btn done" disabled title="Ujung iterasi tercapai">⏭</button>`;
+        buttonsHtml = `<button type="button" class="swap-btn done" disabled title="Ujung iterasi tercapai">✓</button>`;
       } else {
         buttonsHtml = `<button type="button" class="swap-btn" disabled title="Kursor belum di pasangan ini">🔒</button>`;
       }
 
+      const zoneCls = isCursorPair
+        ? "cursor-active"
+        : isEndPassZone
+          ? "cursor-active end-pass-zone"
+          : "";
+      const zoneTag = isCursorPair
+        ? `<span class="cursor-pass-tag">Iterasi ${cursor.pass}</span>`
+        : isEndPassZone
+          ? `<span class="cursor-pass-tag" style="color:var(--accent);">Ujung #${cursor.pass}</span>`
+          : "";
+
       html += `
-        <div class="swap-zone ${isCursorPair ? "cursor-active" : ""}">
-          ${isCursorPair ? `<span class="cursor-pass-tag">Iterasi ${cursor.pass}</span>` : ""}
+        <div class="swap-zone ${zoneCls}">
+          ${zoneTag}
           ${cmpHtml}
           ${buttonsHtml}
         </div>
@@ -1229,7 +1251,7 @@ function renderSeqStrip() {
   }
 
   if (cursor.mode === "END_OF_PASS") {
-    msg.innerHTML = `🫧 <strong>Ujung Iterasi #${cursor.pass}!</strong> <span class="hint-actions"><button type="button" class="btn btn-blue hint-iter-btn" ${locked ? "disabled" : ""} onclick="continueBubbleIteration()">🔁 Lanjut Iterasi</button></span> <span style="color:var(--muted);">atau langsung klik Siap / Bertarung • 🔗 ${chainHtml}</span>`;
+    msg.innerHTML = `🫧 <strong>Ujung Iterasi #${cursor.pass}!</strong> Klik <code>🔁 Lanjut Iterasi</code> di jalur slot bawah untuk mengulang, atau langsung tekan <strong>Bertarung / Siap</strong> • 🔗 ${chainHtml}`;
   } else if (cursor.mode === "GAP") {
     msg.innerHTML = `⛔ <strong>Celah Slot #${cursor.idx + 1}:</strong> Pilih <code>⇄ Geser</code> atau <code>➔ Tetap</code> • 🔗 ${chainHtml}`;
   } else if (cursor.mode === "PASS") {

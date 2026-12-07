@@ -1350,10 +1350,10 @@ async function startPvpBattleSequence() {
       if (hostWon) {
         state.pvpMyWins++;
         state.battlesWon++;
-        state.coins += 9;
+        state.coins += 12;
       } else {
         state.pvpPartnerWins++;
-        state.coins += 6;
+        state.coins += 8;
       }
 
       const finishedMatch =
@@ -1366,7 +1366,7 @@ async function startPvpBattleSequence() {
           pvpRound: state.pvpRound,
           hostWins: state.pvpMyWins,
           guestWins: state.pvpPartnerWins,
-          guestCoinBonus: hostWon ? 6 : 9,
+          guestCoinBonus: hostWon ? 8 : 12,
           finishedMatch,
         });
       } catch (err) {
